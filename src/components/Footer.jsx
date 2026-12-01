@@ -102,7 +102,7 @@ const Footer = () => {
                             Tamil Nadu 627756
                         </span>
                     </div>
-                    <div style={{ display: 'grid', gap: '0.65rem', marginTop: '1rem' }}>
+                    <div className="footer-contact-list" style={{ display: 'grid', gap: '0.65rem', marginTop: '1rem' }}>
                         <a href="tel:+919080999823" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-muted)', fontSize: '0.9rem', textDecoration: 'none' }}>
                             <Phone size={18} color="var(--primary)" />
                             <span>+91 9080999823</span>
@@ -480,20 +480,20 @@ const Footer = () => {
                     transform: translateY(-3px);
                 }
 
-                @media (min-width: 769px) {
+                @media (min-width: 969px) {
                     .footer-location-links {
                         white-space: nowrap;
                     }
                 }
 
-                @media (max-width: 768px) {
+                @media (max-width: 968px) {
                     footer {
-                        overflow-x: hidden;
+                        overflow-x: clip;
                     }
 
                     .footer-grid {
                         width: 100% !important;
-                        padding: 0 1rem !important;
+                        padding: 0 1.25rem !important;
                         gap: 2rem !important;
                     }
 
@@ -515,6 +515,14 @@ const Footer = () => {
                         justify-content: center !important;
                         align-items: center !important;
                         text-align: center !important;
+                    }
+
+                    .footer-contact-list {
+                        justify-items: center;
+                    }
+
+                    .footer-contact-list a {
+                        justify-content: center;
                     }
 
                     .footer-social-box {

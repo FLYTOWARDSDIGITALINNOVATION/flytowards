@@ -352,7 +352,7 @@ const TamilNadu = () => {
                                 <div className="tn-dashboard__kpis">
                                     {[
                                         { label: 'Custom Apps', val: '12+', color: '#FACC15' },
-                                        { label: 'Integrations', val: '8+',  color: '#1e40af' },
+                                        { label: 'Integrations', val: '8+',  color: '#1e1b4b' },
                                         { label: 'Uptime',       val: '99%', color: '#10B981' },
                                     ].map((k, i) => (
                                         <motion.div
@@ -375,7 +375,7 @@ const TamilNadu = () => {
                                             initial={{ scaleY: 0 }}
                                             animate={{ scaleY: 1 }}
                                             transition={{ delay: 0.8 + i * 0.08, duration: 0.5 }}
-                                            style={{ height: `${h}%`, '--bar-color': i === 3 ? '#FACC15' : '#1e3a8a' }}
+                                            style={{ height: `${h}%`, '--bar-color': i === 3 ? '#FACC15' : '#1e1b4b' }}
                                         />
                                     ))}
                                 </div>

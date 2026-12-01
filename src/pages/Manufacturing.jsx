@@ -422,7 +422,7 @@ const Manufacturing = () => {
     };
 
     return (
-        <main style={{ padding: '120px 6% 100px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
+        <main className="manufacturing-page" style={{ padding: '120px 6% 100px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
             <div className="mesh-bg"></div>
 
             {/* =========================================================================
@@ -438,7 +438,7 @@ const Manufacturing = () => {
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '50px', background: 'rgba(250, 204, 21, 0.18)', color: '#B45309', border: '1px solid rgba(250, 204, 21, 0.45)', fontSize: '0.875rem', fontWeight: 600, width: 'fit-content' }}
                     >
                         <Factory size={16} color="#CA8A04" />
-                        <span style={{ whiteSpace: 'nowrap' }}>MANUFACTURING RESOURCE PLANNING SOFTWARE</span>
+                        <span>MANUFACTURING RESOURCE PLANNING SOFTWARE</span>
                     </motion.div>
 
                     <motion.h1

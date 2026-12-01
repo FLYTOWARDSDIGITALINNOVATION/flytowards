@@ -166,11 +166,12 @@ export default function BillingSoftware() {
   --ink:#182235;--muted:#657185;--line:#e6eaf0;--gold:#facc15;
   --amber:#eab308;--dark:#1c2638;--soft:#f7f8fa;
   background:#fff;color:var(--ink);
-  font-family:'Outfit',sans-serif;overflow-x:hidden
+  font-family:'Outfit',sans-serif;width:100%;overflow-x:clip
 }
 .bs-page *{box-sizing:border-box}
-.bs-wrap{width:min(1180px,90%);margin:auto}
-.bs-section{padding:80px 0}
+.bs-page > section{max-width:none!important;width:100%!important;margin:0!important;overflow-x:clip}
+.bs-wrap{width:min(1480px,92%);margin:auto}
+.bs-page .bs-section{padding:clamp(56px,7vw,80px) 0!important}
 .bs-soft{background:var(--soft)}
 
 /* ── Tag & heading ── */
@@ -197,8 +198,8 @@ export default function BillingSoftware() {
 .bs-secondary{border:1px solid #cbd2dc!important;background:#fff;color:#273449}
 
 /* ── Hero ── */
-.bs-hero{
-  min-height:650px;padding:140px 0 80px;display:flex;align-items:center;
+.bs-page .bs-hero{
+  min-height:clamp(480px,70dvh,650px)!important;padding:clamp(112px,12dvh,140px) 0 clamp(56px,7dvh,80px)!important;display:flex;align-items:center;
   background:#fff
 }
 .bs-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -322,6 +323,7 @@ export default function BillingSoftware() {
 
 /* ── Responsive ── */
 @media(max-width:960px){
+  .bs-page .bs-hero{min-height:auto!important;padding:104px 0 56px!important}
   .bs-hero-grid,.bs-benefits-grid,.bs-gst-grid{grid-template-columns:1fr}
   .bs-dashboard{max-width:580px;margin:auto}
   .bs-grid{grid-template-columns:repeat(2,1fr)}
@@ -330,9 +332,9 @@ export default function BillingSoftware() {
   .bs-inv-preview{position:static}
 }
 @media(max-width:620px){
-  .bs-section{padding:58px 0}
+  .bs-page .bs-section{padding:52px 0!important}
   .bs-wrap{width:calc(100% - 28px)}
-  .bs-hero{padding:120px 0 56px}
+  .bs-page .bs-hero{padding:96px 0 48px!important}
   .bs-page h1{font-size:clamp(2.4rem,13vw,3.6rem)}
   .bs-grid,.bs-grid-2,.bs-hls,.bs-steps,.bs-security,.bs-gst-items{grid-template-columns:1fr}
   .bs-actions .bs-btn{width:100%}

@@ -136,9 +136,32 @@ const Careers = () => {
     ];
 
     return (
-        <main className="careers-page" style={{ background: '#ffffff', minHeight: '100vh', fontFamily: "'Outfit', sans-serif", color: '#0f172a' }}>
+        <main className="careers-page" style={{ background: '#ffffff', minHeight: '100dvh', fontFamily: "'Outfit', sans-serif", color: '#0f172a', overflowX: 'clip' }}>
             <style>{`
                 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+                .careers-page > section {
+                    max-width: none !important;
+                    width: 100% !important;
+                    margin: 0 !important;
+                    box-sizing: border-box !important;
+                    overflow-x: clip;
+                }
+                .careers-page .max-w-1200 {
+                    width: min(92%, 1480px) !important;
+                    max-width: 1480px !important;
+                    margin-inline: auto !important;
+                    padding-inline: 0 !important;
+                }
+                .careers-page .max-w-800 {
+                    width: min(92%, 960px) !important;
+                    max-width: 960px !important;
+                    margin-inline: auto !important;
+                    padding-inline: 0 !important;
+                }
+                .careers-page .roles-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) !important;
+                }
 
                 .careers-page .topic-pill,
                 .careers-page .section-tag {
@@ -296,6 +319,17 @@ const Careers = () => {
                 }
                 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+                @media (max-width: 1120px) {
+                    .values-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        gap: 2rem !important;
+                    }
+                    .journey-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        gap: 1.5rem !important;
+                    }
+                }
+
                 @media (max-width: 991px) {
                     .hero-grid {
                         grid-template-columns: 1fr !important;
@@ -347,22 +381,23 @@ const Careers = () => {
                     }
                     .careers-hero-actions > a {
                         padding: 1rem 1.25rem !important;
-                        white-space: nowrap;
+                        white-space: normal;
+                        text-align: center;
                     }
                     .careers-hiring-status {
                         padding: 0.8rem 0.9rem !important;
                         gap: 0.6rem !important;
-                        white-space: nowrap;
+                        white-space: normal;
                     }
                     .careers-hiring-status > span {
                         font-size: 0.8rem !important;
-                        white-space: nowrap;
+                        white-space: normal;
                     }
                     .roles-grid {
-                        grid-template-columns: 1fr !important;
+                        grid-template-columns: minmax(0, 1fr) !important;
                     }
                     .journey-grid {
-                        grid-template-columns: 1fr !important;
+                        grid-template-columns: minmax(0, 1fr) !important;
                     }
                     .btn-glow {
                         padding: 1.2rem 3rem !important;
@@ -371,6 +406,29 @@ const Careers = () => {
                     .gradient-portal {
                         padding: 6rem 2rem !important;
                         border-radius: 40px !important;
+                    }
+                }
+
+                @media (max-width: 600px) {
+                    .careers-hero-actions > a,
+                    .careers-hiring-status {
+                        width: 100%;
+                    }
+                    .modal-overlay {
+                        padding: 1rem;
+                    }
+                    .modal-container {
+                        padding: 1.5rem;
+                        border-radius: 24px;
+                    }
+                    .btn-glow,
+                    .careers-page .btn-primary {
+                        width: 100%;
+                        justify-content: center;
+                        padding-inline: 1.25rem !important;
+                    }
+                    .hero-image img {
+                        height: min(72vw, 320px) !important;
                     }
                 }
             `}</style>

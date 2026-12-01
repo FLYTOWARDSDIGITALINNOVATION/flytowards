@@ -298,11 +298,14 @@ export default function FlyBill() {
         <>
             <style>{`
                 /* ── Reset / Base ──────────────────────────────── */
-                .fb-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; overflow-x: hidden; }
+                .fb-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; width: 100%; overflow-x: clip; }
                 .fb-page *, .fb-page *::before, .fb-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
-                .fb-wrap  { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-                .fb-section { padding: 80px 0; }
-                .fb-section-dark { background: #0f0f0f; color: #fff; }
+                .fb-page > section { max-width: none !important; width: 100% !important; margin: 0 !important; overflow-x: clip; }
+                .fb-wrap  { width: min(92%, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 clamp(8px, 1.5vw, 24px); }
+                .fb-page .fb-section { padding: clamp(56px, 7vw, 80px) 0 !important; }
+                .fb-page .fb-hero { padding: clamp(112px, 12dvh, 140px) 0 clamp(56px, 7dvh, 80px) !important; background: #fff; }
+                .fb-page .fb-cta-banner { background: #111827; padding: clamp(56px, 7vw, 80px) 0 !important; text-align: center; }
+                .fb-section-dark { background: #111827; color: #fff; }
                 .fb-section-soft { background: #f9f9f7; }
                 .fb-section-yellow { background: #facc15; }
 
@@ -327,10 +330,10 @@ export default function FlyBill() {
                 .fb-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #facc15; color: #0f0f0f; font-weight: 700; font-size: 0.95rem; padding: 14px 26px; border-radius: 50px; border: none; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
                 .fb-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(250,204,21,0.4); }
                 .fb-btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #0f0f0f; font-weight: 600; font-size: 0.95rem; padding: 14px 26px; border-radius: 50px; border: 2px solid #0f0f0f; cursor: pointer; text-decoration: none; transition: all 0.2s; }
-                .fb-btn-outline:hover { background: #0f0f0f; color: #facc15; }
+                .fb-btn-outline:hover { background: #111827; color: #facc15; }
                 .fb-btn-outline-light { color: #fff; border-color: rgba(255,255,255,0.4); }
                 .fb-btn-outline-light:hover { background: #fff; color: #0f0f0f; }
-                .fb-btn-dark { background: #0f0f0f; color: #facc15; }
+                .fb-btn-dark { background: #111827; color: #facc15; }
                 .fb-btn-dark:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
 
                 /* ── Highlights list ───────────────────────────── */
@@ -345,7 +348,7 @@ export default function FlyBill() {
 
                 /* ── Dashboard widget ──────────────────────────── */
                 .fb-dashboard {
-                    background: #0f0f0f; border-radius: 20px; padding: 24px;
+                    background: #111827; border-radius: 20px; padding: 24px;
                     box-shadow: 0 24px 60px rgba(0,0,0,0.18);
                     animation: fb-float 5s ease-in-out infinite;
                 }
@@ -355,24 +358,24 @@ export default function FlyBill() {
                 .fb-dash-title { color: #fff; font-weight: 700; font-size: 0.95rem; }
                 .fb-dash-live { color: #22c55e; font-size: 0.75rem; font-weight: 600; }
                 .fb-dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
-                .fb-stat { background: #1a1a1a; border-radius: 10px; padding: 12px 10px; text-align: center; }
+                .fb-stat { background: #1f2937; border-radius: 10px; padding: 12px 10px; text-align: center; }
                 .fb-stat-label { display: block; font-size: 0.65rem; color: #888; margin-bottom: 4px; }
                 .fb-stat-value { display: block; font-size: 1rem; font-weight: 800; color: #facc15; }
                 .fb-stat-sub { display: block; font-size: 0.65rem; color: #666; margin-top: 2px; }
                 .fb-dash-table { display: flex; flex-direction: column; gap: 6px; }
-                .fb-table-head { display: grid; grid-template-columns: 1fr 1.4fr 1fr 0.8fr; font-size: 0.65rem; color: #666; text-transform: uppercase; letter-spacing: 1px; padding: 0 8px 6px; border-bottom: 1px solid #222; }
+                .fb-table-head { display: grid; grid-template-columns: 1fr 1.4fr 1fr 0.8fr; font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; padding: 0 8px 6px; border-bottom: 1px solid #334155; }
                 .fb-table-row { display: grid; grid-template-columns: 1fr 1.4fr 1fr 0.8fr; padding: 10px 8px; border-radius: 8px; transition: background 0.3s; font-size: 0.8rem; color: #ccc; }
-                .fb-row-active { background: #1e1e1e; }
+                .fb-row-active { background: #1f2937; }
                 .fb-inv-id { color: #facc15; font-weight: 700; }
                 .fb-inv-amt { font-weight: 700; color: #fff; }
                 .fb-inv-status { font-weight: 600; font-size: 0.75rem; }
-                .fb-dash-footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #222; font-size: 0.75rem; color: #666; }
+                .fb-dash-footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #334155; font-size: 0.75rem; color: #94a3b8; }
 
                 /* ── SECTION 02 — OVERVIEW ─────────────────────── */
                 .fb-overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
                 @media(max-width:900px){ .fb-overview-grid { grid-template-columns: 1fr; } }
                 .fb-ov-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-                .fb-ov-card { background: #0f0f0f; border-radius: 14px; padding: 22px 18px; }
+                .fb-ov-card { background: #111827; border-radius: 14px; padding: 22px 18px; }
                 .fb-ov-icon { width: 44px; height: 44px; background: rgba(250,204,21,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #facc15; }
                 .fb-ov-card h4 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
                 .fb-ov-card p  { color: #888; font-size: 0.8rem; line-height: 1.6; }
@@ -391,12 +394,12 @@ export default function FlyBill() {
                 .fb-feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
                 @media(max-width:900px){ .fb-feat-grid { grid-template-columns: 1fr 1fr; } }
                 @media(max-width:580px){ .fb-feat-grid { grid-template-columns: 1fr; } }
-                .fb-feat-card { background: #1a1a1a; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #2a2a2a; transition: border-color 0.3s, transform 0.3s; }
+                .fb-feat-card { background: #1f2937; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #334155; transition: border-color 0.3s, transform 0.3s; }
                 .fb-feat-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .fb-feat-num { font-size: 1.8rem; font-weight: 900; color: rgba(250,204,21,0.15); line-height: 1; margin-bottom: 10px; }
                 .fb-feat-card h4 { color: #facc15; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
                 .fb-feat-card p  { color: #aaa; font-size: 0.8rem; line-height: 1.6; margin-bottom: 10px; }
-                .fb-feat-fns { font-size: 0.75rem; color: #666; line-height: 1.6; padding-top: 10px; border-top: 1px solid #2a2a2a; }
+                .fb-feat-fns { font-size: 0.75rem; color: #94a3b8; line-height: 1.6; padding-top: 10px; border-top: 1px solid #334155; }
                 .fb-feat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #facc15; font-weight: 700; margin-bottom: 4px; }
                 .fb-feat-note { font-size: 0.75rem; color: #888; margin-top: 28px; }
 
@@ -410,7 +413,7 @@ export default function FlyBill() {
                 .fb-step-num { width: 56px; height: 56px; border-radius: 50%; background: #facc15; color: #0f0f0f; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(250,204,21,0.4); position: relative; z-index: 1; }
                 .fb-step h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: #0f0f0f; }
                 .fb-step p  { font-size: 0.75rem; color: #666; line-height: 1.6; }
-                .fb-workflow-bar { margin-top: 36px; background: #0f0f0f; border-radius: 12px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+                .fb-workflow-bar { margin-top: 36px; background: #111827; border-radius: 12px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
                 .fb-wf-step { font-size: 0.8rem; font-weight: 600; color: #facc15; }
                 .fb-wf-arrow { color: #555; font-size: 1rem; }
 
@@ -424,12 +427,12 @@ export default function FlyBill() {
                 .fb-benefit-item p  { font-size: 0.82rem; color: #555; line-height: 1.6; }
 
                 /* Benefits Dashboard ─────────────────────────── */
-                .fb-benefits-dash { background: #0f0f0f; border-radius: 20px; padding: 24px; animation: fb-float 6s ease-in-out infinite; }
+                .fb-benefits-dash { background: #111827; border-radius: 20px; padding: 24px; animation: fb-float 6s ease-in-out infinite; }
                 .fb-bd-title { color: #facc15; font-weight: 700; font-size: 0.85rem; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1.5px; }
                 .fb-bd-row { margin-bottom: 16px; }
                 .fb-bd-meta { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.8rem; color: #ccc; }
                 .fb-bd-meta strong { color: #fff; }
-                .fb-bd-bar-track { height: 6px; background: #2a2a2a; border-radius: 3px; overflow: hidden; }
+                .fb-bd-bar-track { height: 6px; background: #334155; border-radius: 3px; overflow: hidden; }
                 .fb-bd-bar { height: 100%; width: var(--w); background: linear-gradient(90deg,#facc15,#f59e0b); border-radius: 3px; animation: fb-grow 1.4s ease forwards; }
                 @keyframes fb-grow { from { width: 0 } to { width: var(--w) } }
 
@@ -437,7 +440,7 @@ export default function FlyBill() {
                 .fb-ind-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
                 @media(max-width:900px){ .fb-ind-grid { grid-template-columns: 1fr 1fr; } }
                 @media(max-width:580px){ .fb-ind-grid { grid-template-columns: 1fr; } }
-                .fb-ind-card { background: #1a1a1a; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #2a2a2a; transition: border-color 0.3s, transform 0.3s; }
+                .fb-ind-card { background: #1f2937; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #334155; transition: border-color 0.3s, transform 0.3s; }
                 .fb-ind-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .fb-ind-icon { width: 48px; height: 48px; background: rgba(250,204,21,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: #facc15; }
                 .fb-ind-card h4 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
@@ -447,9 +450,9 @@ export default function FlyBill() {
 
                 /* ── SECTION 08 — COMPARISON ───────────────────── */
                 .fb-comp-table { width: 100%; border-collapse: collapse; border-radius: 14px; overflow: hidden; }
-                .fb-comp-table thead th { background: #0f0f0f; color: #fff; padding: 14px 18px; font-size: 0.85rem; text-align: left; }
-                .fb-comp-table thead th:first-child { background: #0f0f0f; }
-                .fb-comp-table thead th:nth-child(2) { background: #1a1a1a; }
+                .fb-comp-table thead th { background: #111827; color: #fff; padding: 14px 18px; font-size: 0.85rem; text-align: left; }
+                .fb-comp-table thead th:first-child { background: #111827; }
+                .fb-comp-table thead th:nth-child(2) { background: #1f2937; }
                 .fb-comp-table thead th:nth-child(3) { background: #facc15; color: #0f0f0f; }
                 .fb-comp-table tbody tr:nth-child(even) { background: #f9f9f7; }
                 .fb-comp-table tbody tr:nth-child(odd) { background: #fff; }
@@ -467,13 +470,13 @@ export default function FlyBill() {
                 .fb-crit-num { width: 32px; height: 32px; background: #facc15; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.75rem; color: #0f0f0f; flex-shrink: 0; }
                 .fb-crit-item h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; color: #0f0f0f; }
                 .fb-crit-item p  { font-size: 0.82rem; color: #666; line-height: 1.6; }
-                .fb-suitability { margin-top: 28px; background: #0f0f0f; border-radius: 14px; padding: 24px; }
+                .fb-suitability { margin-top: 28px; background: #111827; border-radius: 14px; padding: 24px; }
                 .fb-suitability h4 { color: #facc15; font-weight: 700; margin-bottom: 10px; }
                 .fb-suitability p  { color: #aaa; font-size: 0.85rem; line-height: 1.65; margin-bottom: 16px; }
 
                 /* Buyer dashboard ─────────────────────────── */
-                .fb-buyer-dash { background: #0f0f0f; border-radius: 20px; padding: 24px; animation: fb-float 5.5s ease-in-out infinite 0.5s; }
-                .fb-check-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #1e1e1e; font-size: 0.85rem; color: #ccc; animation: fb-slide-in 0.5s ease both; }
+                .fb-buyer-dash { background: #111827; border-radius: 20px; padding: 24px; animation: fb-float 5.5s ease-in-out infinite 0.5s; }
+                .fb-check-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.85rem; color: #cbd5e1; animation: fb-slide-in 0.5s ease both; }
                 @keyframes fb-slide-in { from { opacity:0; transform:translateX(-12px) } to { opacity:1; transform:translateX(0) } }
 
                 /* ── SECTION 10 — CONSIDERATIONS ──────────────── */
@@ -486,10 +489,10 @@ export default function FlyBill() {
                 .fb-cons-item p  { font-size: 0.82rem; color: #aaa; line-height: 1.65; }
                 .fb-cons-warn { margin-top: 24px; background: rgba(250,204,21,0.08); border: 1.5px solid rgba(250,204,21,0.4); border-radius: 10px; padding: 14px 18px; font-size: 0.82rem; color: #FDE68A; line-height: 1.65; }
                 .fb-inv-preview { display: flex; flex-direction: column; gap: 0; margin-top: 16px; border-radius: 10px; overflow: hidden; }
-                .fb-inv-row { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 0.82rem; border-bottom: 1px solid #2a2a2a; color: #ccc; }
-                .fb-inv-head { background: #1a1a1a; color: #facc15; font-weight: 700; }
+                .fb-inv-row { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 0.82rem; border-bottom: 1px solid #334155; color: #cbd5e1; }
+                .fb-inv-head { background: #1f2937; color: #facc15; font-weight: 700; }
                 .fb-inv-total { background: rgba(250,204,21,0.1); color: #facc15; font-weight: 700; }
-                .fb-cons-dash { background: #0f0f0f; border-radius: 20px; padding: 24px; animation: fb-float 5s ease-in-out infinite 1s; }
+                .fb-cons-dash { background: #111827; border-radius: 20px; padding: 24px; animation: fb-float 5s ease-in-out infinite 1s; }
 
                 /* ── SECTION 11 — WHY FLYTOWARDS ──────────────── */
                 .fb-why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
@@ -513,10 +516,22 @@ export default function FlyBill() {
                 .fb-faq-open .fb-faq-body { max-height: 300px; padding: 0 22px 18px; }
 
                 /* ── SECTION 13 — FINAL CTA ────────────────────── */
-                .fb-cta-banner { background: #0f0f0f; padding: 80px 0; text-align: center; }
                 .fb-cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
                 .fb-cta-banner p  { color: #aaa; font-size: 1rem; max-width: 640px; margin: 0 auto 32px; line-height: 1.75; }
                 .fb-cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+                /* ── Mobile Responsive Fixes ───────────────────── */
+                .fb-comp-table { min-width: 580px; }
+                @media(max-width:600px) {
+                  .fb-ov-cards { grid-template-columns: minmax(0, 1fr); }
+                  .fb-btn-row, .fb-cta-row { flex-direction: column; align-items: stretch; }
+                  .fb-btn-row a, .fb-cta-row a { width: 100%; justify-content: center; text-align: center; }
+                  .fb-dashboard { padding: 14px; }
+                  .fb-dash-stats { gap: 6px; }
+                  .fb-stat { min-width: 0; padding: 9px 6px; }
+                  .fb-table-head, .fb-table-row { grid-template-columns: 0.85fr 1.35fr 0.9fr 0.75fr; font-size: 0.72rem; padding-inline: 4px; }
+                  .fb-dash-footer { flex-wrap: wrap; gap: 6px; }
+                }
             `}</style>
 
             <div className="fb-page">

@@ -27,14 +27,14 @@
     font-family: -apple-system, 'Segoe UI', Roboto, 'Inter', sans-serif;
     color: var(--ch-text);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .ch-container {
-    max-width: 1200px;
-    width: 100%;
+    width: min(92%, 1480px);
+    max-width: 1480px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(0.75rem, 2vw, 1.5rem);
     box-sizing: border-box;
 }
 
@@ -66,7 +66,7 @@
 }
 
 /* ── Section Shared ─────────────────────────────────────── */
-.ch-section { padding: 5rem 0; }
+.ch-section { padding: clamp(3.5rem, 6dvh, 5rem) 0 !important; }
 .ch-section__header {
     text-align: center;
     max-width: 760px;
@@ -143,10 +143,10 @@
 ══════════════════════════════════════════════════════════ */
 .ch-hero {
     position: relative;
-    background: linear-gradient(135deg, var(--ch-navy) 0%, var(--ch-navy-mid) 60%, #1d4ed8 100%);
-    padding: 6rem 0 0;
+    background: var(--ch-navy);
+    padding: clamp(112px, 12dvh, 140px) 0 clamp(48px, 6dvh, 72px) !important;
     overflow: hidden;
-    min-height: 100vh;
+    min-height: clamp(500px, 74dvh, 720px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -193,9 +193,9 @@
 .ch-hero__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    gap: clamp(2rem, 4vw, 3.5rem);
     align-items: center;
-    padding-bottom: 5rem;
+    padding-bottom: 0;
     position: relative;
     z-index: 2;
 }
@@ -234,7 +234,8 @@
 .ch-hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
 .ch-hero__stats {
     display: flex;
-    gap: 2.5rem;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 3vw, 2.5rem);
     margin-top: 2.5rem;
     padding-top: 2rem;
     border-top: 1px solid rgba(255,255,255,0.15);
@@ -414,7 +415,7 @@
    SECTION 04 — SOLUTIONS
 ══════════════════════════════════════════════════════════ */
 .ch-solutions {
-    background: linear-gradient(135deg, var(--ch-navy) 0%, var(--ch-navy-mid) 100%);
+    background: var(--ch-navy);
 }
 .ch-solutions__grid {
     display: grid;
@@ -544,7 +545,7 @@
     align-items: start;
 }
 .ch-benefits__visual-card {
-    background: linear-gradient(135deg, var(--ch-navy) 0%, var(--ch-navy-mid) 100%);
+    background: var(--ch-navy);
     border-radius: 20px;
     padding: 3rem 2rem;
     color: var(--ch-white);
@@ -646,7 +647,7 @@
 /* ══════════════════════════════════════════════════════════
    SECTION 08 — APPROACH / TIMELINE
 ══════════════════════════════════════════════════════════ */
-.ch-approach { background: linear-gradient(135deg, var(--ch-navy) 0%, #0d1f4e 100%); }
+.ch-approach { background: var(--ch-navy); }
 .ch-timeline {
     display: flex;
     flex-direction: column;
@@ -690,7 +691,7 @@
 /* ══════════════════════════════════════════════════════════
    SECTION 10 — CHENNAI BUSINESS AREAS
 ══════════════════════════════════════════════════════════ */
-.ch-regional { background: linear-gradient(135deg, #0d1f4e 0%, var(--ch-navy-mid) 100%); }
+.ch-regional { background: var(--ch-navy); }
 .ch-regional__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -760,8 +761,8 @@
    SECTION 12 — FINAL CTA
 ══════════════════════════════════════════════════════════ */
 .ch-cta-banner {
-    background: linear-gradient(135deg, var(--ch-navy) 0%, var(--ch-navy-mid) 50%, #1d4ed8 100%);
-    padding: 6rem 0;
+    background: var(--ch-navy);
+    padding: clamp(3.5rem, 6dvh, 6rem) 0 !important;
     position: relative;
     overflow: hidden;
 }
@@ -878,17 +879,48 @@
 }
 .ch-hero__ctas {
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.75rem;
 }
 .ch-hero__ctas .ch-btn {
     width: auto !important;
     min-width: 0;
     min-height: 48px;
-    padding: 0.65rem 0.85rem;
-    font-size: 0.82rem;
+    padding: 0.65rem 1.05rem;
+    font-size: 0.86rem;
     white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+    .ch-hero {
+        min-height: auto !important;
+        padding: clamp(96px, 12dvh, 120px) 0 3rem !important;
+    }
+    .ch-hero__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .ch-hero__ctas {
+        justify-content: center;
+    }
+    .ch-hero__stats {
+        justify-content: center;
+    }
+    .ch-hero__visual {
+        max-width: 560px;
+        width: 100%;
+        margin-inline: auto;
+    }
+    .ch-services-overview__inner,
+    .ch-benefits__inner,
+    .ch-why__inner {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+    .ch-section__header--left {
+        text-align: center;
+    }
 }
 
 @media (max-width: 600px) {
@@ -897,13 +929,23 @@
     .ch-hero__inner,
     .ch-hero__content { min-width: 0; width: 100%; }
     .ch-container { padding-left: 1rem; padding-right: 1rem; }
-    .ch-hero { padding: 5.5rem 0 2rem; }
-    .ch-hero__inner { padding-bottom: 2.5rem; }
+    .ch-hero { padding: 5.5rem 0 2.5rem !important; min-height: auto !important; }
+    .ch-section { padding: 3rem 0 !important; }
+    .ch-cta-banner { padding: 3rem 0 !important; }
+    .ch-hero__inner { gap: 2rem; padding-bottom: 0; }
     .ch-hero__content { text-align: center; }
     .ch-hero__content .ch-tag { max-width: 100%; white-space: normal; justify-content: center; font-size: .62rem; letter-spacing: .06em; }
     .ch-hero__heading { font-size: clamp(1.7rem, 8vw, 2.25rem); line-height: 1.14; overflow-wrap: anywhere; }
     .ch-hero__sub { font-size: .98rem; line-height: 1.5; }
     .ch-hero__desc { font-size: .9rem; line-height: 1.65; }
     .ch-hero__ctas { width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-    .ch-hero__ctas .ch-btn { width: 100% !important; max-width: 100%; white-space: normal; }
+    .ch-hero__ctas .ch-btn,
+    .ch-cta-banner__btns .ch-btn { width: 100% !important; max-width: 100%; white-space: normal; text-align: center; justify-content: center; }
+    .ch-benefits__visual-card { padding: 1.75rem 1.25rem; }
+    .ch-usecase-panel,
+    .ch-workflow { padding: 1.25rem; }
+}
+
+@media (max-width: 420px) {
+    .ch-benefits__visual-metrics { grid-template-columns: 1fr; }
 }

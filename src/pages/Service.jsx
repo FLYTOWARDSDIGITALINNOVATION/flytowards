@@ -301,9 +301,9 @@ const Service = () => {
     return (
         <main className="services-page" style={{
             position: 'relative', 
-            overflow: 'hidden', 
+            overflowX: 'clip', 
             background: '#ffffff', 
-            minHeight: '100vh', 
+            minHeight: '100dvh', 
             fontFamily: "'Outfit', sans-serif", 
             color: '#0f172a', 
             width: '100%', 
@@ -331,7 +331,33 @@ const Service = () => {
                     padding: 0 !important;
                     width: 100% !important;
                     max-width: 100% !important;
-                    overflow-x: hidden !important;
+                    overflow-x: clip !important;
+                }
+                .services-page section {
+                    width: 100% !important;
+                    max-width: none !important;
+                    margin: 0 !important;
+                    box-sizing: border-box !important;
+                    overflow-x: clip;
+                    padding: clamp(56px, 7vw, 96px) max(4%, calc((100% - 1480px) / 2)) !important;
+                }
+                .services-page section.hero {
+                    min-height: clamp(480px, 72dvh, 700px) !important;
+                    padding-top: clamp(112px, 12dvh, 140px) !important;
+                    padding-bottom: clamp(56px, 7dvh, 80px) !important;
+                }
+                .services-page section.hero > div,
+                .services-page section > div[style*="max-width: 1200px"],
+                .services-page section > div[style*="max-width: 1100px"] {
+                    width: 100% !important;
+                    max-width: 1480px !important;
+                    margin-inline: auto !important;
+                }
+                .services-page .grid {
+                    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+                }
+                .services-page .service-decision-grid {
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
                 }
                 .svc-yellow-glow {
                     box-shadow: 0 10px 30px rgba(250, 204, 21, 0.25);
@@ -344,6 +370,25 @@ const Service = () => {
                     box-sizing: border-box !important;
                 }
 
+                @media (max-width: 1120px) {
+                    .services-page .service-process-grid,
+                    .services-page .service-decision-grid {
+                        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+                    }
+                }
+
+                @media (max-width: 960px) {
+                    .services-page section.hero {
+                        min-height: auto !important;
+                        padding-top: 104px !important;
+                        padding-bottom: 56px !important;
+                    }
+                    .services-page .hero .grid-2 {
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        gap: 2.25rem !important;
+                    }
+                }
+
                 @media (max-width: 768px) {
                     .services-page,
                     .services-page * {
@@ -352,9 +397,11 @@ const Service = () => {
                     }
 
                     .services-page section {
-                        max-width: 100%;
-                        padding-left: 1rem !important;
-                        padding-right: 1rem !important;
+                        padding: 52px 4% !important;
+                    }
+                    .services-page section.hero {
+                        padding-top: 96px !important;
+                        padding-bottom: 44px !important;
                     }
 
                     .services-page section > div,
@@ -478,7 +525,7 @@ const Service = () => {
 
             {/* Intro Section - Clean Open 2-Column Split Feature Statement */}
             <section style={{ padding: '80px 8%', background: 'transparent' }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'center' }} data-aos="fade-up">
+                <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3rem', alignItems: 'center' }} data-aos="fade-up">
                     <div style={{ borderLeft: '4px solid #FACC15', paddingLeft: '2rem' }}>
                         <span style={{ fontSize: '0.85rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: '#1F2937', display: 'inline-block', marginBottom: '0.75rem', background: '#FEF9C3', padding: '4px 12px', borderRadius: '20px' }}>
                             Our Strategic Focus

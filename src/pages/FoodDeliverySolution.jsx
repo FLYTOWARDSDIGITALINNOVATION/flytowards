@@ -179,11 +179,12 @@ export default function FoodDeliverySolution() {
   --amber:#eab308;--dark:#1e1b4b;--soft:#f7f8fa;
   --orange:#facc15;--red:#ef4444;--green:#10b981;
   background:#fff;color:var(--ink);
-  font-family:'Outfit',sans-serif;overflow-x:hidden
+  font-family:'Outfit',sans-serif;width:100%;overflow-x:clip
 }
 .fd-page *{box-sizing:border-box}
-.fd-wrap{width:min(1180px,90%);margin:auto}
-.fd-section{padding:80px 0}
+.fd-page > section{max-width:none!important;width:100%!important;margin:0!important;overflow-x:clip}
+.fd-wrap{width:min(1480px,92%);margin:auto}
+.fd-page .fd-section{padding:clamp(56px,7vw,80px) 0!important}
 .fd-soft{background:var(--soft)}
 
 /* ── Tag & heading ── */
@@ -209,8 +210,8 @@ export default function FoodDeliverySolution() {
 .fd-secondary{border:1px solid #1e1b4b!important;background:#fff;color:#1e1b4b}
 
 /* ── Hero ── */
-.fd-hero{
-  min-height:650px;padding:140px 0 80px;display:flex;align-items:center;
+.fd-page .fd-hero{
+  min-height:clamp(480px,70dvh,650px)!important;padding:clamp(112px,12dvh,140px) 0 clamp(56px,7dvh,80px)!important;display:flex;align-items:center;
   background:#fff
 }
 .fd-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -352,6 +353,7 @@ export default function FoodDeliverySolution() {
 
 /* ── Responsive ── */
 @media(max-width:960px){
+  .fd-page .fd-hero{min-height:auto!important;padding:104px 0 56px!important}
   .fd-hero-grid,.fd-benefits-grid,.fd-vs-grid{grid-template-columns:1fr}
   .fd-dashboard{max-width:580px;margin:auto}
   .fd-grid{grid-template-columns:repeat(2,1fr)}
@@ -359,9 +361,9 @@ export default function FoodDeliverySolution() {
   .fd-app-mock{position:static}
 }
 @media(max-width:620px){
-  .fd-section{padding:58px 0}
+  .fd-page .fd-section{padding:52px 0!important}
   .fd-wrap{width:calc(100% - 28px)}
-  .fd-hero{padding:120px 0 56px}
+  .fd-page .fd-hero{padding:96px 0 48px!important}
   .fd-page h1{font-size:clamp(2.4rem,13vw,3.6rem)}
   .fd-grid,.fd-grid-2,.fd-hls,.fd-steps,.fd-security{grid-template-columns:1fr}
   .fd-actions .fd-btn{width:100%}

@@ -149,12 +149,14 @@ const Internship = () => {
 
     return (
         <motion.main
+            className="internship-page"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             style={{
                 background: '#ffffff',
-                minHeight: '100vh',
+                minHeight: '100dvh',
+                overflowX: 'clip',
                 fontFamily: "'Outfit', sans-serif",
                 '--primary': '#FACC15'
             }}
@@ -166,9 +168,16 @@ const Internship = () => {
                     box-sizing: border-box;
                 }
 
+                .internship-page > section {
+                    max-width: none !important;
+                    width: 100% !important;
+                    margin: 0 !important;
+                    overflow-x: clip;
+                }
+
                 .max-w-1200 {
-                    width: 100%;
-                    max-width: 1200px;
+                    width: min(92%, 1480px);
+                    max-width: 1480px;
                     margin: 0 auto;
                 }
 
@@ -178,7 +187,7 @@ const Internship = () => {
 
                 .hero-visual {
                     position: relative;
-                    padding: 200px 2rem 100px;
+                    padding: clamp(112px, 14dvh, 175px) clamp(16px, 4vw, 32px) clamp(56px, 8dvh, 100px);
                     background: transparent;
                     color: #1e1b4b;
                     overflow: hidden;
@@ -422,6 +431,12 @@ const Internship = () => {
                 /* =========================
                    RESPONSIVE
                 ========================= */
+
+                @media (max-width: 1200px) {
+                    .program-grid.program-grid-four {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
 
                 @media (max-width: 968px) {
                     .program-grid {

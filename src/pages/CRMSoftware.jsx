@@ -174,11 +174,12 @@ export default function CRMSoftware() {
   --ink:#142B4A;--muted:#657185;--line:#e6eaf0;--gold:#facc15;
   --amber:#eab308;--dark:#142B4A;--soft:#f7f8fa;--blue:#142B4A;
   background:#fff;color:var(--ink);
-  font-family:'Outfit',sans-serif;overflow-x:hidden
+  font-family:'Outfit',sans-serif;width:100%;overflow-x:clip
 }
 .cr-page *{box-sizing:border-box}
-.cr-wrap{width:min(1180px,90%);margin:auto}
-.cr-section{padding:80px 0}
+.cr-page > section{max-width:none!important;width:100%!important;margin:0!important;overflow-x:clip}
+.cr-wrap{width:min(1480px,92%);margin:auto}
+.cr-page .cr-section{padding:clamp(56px,7vw,80px) 0!important}
 .cr-soft{background:var(--soft)}
 
 /* ── Tag & heading ── */
@@ -206,8 +207,8 @@ export default function CRMSoftware() {
 .cr-secondary{border:1px solid #cbd2dc!important;background:#fff;color:#273449}
 
 /* ── Hero ── */
-.cr-hero{
-  min-height:650px;padding:140px 0 80px;display:flex;align-items:center;
+.cr-page .cr-hero{
+  min-height:clamp(480px,70dvh,650px)!important;padding:clamp(112px,12dvh,140px) 0 clamp(56px,7dvh,80px)!important;display:flex;align-items:center;
   background:#fff
 }
 .cr-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -347,6 +348,7 @@ export default function CRMSoftware() {
 
 /* ── Responsive ── */
 @media(max-width:960px){
+  .cr-page .cr-hero{min-height:auto!important;padding:104px 0 56px!important}
   .cr-hero-grid,.cr-benefits-grid,.cr-vs-grid{grid-template-columns:1fr}
   .cr-dashboard{max-width:580px;margin:auto}
   .cr-grid{grid-template-columns:repeat(2,1fr)}
@@ -354,9 +356,9 @@ export default function CRMSoftware() {
   .cr-pipeline-visual{position:static}
 }
 @media(max-width:620px){
-  .cr-section{padding:58px 0}
+  .cr-page .cr-section{padding:52px 0!important}
   .cr-wrap{width:calc(100% - 28px)}
-  .cr-hero{padding:120px 0 56px}
+  .cr-page .cr-hero{padding:96px 0 48px!important}
   .cr-page h1{font-size:clamp(2.4rem,13vw,3.6rem)}
   .cr-grid,.cr-grid-2,.cr-hls,.cr-steps,.cr-security{grid-template-columns:1fr}
   .cr-actions .cr-btn{width:100%}

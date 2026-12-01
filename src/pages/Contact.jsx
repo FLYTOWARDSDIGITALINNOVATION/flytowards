@@ -39,7 +39,73 @@ const Contact = () => {
     const subjectOptions = ['Digital Marketing', 'Web Development'];
 
     return (
-        <main>
+        <main className="contact-page" style={{ width: '100%', overflowX: 'clip' }}>
+            <style>{`
+                .contact-page > section {
+                    max-width: none !important;
+                    width: 100% !important;
+                    margin: 0 !important;
+                    box-sizing: border-box !important;
+                    overflow-x: clip;
+                    padding-inline: max(4%, calc((100% - 1480px) / 2)) !important;
+                }
+                .contact-page > section:first-of-type {
+                    padding-top: clamp(112px, 12dvh, 140px) !important;
+                }
+                .contact-page > section > div {
+                    width: 100% !important;
+                    max-width: 1480px !important;
+                    margin-inline: auto !important;
+                    box-sizing: border-box !important;
+                }
+                .contact-page .hero {
+                    min-height: clamp(340px, 48dvh, 520px) !important;
+                    padding-top: clamp(64px, 8dvh, 100px) !important;
+                    padding-bottom: 2.5rem !important;
+                }
+                .contact-page .hero > div {
+                    max-width: 820px !important;
+                }
+                .contact-page .contact-hero-actions {
+                    flex-wrap: wrap !important;
+                }
+                .contact-page .contact-hero-action {
+                    min-height: 44px;
+                    max-width: 100%;
+                    text-align: center;
+                }
+                @media (max-width: 968px) {
+                    .contact-page .contact-details-grid {
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        gap: 2.5rem !important;
+                    }
+                    .contact-page .hero {
+                        min-height: auto !important;
+                    }
+                }
+                @media (max-width: 600px) {
+                    .contact-page > section:first-of-type {
+                        padding-top: 96px !important;
+                    }
+                    .contact-page .contact-hero-actions {
+                        flex-direction: column !important;
+                        align-items: stretch !important;
+                    }
+                    .contact-page .contact-hero-action {
+                        width: 100%;
+                    }
+                    .contact-page .contact-form-card {
+                        padding: 1.5rem 1.15rem !important;
+                    }
+                    .contact-page [aria-hidden="true"][style*="-14px"] {
+                        right: 0 !important;
+                        bottom: 0 !important;
+                    }
+                    .contact-page img {
+                        min-height: 240px !important;
+                    }
+                }
+            `}</style>
             <div className="mesh-bg"></div>
 
             <motion.section
@@ -419,7 +485,7 @@ const Contact = () => {
                                 <span aria-hidden="true" style={{ display: 'block', width: '30px', height: '4px', marginBottom: '0.9rem', borderRadius: '5px', background: '#EAB308' }} />
                                 <h3 style={{ margin: '0 0 0.55rem', color: '#1F2937', fontSize: '1.12rem', lineHeight: 1.35 }}>{service.title}</h3>
                                 <p style={{ flex: 1, margin: '0 0 1rem', color: '#64748B', lineHeight: 1.65 }}>{service.description}</p>
-                                <Link to={service.path} style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#854D0E', fontWeight: 800, lineHeight: 1.4, textDecoration: 'none' }}>
+                                <Link to={service.path} style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#1e1b4b', fontWeight: 800, lineHeight: 1.4, textDecoration: 'none' }}>
                                     {service.action} <ArrowRight size={15} />
                                 </Link>
                             </motion.article>
@@ -466,7 +532,7 @@ const Contact = () => {
                                 whileHover={{ y: -4, boxShadow: '0 16px 30px rgba(31, 41, 55, 0.08)' }}
                                 style={{ padding: '1.4rem', border: '1px solid #E2E8F0', borderRadius: '18px', background: 'linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%)', boxShadow: '0 7px 20px rgba(31, 41, 55, 0.045)' }}
                             >
-                                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', marginBottom: '0.9rem', borderRadius: '12px', background: '#FEF3C7', color: '#854D0E', fontSize: '0.82rem', fontWeight: 850 }}>{step.number}</span>
+                                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', marginBottom: '0.9rem', borderRadius: '12px', background: '#FEF3C7', color: '#1e1b4b', fontSize: '0.82rem', fontWeight: 850 }}>{step.number}</span>
                                 <h3 style={{ margin: '0 0 0.6rem', color: '#1F2937', fontSize: '1.08rem', lineHeight: 1.4 }}>{step.title}</h3>
                                 <p style={{ margin: 0, color: '#64748B', lineHeight: 1.65 }}>{step.description}</p>
                             </motion.article>

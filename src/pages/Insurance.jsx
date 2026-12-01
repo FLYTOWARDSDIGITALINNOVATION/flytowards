@@ -723,18 +723,19 @@ const Insurance = () => {
                     position: relative;
                     z-index: 1;
                     background: transparent;
+                    overflow-x: clip;
                 }
 
                 .ins-container {
-                    max-width: 1200px;
+                    width: min(92%, 1480px);
+                    max-width: 1480px;
                     margin: 0 auto;
-                    padding: 0 1.5rem;
-                    width: 100%;
+                    padding: 0 clamp(0.75rem, 2vw, 1.5rem);
                     box-sizing: border-box;
                 }
 
                 .ins-section {
-                    padding: 90px 0;
+                    padding: clamp(3.25rem, 5.5dvh, 5.25rem) 0 !important;
                     position: relative;
                 }
 
@@ -1937,7 +1938,7 @@ const Insurance = () => {
 
                 @media (max-width: 768px) {
                     .ins-section {
-                        padding: 60px 0;
+                        padding: 3rem 0 !important;
                     }
                     .solutions-grid,
                     .challenges-grid,
@@ -1950,16 +1951,36 @@ const Insurance = () => {
                         grid-template-columns: 1fr;
                     }
                     .final-cta-banner {
-                        padding: 3rem 1.5rem;
+                        padding: 2.5rem 1.25rem;
                     }
                     .editorial-tn-wrapper {
-                        padding: 2.25rem 1.5rem;
+                        padding: 2rem 1.25rem;
+                    }
+                }
+
+                @media (max-width: 600px) {
+                    .ins-hero-section {
+                        padding-top: 96px !important;
+                        padding-bottom: 48px !important;
+                    }
+                    .hero-tagline-pill {
+                        max-width: 100%;
+                        white-space: normal;
+                        text-align: center;
+                    }
+                    .ins-btn-primary,
+                    .ins-btn-outline {
+                        width: 100%;
+                        max-width: 100%;
+                        white-space: normal;
+                        text-align: center;
+                        box-sizing: border-box;
                     }
                 }
             `}</style>
 
             {/* SECTION 01 — HERO */}
-            <section className="ins-section" style={{ paddingTop: '130px', paddingBottom: '70px' }}>
+            <section className="ins-section ins-hero-section" style={{ paddingTop: 'clamp(104px, 11dvh, 132px)', paddingBottom: 'clamp(48px, 5.5dvh, 70px)' }}>
                 <div className="ins-container">
                     <div className="hero-tagline-pill">
                         <ShieldCheck size={18} color="#D97706" />

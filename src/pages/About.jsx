@@ -221,9 +221,9 @@ const About = () => {
     return (
         <main className="about-page" style={{ 
             position: 'relative', 
-            overflow: 'hidden',
+            overflowX: 'clip',
             background: '#ffffff',
-            minHeight: '100vh',
+            minHeight: '100dvh',
             fontFamily: "'Outfit', sans-serif",
             color: '#0f172a',
             width: '100%',
@@ -238,7 +238,41 @@ const About = () => {
                     padding: 0 !important;
                     width: 100% !important;
                     max-width: 100% !important;
-                    overflow-x: hidden !important;
+                    overflow-x: clip !important;
+                }
+                .about-page section {
+                    width: 100% !important;
+                    max-width: none !important;
+                    margin: 0 !important;
+                    box-sizing: border-box !important;
+                    overflow-x: clip;
+                }
+                .about-page section > div {
+                    width: min(92%, 1480px) !important;
+                    max-width: 1480px !important;
+                    margin-inline: auto !important;
+                    padding-inline: 0 !important;
+                    box-sizing: border-box !important;
+                }
+                .about-page #beliefs > div,
+                .about-page #cta > div {
+                    width: min(92%, 1240px) !important;
+                    max-width: 1240px !important;
+                }
+                .about-page section.hero {
+                    min-height: clamp(500px, 74dvh, 720px) !important;
+                    padding: clamp(112px, 12dvh, 140px) 0 clamp(56px, 7dvh, 80px) !important;
+                }
+                .about-page section:not(.hero) {
+                    padding: clamp(56px, 7vw, 96px) 0 !important;
+                }
+                .about-page #who-we-are [style*="flex-wrap: wrap"] > div {
+                    min-width: 0 !important;
+                    max-width: 100% !important;
+                    flex: 1 1 min(100%, 420px) !important;
+                }
+                .about-page #who-we-are a {
+                    justify-content: space-between !important;
                 }
                 .full-bleed-yellow {
                     width: 100% !important;
@@ -273,6 +307,77 @@ const About = () => {
                 }
                 .about-page #commitments .commitments-single-row p {
                     color: #D1D5DB !important;
+                }
+                @media (max-width: 1120px) {
+                    .about-page .steps-single-row-grid,
+                    .about-page .commitments-single-row {
+                        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+                    }
+                }
+                @media (max-width: 960px) {
+                    .about-page section.hero {
+                        min-height: auto !important;
+                        padding: 104px 0 56px !important;
+                    }
+                    .about-page .hero .grid-2 {
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        gap: 2.25rem !important;
+                    }
+                    .about-page #purpose .purpose-items-grid {
+                        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
+                    }
+                }
+                @media (max-width: 600px) {
+                    .about-page section.hero {
+                        padding: 92px 0 40px !important;
+                    }
+                    .about-page section:not(.hero) {
+                        padding: 52px 0 !important;
+                    }
+                    .about-page .steps-single-row-grid,
+                    .about-page .commitments-single-row {
+                        grid-template-columns: minmax(0, 1fr) !important;
+                    }
+                    .about-page .hero .btn {
+                        width: 100%;
+                        justify-content: center;
+                        text-align: center;
+                        box-sizing: border-box;
+                    }
+                    .about-page #purpose h2,
+                    .about-page #why-us h2,
+                    .about-page #beliefs h2,
+                    .about-page #cta h2 {
+                        font-size: clamp(1.75rem, 8vw, 2.3rem) !important;
+                        line-height: 1.15 !important;
+                    }
+                    .about-page #purpose .purpose-items-grid {
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        gap: 0.8rem !important;
+                    }
+                    .about-page #purpose .purpose-item {
+                        min-width: 0;
+                        padding: 1rem !important;
+                        border-radius: 18px !important;
+                    }
+                    .about-page #cta .about-cta-actions {
+                        flex-direction: column !important;
+                        align-items: stretch !important;
+                        gap: 0.75rem !important;
+                    }
+                    .about-page #cta .about-cta-actions a {
+                        width: 100%;
+                        max-width: 100%;
+                        justify-content: center;
+                        padding: 1rem 1.25rem !important;
+                        font-size: 1rem !important;
+                        text-align: center;
+                        box-sizing: border-box;
+                    }
+                    .about-page #faq .about-faq-item {
+                        padding: 1rem !important;
+                        border-radius: 16px !important;
+                    }
                 }
             `}</style>
 
@@ -436,9 +541,9 @@ const About = () => {
                         </p>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.25rem', maxWidth: '1100px', margin: '0 auto' }}>
+                    <div className="purpose-items-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.25rem', maxWidth: '1100px', margin: '0 auto' }}>
                         {purposeItems.map((item, idx) => (
-                            <div key={idx} data-aos="fade-up" data-aos-delay={idx * 40} style={{ 
+                            <div key={idx} className="purpose-item" data-aos="fade-up" data-aos-delay={idx * 40} style={{ 
                                 padding: '1.1rem 1.6rem', 
                                 borderRadius: '50px', 
                                 display: 'flex', 
@@ -1101,7 +1206,7 @@ const About = () => {
                                     text: "Whether planning a new application, replacing a legacy system, or automating processes, the conversation starts with understanding your requirement."
                                 }
                             ].map((item, idx) => (
-                                <div key={idx} style={{
+                                <div key={idx} className="about-faq-item" style={{
                                     display: 'flex',
                                     gap: '1.25rem',
                                     alignItems: 'flex-start',
@@ -1285,7 +1390,7 @@ const About = () => {
                                         </div>
                                     </div>
                                     <div style={{
-                                        maxHeight: isOpen ? '300px' : '0px',
+                                        maxHeight: isOpen ? '1000px' : '0px',
                                         overflow: 'hidden',
                                         transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                                         opacity: isOpen ? 1 : 0
@@ -1327,7 +1432,7 @@ const About = () => {
                         Your software requirement starts with a business need. Tell us what you are trying to improve, automate, replace or build. Our team can discuss the requirement, understand the context and explore the right development approach.
                     </p>
 
-                    <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <div className="about-cta-actions" style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
                         <Link to="/contact" style={{
                             padding: '1.25rem 2.75rem',
                             fontSize: '1.1rem',

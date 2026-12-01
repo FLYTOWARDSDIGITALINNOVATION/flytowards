@@ -11,11 +11,11 @@ const Construction = () => {
     }, []);
 
     return (
-        <main style={{ padding: '120px 8% 100px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative' }}>
+        <main className="construction-page" style={{ padding: '120px 8% 100px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative' }}>
             <div className="mesh-bg"></div>
 
             {/* Hero Section */}
-            <div style={{ width: '100%', maxWidth: '1200px', margin: '0 auto 3rem', display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(320px, 0.8fr)', alignItems: 'center', gap: '3rem', textAlign: 'left', position: 'relative', zIndex: 2 }}>
+            <div className="construction-hero-grid" style={{ width: '100%', maxWidth: '1200px', margin: '0 auto 3rem', display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(320px, 0.8fr)', alignItems: 'center', gap: '3rem', textAlign: 'left', position: 'relative', zIndex: 2 }}>
             <div style={{ maxWidth: 'none', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.75rem', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
                 <span className="home-badge-tag" style={{
                     display: 'inline-flex',

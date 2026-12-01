@@ -227,10 +227,10 @@ const Industries = () => {
             className="industries-page"
             style={{
                 background: "#ffffff",
-                minHeight: "100vh",
+                minHeight: "100dvh",
                 fontFamily: "'Outfit', sans-serif",
                 color: "#0f172a",
-                overflowX: "hidden",
+                overflowX: "clip",
             }}
         >
             {/* Google Fonts + Custom Styles */}
@@ -344,9 +344,19 @@ const Industries = () => {
                     }
                 }
 
-                .section-inner {
-                    width: min(1400px, 92%);
-                    margin: 0 auto;
+                .industries-page > section {
+                    max-width: none !important;
+                    width: 100% !important;
+                    margin: 0 !important;
+                    box-sizing: border-box !important;
+                    overflow-x: clip;
+                }
+
+                .industries-page .section-inner {
+                    width: min(92%, 1480px) !important;
+                    max-width: 1480px !important;
+                    margin-inline: auto !important;
+                    padding-inline: 0 !important;
                 }
 
                 .industries-grid {
@@ -375,17 +385,21 @@ const Industries = () => {
                 }
 
                 @media (max-width: 1100px) {
+                    .industries-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                    }
+
                     .industries-hero-grid {
                         grid-template-columns: minmax(0, 1fr) !important;
                         gap: 3rem !important;
                     }
 
                     .industries-hero-grid > div:last-child > div {
-                        width: calc(100% + 20px);
+                        width: 100%;
                         max-width: 720px;
                         margin: 0 auto;
                         position: relative;
-                        left: -10px;
+                        left: 0;
                         box-sizing: border-box;
                     }
                 }
@@ -500,11 +514,11 @@ const Industries = () => {
                     }
 
                     .industries-hero-grid > div:last-child > div {
-                        width: calc(100% + 20px);
+                        width: 100%;
                         max-width: 720px;
                         margin: 0 auto;
                         position: relative;
-                        left: -10px;
+                        left: 0;
                         box-sizing: border-box;
                     }
 

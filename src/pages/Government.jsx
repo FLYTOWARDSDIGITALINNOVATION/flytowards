@@ -521,10 +521,10 @@ const Government = () => {
                 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
                 /* ─── Base ─── */
-                .gov-page-wrapper { position: relative; z-index: 1; }
-                .gov-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; width: 100%; box-sizing: border-box; }
-                .gov-section { padding: 80px 0; position: relative; }
-                @media (max-width: 768px) { .gov-section { padding: 55px 0; } }
+                .gov-page-wrapper { position: relative; z-index: 1; overflow-x: clip; }
+                .gov-container { width: min(92%, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 clamp(0.75rem, 2vw, 1.5rem); box-sizing: border-box; }
+                .gov-section { padding: clamp(3.25rem, 5.5dvh, 5rem) 0 !important; position: relative; }
+                @media (max-width: 768px) { .gov-section { padding: 3rem 0 !important; } }
 
                 /* ─── Typography ─── */
                 .gov-heading-h2 {
@@ -1159,7 +1159,28 @@ const Government = () => {
                 .cta-banner::before {
                     display: none;
                 }
-                @media (max-width: 768px) { .cta-banner { padding: 3.5rem 1.5rem; } }
+                @media (max-width: 768px) { .cta-banner { padding: 3rem 1.25rem; border-radius: 24px; } }
+                @media (max-width: 600px) {
+                    .home-btn-primary,
+                    .home-btn-outline,
+                    .cta-btn-primary-white,
+                    .cta-btn-secondary-glass {
+                        white-space: normal;
+                        text-align: center;
+                        justify-content: center;
+                        width: 100%;
+                        max-width: 100%;
+                        box-sizing: border-box;
+                    }
+                    .hero-tagline-pill {
+                        max-width: 100%;
+                        white-space: normal;
+                        text-align: center;
+                    }
+                    .gov-hero-section {
+                        padding: 96px 0 48px !important;
+                    }
+                }
                 .cta-banner-content { max-width: 820px; margin: 0 auto; position: relative; z-index: 2; }
                 .cta-banner h2 {
                     font-size: clamp(2.2rem, 4vw, 3.4rem);
@@ -1211,7 +1232,7 @@ const Government = () => {
                 {/* =========================================================================
                     SECTION 01 — HERO
                 ========================================================================= */}
-                <section className="gov-section" style={{ paddingTop: '140px', paddingBottom: '80px', background: 'transparent' }}>
+                <section className="gov-section gov-hero-section" style={{ paddingTop: 'clamp(104px, 11dvh, 136px)', paddingBottom: 'clamp(48px, 6dvh, 72px)', background: 'transparent' }}>
                     <div className="gov-container">
                         <div className="hero-grid">
 

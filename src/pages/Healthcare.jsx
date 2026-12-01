@@ -130,7 +130,7 @@ const Healthcare = () => {
     };
 
     return (
-        <main style={{ padding: '120px 6% 100px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', background: '#ffffff', fontFamily: "'Outfit', sans-serif" }}>
+        <main className="healthcare-page" style={{ padding: '120px 6% 100px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', background: '#ffffff', fontFamily: "'Outfit', sans-serif" }}>
             <div className="mesh-bg"></div>
 
             {/* ════════════════════════════════════════════════════

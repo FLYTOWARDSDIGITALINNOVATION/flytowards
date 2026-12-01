@@ -36,6 +36,42 @@ iframe {
     height: auto;
 }
 
+/* Keep grid and flex content from forcing a page wider than the viewport. */
+:where(.app, main) :where(*, *::before, *::after) {
+    min-width: 0;
+}
+
+:where(.app, main) :where([style*="grid"], [class*="grid"], [class*="Grid"]) > *,
+:where(.app, main) :where([style*="flex"], [class*="flex"], [class*="Flex"]) > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:where(.app, main) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    :where(.app, main) table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    :where(.app, main) pre {
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    :where(.app, main) :where(button, input, select, textarea) {
+        max-width: 100%;
+    }
+}
+
 p, h1, h2, h3, h4, h5, h6, a, span {
     overflow-wrap: break-word;
     word-wrap: break-word;
@@ -232,9 +268,10 @@ h6 {
 .site-header {
     position: fixed;
     top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(94%, 1240px);
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(94%, 1480px);
     height: 72px;
     padding: 0 16px 0 24px;
     display: flex;
@@ -444,7 +481,7 @@ body.home-page nav {
     background: transparent;
 }
 
-@media (min-width: 969px) {
+@media (min-width: 1081px) {
     .dropdown--mega {
         position: static !important;
     }
@@ -558,19 +595,44 @@ body.home-page nav {
     z-index: 10001;
 }
 
-@media (min-width: 969px) {
+@media (min-width: 1081px) {
     .nav-menu {
         flex: 1 1 auto;
         min-width: 0;
         justify-content: center;
-        gap: clamp(0.55rem, 1.1vw, 1rem);
-        padding-right: 0.75rem;
-        padding-left: 0.75rem;
+        gap: clamp(0.45rem, 0.95vw, 1rem);
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
     }
 
     .nav-header-actions {
         margin-left: auto;
         gap: 10px;
+    }
+}
+
+@media (min-width: 1081px) and (max-width: 1260px) {
+    .site-header {
+        padding: 0 12px 0 16px;
+    }
+
+    .nav-menu {
+        gap: clamp(0.35rem, 0.65vw, 0.65rem);
+        padding-inline: 0.35rem;
+    }
+
+    .nav-menu > li > a,
+    .nav-menu .nav-dropdown-trigger > a {
+        font-size: clamp(12.5px, 1.05vw, 14px);
+    }
+
+    .nav-dropdown-trigger {
+        gap: 4px;
+    }
+
+    .nav-enquire-btn {
+        padding: 0 12px 0 16px !important;
+        font-size: 13px !important;
     }
 }
 
@@ -671,6 +733,7 @@ body.home-page nav {
 
 /* Mobile button hidden on desktop */
 
+.nav-menu > li.nav-btn-mobile,
 .nav-btn-mobile {
     display: none;
 }
@@ -682,7 +745,7 @@ body.home-page nav {
     left: 0;
     right: 0;
     bottom: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     background: transparent !important;
     backdrop-filter: none !important;
@@ -691,7 +754,8 @@ body.home-page nav {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 105px;
+    height: 100dvh;
+    padding: clamp(78px, 12dvh, 105px) 1rem 1rem;
     animation: fadeInModal 0.2s ease;
     pointer-events: auto;
 }
@@ -1784,6 +1848,19 @@ html.home-snap {
     gap: 1.25rem;
 }
 
+@media (max-width: 1120px) {
+    .about-capabilities-grid,
+    .about-why-grid,
+    .about-industries-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-process-grid,
+    .service-decision-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    }
+}
+
 @media (max-width: 900px) {
     .about-capabilities-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1837,6 +1914,79 @@ section {
     margin: 0 auto;
     box-sizing: border-box;
     overflow-x: clip;
+}
+
+/* Service & specialized sub-pages: full-bleed sections with responsive centered containers. */
+:is(
+    .ai-section,
+    .api-section,
+    .crm-section,
+    .cloud-section,
+    .erp-section,
+    .saas-section,
+    .consult-section,
+    .maint-section,
+    .mobile-section,
+    .csd-section,
+    .esd-section,
+    .wad-section,
+    .bpa-section,
+    .smd-section,
+    .uiux-section,
+    .webdev-page > section,
+    .whatsapp-api-page > section,
+    .ins-section,
+    .gov-section,
+    .hospitality-page > section:not(.hotel-shell),
+    .tn-page > section,
+    .ch-page > section,
+    .skl-page > section,
+    .tvl-page > section
+) {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+:is(
+    .ai-container,
+    .api-container,
+    .crm-container,
+    .cloud-container,
+    .erp-container,
+    .saas-container,
+    .consult-container,
+    .maint-container,
+    .mobile-container,
+    .csd-container,
+    .esd-container,
+    .wad-container,
+    .bpa-container,
+    .smd-container,
+    .uiux-container,
+    .ins-container,
+    .gov-container,
+    .hotel-shell,
+    .tn-container,
+    .ch-container,
+    .skl-container,
+    .tvl-container
+) {
+    width: min(92%, 1480px) !important;
+    max-width: 1480px !important;
+    margin-inline: auto !important;
+}
+
+.whatsapp-api-page .hero,
+.mobile-hero {
+    min-height: clamp(480px, 72dvh, 720px);
+}
+
+@media (max-width: 960px) {
+    .whatsapp-api-page .hero,
+    .mobile-hero {
+        min-height: auto;
+    }
 }
 
 /* Full width section */
@@ -3251,6 +3401,11 @@ footer {
     margin-bottom: 80px;
 }
 
+.footer-grid.max-w-1200 {
+    width: min(92%, 1480px);
+    max-width: 1480px;
+}
+
 /* =========================================================
    JOB CARD
 ========================================================= */
@@ -4002,7 +4157,8 @@ footer {
 
     /* Desktop enquire hidden */
 
-    .nav-btn-desktop {
+    .nav-btn-desktop,
+    .desktop-enquire {
         display: none !important;
     }
 
@@ -4018,7 +4174,8 @@ footer {
         width: min(88vw, 340px);
         max-width: 100%;
 
-        height: 100vh;
+        height: 100dvh;
+        overscroll-behavior: contain;
 
         display: flex;
 
@@ -4116,7 +4273,8 @@ footer {
 
     /* Mobile enquire button */
 
-    .nav-btn-mobile {
+    .nav-menu > li.nav-btn-mobile,
+.nav-btn-mobile {
         display: block;
 
         width: 100%;
@@ -5240,7 +5398,7 @@ footer {
 
 .manufacturing-page-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.45fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(min(100%, 340px), 0.75fr);
     gap: clamp(2.5rem, 5vw, 5rem);
     align-items: center;
 }
@@ -6131,3 +6289,378 @@ footer {
 .travel-page > .travel-hero { margin-bottom:4rem; }
 .education-page > section { padding:0 !important; }
 .logistics-solutions-section { padding:0 !important; }
+
+/* Unified responsive shell across all boxed Industry sub-pages */
+:is(
+    .manufacturing-page,
+    .construction-page,
+    .healthcare-page,
+    .education-page,
+    .logistics-page,
+    .retail-page,
+    .finance-page,
+    .travel-page
+) {
+    padding: clamp(92px, 10dvh, 120px) 0 clamp(48px, 6dvh, 80px) !important;
+    min-height: auto !important;
+    overflow-x: clip;
+}
+
+:is(
+    .manufacturing-page,
+    .construction-page,
+    .healthcare-page,
+    .education-page,
+    .logistics-page,
+    .retail-page,
+    .finance-page,
+    .travel-page
+) > :is(section, .construction-hero-grid, .healthcare-hero-grid, .logistics-hero-grid, .education-bottom-hero-grid) {
+    width: min(92%, 1480px) !important;
+    max-width: 1480px !important;
+    margin: 0 auto clamp(3rem, 5.5vw, 5rem) !important;
+    box-sizing: border-box;
+}
+
+:is(
+    .manufacturing-page,
+    .construction-page,
+    .healthcare-page,
+    .education-page,
+    .logistics-page,
+    .retail-page,
+    .finance-page,
+    .travel-page
+) > section:not(.construction-why):not(.construction-regional):not(.construction-final-cta):not(.construction-solutions-drawer):not(.retail-final-cta):not(.retail-solutions-drawer):not(.retail-software-scope):not(.retail-why):not(.retail-regional) {
+    padding: 0 !important;
+}
+
+:is(.retail-why, .retail-regional, .construction-why, .construction-regional) {
+    padding: clamp(1.5rem, 4.5vw, 3.25rem) !important;
+}
+
+:is(.retail-final-cta, .construction-final-cta) {
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem) !important;
+}
+
+:is(.retail-solutions-drawer, .construction-solutions-drawer, .retail-software-scope) {
+    padding: clamp(1.5rem, 4vw, 3rem) !important;
+}
+
+:is(
+    .manufacturing-page,
+    .construction-page,
+    .healthcare-page,
+    .education-page,
+    .logistics-page,
+    .retail-page,
+    .finance-page,
+    .travel-page
+) > :last-child {
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 960px) {
+    :is(
+        .manufacturing-page-hero,
+        .manufacturing-software-hero,
+        .construction-hero-grid,
+        .construction-bottom-hero,
+        .healthcare-hero-grid,
+        .logistics-hero-grid,
+        .education-bottom-hero-grid,
+        .retail-hero,
+        .retail-bottom-hero,
+        .finance-hero,
+        .travel-hero,
+        .manufacturing-benefits,
+        .manufacturing-region__inner,
+        .construction-overview,
+        .construction-benefits-section,
+        .construction-why,
+        .construction-faq-section,
+        .construction-regional,
+        .retail-two-col,
+        .retail-benefits-section,
+        .retail-why,
+        .retail-faq-section,
+        .retail-regional,
+        .retail-software-scope
+    ) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 2.25rem !important;
+    }
+
+    :is(
+        .manufacturing-dashboard,
+        .healthcare-dashboard,
+        .retail-hero-visual,
+        .finance-dashboard,
+        .travel-dashboard
+    ) {
+        max-width: 680px;
+        width: 100%;
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+
+    :is(.construction-faq-intro, .retail-faq-intro) {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    :is(
+        .manufacturing-page,
+        .construction-page,
+        .healthcare-page,
+        .education-page,
+        .logistics-page,
+        .retail-page,
+        .finance-page,
+        .travel-page
+    ) {
+        padding: 88px 0 44px !important;
+    }
+
+    :is(
+        .manufacturing-page,
+        .construction-page,
+        .healthcare-page,
+        .education-page,
+        .logistics-page,
+        .retail-page,
+        .finance-page,
+        .travel-page
+    ) :is(.btn, a, .home-badge-tag, .education-badge, .construction-kicker, .retail-kicker, .construction-final-cta nav a, .retail-final-cta nav a, .construction-primary-link, .retail-primary-link) {
+        max-width: 100%;
+        white-space: normal !important;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    :is(.manufacturing-dashboard__float, .healthcare-dashboard__float, .retail-hero-note) {
+        position: static;
+        margin-top: 0.75rem;
+    }
+}
+
+@media (max-width: 420px) {
+    :is(
+        .manufacturing-dashboard__metrics,
+        .healthcare-dashboard__metrics,
+        .benefits-dash-kpis,
+        .construction-dash-kpis,
+        .retail-dash-metrics,
+        .finance-dash-kpis,
+        .finance-dash-bottom,
+        .travel-dash-summary,
+        .travel-claims
+    ) {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Navbar responsive tablet/laptop drawer breakpoint (<= 1080px) and compact 320px header */
+@media (max-width: 1080px) {
+    .site-header {
+        top: 12px;
+        width: 95%;
+        height: 64px;
+        padding: 0 12px 0 18px;
+    }
+
+    .logo img,
+    .site-logo-img {
+        height: 44px !important;
+    }
+
+    .nav-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        z-index: 10001;
+    }
+
+    .menu-icon {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .nav-btn-desktop,
+    .desktop-enquire {
+        display: none !important;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        transform: translateX(100%);
+        width: min(88vw, 340px);
+        max-width: 100%;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 1.1rem;
+        padding: 5.5rem 1.5rem 2.5rem;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+        z-index: 10000;
+        visibility: hidden;
+        pointer-events: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s ease;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .nav-menu > li {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .nav-menu > li > a {
+        width: 100%;
+        height: auto;
+        min-height: 48px;
+        padding: 12px 10px;
+        font-size: 1.1rem !important;
+        font-weight: 700 !important;
+        color: #1F2937 !important;
+        justify-content: center;
+    }
+
+    .nav-dropdown-trigger {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-menu .nav-dropdown-trigger > a {
+        width: auto;
+        min-height: 48px;
+        padding: 12px 4px;
+        font-size: 1.1rem !important;
+        font-weight: 700 !important;
+        color: #1F2937 !important;
+    }
+
+    .nav-menu > li > a::after,
+    .nav-menu .nav-dropdown-trigger > a::after {
+        display: none;
+    }
+
+    .nav-dropdown-toggle {
+        min-height: 44px;
+        padding: 10px;
+    }
+
+    .nav-menu > li.nav-btn-mobile,
+    .nav-btn-mobile {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 0.75rem;
+    }
+
+    .nav-btn-mobile .nav-enquire-btn {
+        width: 100%;
+        height: 46px;
+        padding: 0 18px !important;
+    }
+
+    .dropdown-menu {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0.5rem 0 !important;
+        padding: 1rem !important;
+        transform: none !important;
+        display: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        background: #F9FAFB !important;
+        border: 1px solid rgba(229, 231, 235, 0.8) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04) !important;
+        backdrop-filter: none !important;
+    }
+
+    .mega-menu-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+    }
+
+    .mega-menu-col {
+        text-align: center;
+        align-items: center;
+    }
+
+    .mega-menu-header {
+        justify-content: center;
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .mega-menu-list a {
+        text-align: center;
+        font-size: 0.95rem;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .dropdown:hover > .dropdown-menu {
+        display: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    .dropdown-menu.show,
+    .nav-menu .dropdown.mobile-active > .dropdown-menu {
+        display: block !important;
+        left: 0 !important;
+        right: 0 !important;
+        transform: none !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-header {
+        top: 10px !important;
+        width: 96% !important;
+        height: 58px !important;
+        padding: 0 10px 0 14px !important;
+    }
+
+    .logo img,
+    .site-logo-img {
+        height: 34px !important;
+    }
+
+    .nav-header-actions {
+        gap: 8px;
+    }
+
+    .nav-search-btn,
+    .menu-icon {
+        width: 38px;
+        height: 38px;
+    }
+}

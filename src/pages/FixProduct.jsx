@@ -163,22 +163,23 @@ export default function FixProduct() {
             <style>{`
 /* ══════════════════════════════════════════════════════════════
    FIX BUSINESS MANAGEMENT SOFTWARE  —  fx-* namespace
-   COLOUR PALETTE: Yellow #facc15 / Black #0f0f0f / White #ffffff
+   COLOUR PALETTE: Yellow #facc15 / Navy #111827 / White #ffffff
    NO other hues used anywhere in this file
 ══════════════════════════════════════════════════════════════ */
 .fx-page{
   --Y:#facc15;   /* yellow  */
-  --B:#0f0f0f;   /* black   */
+  --B:#111827;   /* navy    */
   --W:#ffffff;   /* white   */
   --G:#f5f5f5;   /* near-white soft bg */
   --M:#5a5a5a;   /* mid-grey muted text */
   --L:#e0e0e0;   /* light border */
   background:var(--W);color:var(--B);
-  font-family:'Outfit',sans-serif;overflow-x:hidden
+  font-family:'Outfit',sans-serif;width:100%;overflow-x:clip
 }
 .fx-page *{box-sizing:border-box}
-.fx-wrap{width:min(1180px,90%);margin:auto}
-.fx-section{padding:80px 0}
+.fx-page > section{max-width:none!important;width:100%!important;margin:0!important;overflow-x:clip}
+.fx-wrap{width:min(1480px,92%);margin:auto}
+.fx-page .fx-section{padding:clamp(56px,7vw,80px) 0!important}
 .fx-dark{background:var(--B);color:var(--W)}
 .fx-soft{background:var(--G)}
 
@@ -217,8 +218,8 @@ export default function FixProduct() {
 .fx-outline-dark{background:transparent;color:var(--B);border:2px solid var(--B)!important}
 
 /* ══ HERO ════════════════════════════════════════════════════════════ */
-.fx-hero{
-  min-height:660px;padding:140px 0 80px;
+.fx-page .fx-hero{
+  min-height:clamp(480px,70dvh,660px)!important;padding:clamp(112px,12dvh,140px) 0 clamp(56px,7dvh,80px)!important;
   background:var(--W);
   position:relative;overflow:hidden
 }
@@ -254,33 +255,33 @@ export default function FixProduct() {
 /* ── FIX Dashboard ── */
 .fx-dashboard{
   border-radius:22px;padding:18px;
-  background:#1a1a1a;border:1px solid #333;
+  background:#1f2937;border:1px solid #334155;
   box-shadow:0 0 60px rgba(250,204,21,.12)
 }
 .fx-dash-top{display:flex;justify-content:space-between;padding:4px 4px 14px}
 .fx-dash-title{color:var(--Y);font-weight:900;font-size:.95rem}
 .fx-dash-label{color:#666;font-size:.78rem;font-weight:700}
-.fx-dash-body{background:#111;border-radius:14px;padding:16px}
+.fx-dash-body{background:#111827;border-radius:14px;padding:16px}
 /* project rows */
 .fx-proj-row{
   display:flex;flex-direction:column;gap:6px;
   padding:12px;border-radius:12px;margin-bottom:8px;
-  border:1px solid #2a2a2a;transition:border-color .3s,background .3s
+  border:1px solid #334155;transition:border-color .3s,background .3s
 }
-.fx-proj-row.fx-active{border-color:var(--Y);background:#1f1a00}
+.fx-proj-row.fx-active{border-color:var(--Y);background:#273449}
 .fx-proj-row:last-child{margin-bottom:0}
 .fx-proj-top{display:flex;justify-content:space-between;align-items:center}
 .fx-proj-name{font-weight:800;font-size:.88rem;color:#fff}
 .fx-proj-status{font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:99px;background:var(--Y);color:var(--B)}
-.fx-proj-bar-wrap{height:6px;background:#2a2a2a;border-radius:99px;overflow:hidden}
+.fx-proj-bar-wrap{height:6px;background:#475569;border-radius:99px;overflow:hidden}
 .fx-proj-bar{height:100%;background:var(--Y);border-radius:99px;transition:width .8s ease}
 .fx-proj-pct{font-size:.72rem;color:#888;text-align:right;margin-top:3px}
 /* stat row */
 .fx-statrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.fx-stat{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:11px;text-align:center}
+.fx-stat{background:#1f2937;border:1px solid #334155;border-radius:12px;padding:11px;text-align:center}
 .fx-stat-val{display:block;font-size:1.3rem;font-weight:900;color:var(--Y)}
 .fx-stat-lbl{font-size:.72rem;color:#888}
-.fx-dash-badge{display:flex;align-items:center;gap:6px;padding:11px 13px;background:#1a1a1a;border:1px solid #333;border-radius:12px;font-size:.72rem;font-weight:800;color:var(--Y);margin-top:10px}
+.fx-dash-badge{display:flex;align-items:center;gap:6px;padding:11px 13px;background:#1f2937;border:1px solid #334155;border-radius:12px;font-size:.72rem;font-weight:800;color:var(--Y);margin-top:10px}
 
 /* ── Float animation ── */
 .fx-float{animation:fxFloat 6s ease-in-out infinite}
@@ -296,14 +297,14 @@ export default function FixProduct() {
 .fx-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(250,204,21,.18);border-color:var(--Y)}
 .fx-card h3{font-size:1.05rem;margin:0 0 8px;color:var(--B)}
 .fx-card p{color:var(--M);font-size:.9rem;line-height:1.65;margin:0}
-.fx-dark .fx-card{background:#1a1a1a;border-color:#2a2a2a;color:var(--W)}
+.fx-dark .fx-card{background:#1f2937;border-color:#334155;color:var(--W)}
 .fx-dark .fx-card h3{color:var(--W)}
 .fx-dark .fx-card p{color:#aaa}
 .fx-dark .fx-card:hover{border-color:var(--Y);box-shadow:0 16px 40px rgba(250,204,21,.2)}
 .fx-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:var(--Y);color:var(--B);margin-bottom:14px}
 .fx-num{font-size:.74rem;color:var(--Y);font-weight:900;letter-spacing:.1em;margin-bottom:9px}
 .fx-chip{display:inline-block;background:#f0f0f0;color:#555;border-radius:7px;padding:5px 7px;font-size:.7rem;margin:8px 3px 0 0}
-.fx-dark .fx-chip{background:#2a2a2a;color:#aaa}
+.fx-dark .fx-chip{background:#334155;color:#cbd5e1}
 
 /* ── Scroll-reveal ── */
 .fx-reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
@@ -311,7 +312,7 @@ export default function FixProduct() {
 
 /* ── Steps ── */
 .fx-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.fx-step{background:var(--B);border:1px solid #2a2a2a;border-radius:15px;padding:14px 12px;transition:border-color .25s}
+.fx-step{background:var(--B);border:1px solid #334155;border-radius:15px;padding:14px 12px;transition:border-color .25s}
 .fx-step:hover{border-color:var(--Y)}
 .fx-step-num{
   display:grid;place-items:center;width:34px;height:34px;
@@ -324,19 +325,19 @@ export default function FixProduct() {
   display:flex;align-items:center;justify-content:center;
   flex-wrap:wrap;gap:7px;margin-top:20px;font-size:.76rem;font-weight:800
 }
-.fx-flow span{border:1px solid #2a2a2a;padding:7px 12px;border-radius:99px;background:#1a1a1a;color:#ccc}
+.fx-flow span{border:1px solid #334155;padding:7px 12px;border-radius:99px;background:#1f2937;color:#cbd5e1}
 .fx-flow-arr{color:var(--Y)}
 
 /* ── Benefits ── */
 .fx-benefits-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:40px;align-items:center}
-.fx-visual{background:var(--B);border:1px solid #2a2a2a;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.fx-visual{background:var(--B);border:1px solid #334155;border-radius:22px;padding:24px;position:relative;overflow:hidden}
 .fx-visual::before{
   content:'';position:absolute;inset:0;
   background-image:linear-gradient(rgba(250,204,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(250,204,21,.05) 1px,transparent 1px);
   background-size:30px 30px
 }
 .fx-visual > *{position:relative;z-index:1}
-.fx-vrow{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #1f1f1f;color:#ccc}
+.fx-vrow{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #273449;color:#cbd5e1}
 .fx-vrow b{color:var(--Y);font-weight:900}
 .fx-benefit{display:grid;grid-template-columns:38px 1fr;gap:11px;padding:13px 0;border-bottom:1px solid var(--L)}
 .fx-benefit:last-child{border:0}
@@ -384,7 +385,7 @@ export default function FixProduct() {
   background:#fffde7;color:#5a4b00;font-size:.85rem;line-height:1.55
 }
 .fx-warning svg{flex:none;color:#a07d00}
-.fx-warn-dark{background:#1f1a00;color:#facc15;border-color:var(--Y)}
+.fx-warn-dark{background:#273449;color:#facc15;border-color:var(--Y)}
 .fx-warn-dark svg{color:var(--Y)}
 
 /* ── FAQ ── */
@@ -421,6 +422,7 @@ export default function FixProduct() {
 
 /* ══ Responsive ══ */
 @media(max-width:960px){
+  .fx-page .fx-hero{min-height:auto!important;padding:104px 0 56px!important}
   .fx-hero-grid,.fx-benefits-grid{grid-template-columns:1fr}
   .fx-dashboard{max-width:580px;margin:auto}
   .fx-grid{grid-template-columns:repeat(2,1fr)}
@@ -429,9 +431,9 @@ export default function FixProduct() {
   .fx-doc-grid{grid-template-columns:1fr}
 }
 @media(max-width:620px){
-  .fx-section{padding:58px 0}
+  .fx-page .fx-section{padding:52px 0!important}
   .fx-wrap{width:calc(100% - 28px)}
-  .fx-hero{padding:120px 0 56px}
+  .fx-page .fx-hero{padding:96px 0 48px!important}
   .fx-page h1{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}
   .fx-grid,.fx-grid-2,.fx-hls,.fx-steps{grid-template-columns:1fr}
   .fx-actions .fx-btn{width:100%}

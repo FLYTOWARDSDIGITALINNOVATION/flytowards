@@ -279,10 +279,13 @@ export default function FlyrollProduct() {
         <>
             <style>{`
                 /* ── Reset / Base ──────────────────────────────── */
-                .fr-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; overflow-x: hidden; }
+                .fr-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; width: 100%; overflow-x: clip; }
                 .fr-page *, .fr-page *::before, .fr-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
-                .fr-wrap  { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-                .fr-section { padding: 80px 0; }
+                .fr-page > section { max-width: none !important; width: 100% !important; margin: 0 !important; overflow-x: clip; }
+                .fr-wrap  { width: min(92%, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 clamp(8px, 1.5vw, 24px); }
+                .fr-page .fr-section { padding: clamp(56px, 7vw, 80px) 0 !important; }
+                .fr-page .fr-hero { padding: clamp(112px, 12dvh, 140px) 0 clamp(56px, 7dvh, 80px) !important; background: linear-gradient(135deg, #fff 55%, #fffbe6); }
+                .fr-page .fr-cta-banner { background: linear-gradient(135deg, #1e1b4b 0%, #29245f 100%); padding: clamp(56px, 7vw, 80px) 0 !important; text-align: center; }
                 .fr-section-dark { background: #1e1b4b; color: #fff; }
                 .fr-section-soft { background: #f8fafc; }
                 .fr-section-blue { background: #1e1b4b; }
@@ -337,21 +340,21 @@ export default function FlyrollProduct() {
                 .fr-dash-title { color: #fff; font-weight: 700; font-size: 0.9rem; }
                 .fr-dash-live { color: #22c55e; font-size: 0.75rem; font-weight: 600; }
                 .fr-dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
-                .fr-stat { background: #111827; border-radius: 10px; padding: 12px 10px; text-align: center; }
+                .fr-stat { background: #29245f; border-radius: 10px; padding: 12px 10px; text-align: center; }
                 .fr-stat-label { display: block; font-size: 0.65rem; color: #6b7280; margin-bottom: 4px; }
                 .fr-stat-value { display: block; font-size: 1.1rem; font-weight: 800; color: #facc15; }
                 .fr-stat-sub { display: block; font-size: 0.65rem; color: #374151; margin-top: 2px; }
                 .fr-task-list { display: flex; flex-direction: column; gap: 8px; }
-                .fr-task-row { background: #111827; border-radius: 10px; padding: 10px 12px; border: 1px solid transparent; transition: border-color 0.3s; }
+                .fr-task-row { background: #29245f; border-radius: 10px; padding: 10px 12px; border: 1px solid transparent; transition: border-color 0.3s; }
                 .fr-task-active { border-color: #facc15; }
                 .fr-task-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
                 .fr-task-id { font-size: 0.7rem; color: #facc15; font-weight: 700; min-width: 48px; }
                 .fr-task-name { font-size: 0.8rem; color: #e5e7eb; flex: 1; font-weight: 600; }
                 .fr-task-status { font-size: 0.7rem; font-weight: 700; }
-                .fr-task-bar-track { height: 4px; background: #1f2937; border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+                .fr-task-bar-track { height: 4px; background: #39346d; border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
                 .fr-task-bar { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
                 .fr-task-team { font-size: 0.65rem; color: #6b7280; }
-                .fr-dash-footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1f2937; font-size: 0.75rem; color: #4b5563; }
+                .fr-dash-footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #39346d; font-size: 0.75rem; color: #94a3b8; }
 
                 /* ── SECTION 02 — OVERVIEW ─────────────────────── */
                 .fr-overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
@@ -376,12 +379,12 @@ export default function FlyrollProduct() {
                 .fr-feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
                 @media(max-width:900px){ .fr-feat-grid { grid-template-columns: 1fr 1fr; } }
                 @media(max-width:580px){ .fr-feat-grid { grid-template-columns: 1fr; } }
-                .fr-feat-card { background: #111827; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #1f2937; transition: border-color 0.3s, transform 0.3s; }
+                .fr-feat-card { background: #29245f; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #39346d; transition: border-color 0.3s, transform 0.3s; }
                 .fr-feat-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .fr-feat-num { font-size: 1.8rem; font-weight: 900; color: rgba(250,204,21,0.15); line-height: 1; margin-bottom: 10px; }
                 .fr-feat-card h4 { color: #facc15; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
                 .fr-feat-card p  { color: #9ca3af; font-size: 0.8rem; line-height: 1.6; margin-bottom: 10px; }
-                .fr-feat-fns { font-size: 0.75rem; color: #4b5563; line-height: 1.6; padding-top: 10px; border-top: 1px solid #1f2937; }
+                .fr-feat-fns { font-size: 0.75rem; color: #cbd5e1; line-height: 1.6; padding-top: 10px; border-top: 1px solid #39346d; }
                 .fr-feat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #facc15; font-weight: 700; margin-bottom: 4px; }
 
                 /* ── SECTION 05 — HOW IT WORKS ─────────────────── */
@@ -397,7 +400,7 @@ export default function FlyrollProduct() {
                 .fr-workflow-bar { margin-top: 36px; background: #1e1b4b; border-radius: 12px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
                 .fr-wf-step-label { font-size: 0.78rem; font-weight: 600; color: #facc15; }
                 .fr-wf-arrow { color: #374151; font-size: 0.9rem; }
-                .fr-example-bar { margin-top: 12px; background: #111827; border-radius: 10px; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+                .fr-example-bar { margin-top: 12px; background: #29245f; border-radius: 10px; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
                 .fr-ex-step { font-size: 0.75rem; color: #9ca3af; }
 
                 /* ── SECTION 06 — BENEFITS ─────────────────────── */
@@ -415,7 +418,7 @@ export default function FlyrollProduct() {
                 .fr-bd-row { margin-bottom: 16px; }
                 .fr-bd-meta { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.8rem; color: #9ca3af; }
                 .fr-bd-meta strong { color: #fff; }
-                .fr-bd-track { height: 6px; background: #1f2937; border-radius: 3px; overflow: hidden; }
+                .fr-bd-track { height: 6px; background: #39346d; border-radius: 3px; overflow: hidden; }
                 .fr-bd-bar { height: 100%; width: var(--w); background: linear-gradient(90deg,#facc15,#facc15); border-radius: 3px; animation: fr-grow 1.4s ease forwards; }
                 @keyframes fr-grow { from { width: 0 } to { width: var(--w) } }
 
@@ -423,7 +426,7 @@ export default function FlyrollProduct() {
                 .fr-ind-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
                 @media(max-width:900px){ .fr-ind-grid { grid-template-columns: 1fr 1fr; } }
                 @media(max-width:580px){ .fr-ind-grid { grid-template-columns: 1fr; } }
-                .fr-ind-card { background: #111827; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #1f2937; transition: border-color 0.3s, transform 0.3s; }
+                .fr-ind-card { background: #29245f; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #39346d; transition: border-color 0.3s, transform 0.3s; }
                 .fr-ind-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .fr-ind-icon { width: 48px; height: 48px; background: rgba(250,204,21,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: #facc15; }
                 .fr-ind-card h4 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
@@ -440,7 +443,7 @@ export default function FlyrollProduct() {
                 .fr-comp-hint { display: none; }
                 @media(max-width:640px) { .fr-comp-scroll { overflow-x: scroll; touch-action: pan-x pan-y; } .fr-comp-hint { display: block; margin-top: 8px; text-align: right; color: #6b7280; font-size: .72rem; } }
                 .fr-comp-table thead th { background: #1e1b4b; color: #fff; padding: 14px 18px; font-size: 0.85rem; text-align: left; }
-                .fr-comp-table thead th:nth-child(2) { background: #111827; }
+                .fr-comp-table thead th:nth-child(2) { background: #29245f; }
                 .fr-comp-table thead th:nth-child(3) { background: #facc15; color: #1e1b4b; }
                 .fr-comp-table tbody tr:nth-child(even) { background: #f8fafc; }
                 .fr-comp-table tbody tr:nth-child(odd) { background: #fff; }
@@ -454,7 +457,7 @@ export default function FlyrollProduct() {
                 .fr-const-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
                 @media(max-width:900px){ .fr-const-grid { grid-template-columns: 1fr; } }
                 .fr-const-uses { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
-                .fr-const-item { display: flex; gap: 14px; padding: 16px; background: #111827; border-radius: 12px; }
+                .fr-const-item { display: flex; gap: 14px; padding: 16px; background: #29245f; border-radius: 12px; }
                 .fr-const-icon { width: 38px; height: 38px; background: rgba(250,204,21,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #facc15; }
                 .fr-const-item h4 { color: #fff; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
                 .fr-const-item p  { color: #6b7280; font-size: 0.78rem; line-height: 1.6; }
@@ -466,7 +469,7 @@ export default function FlyrollProduct() {
                 @keyframes fr-slide-r { from{opacity:0;transform:translateX(-16px)} to{opacity:1;transform:translateX(0)} }
                 .fr-wf-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
                 .fr-wf-label { font-size: 0.82rem; color: #d1d5db; }
-                .fr-wf-line { flex: 1; height: 1px; background: #1f2937; margin-left: auto; }
+                .fr-wf-line { flex: 1; height: 1px; background: #39346d; margin-left: auto; }
 
                 /* ── SECTION 10 — CONSIDERATIONS ──────────────── */
                 .fr-cons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
@@ -499,10 +502,18 @@ export default function FlyrollProduct() {
                 .fr-faq-open .fr-faq-body { max-height: 300px; padding: 0 22px 18px; }
 
                 /* ── SECTION 13 — FINAL CTA ────────────────────── */
-                .fr-cta-banner { background: linear-gradient(135deg, #1e1b4b 0%, #29245f 100%); padding: 80px 0; text-align: center; }
                 .fr-cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
                 .fr-cta-banner p  { color: #9ca3af; font-size: 1rem; max-width: 640px; margin: 0 auto 32px; line-height: 1.75; }
                 .fr-cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+                @media(max-width:600px) {
+                  .fr-ov-cards { grid-template-columns: minmax(0, 1fr); }
+                  .fr-btn-row, .fr-cta-row { flex-direction: column; align-items: stretch; }
+                  .fr-btn-row a, .fr-cta-row a { width: 100%; justify-content: center; text-align: center; }
+                  .fr-dashboard { padding: 14px; }
+                  .fr-dash-stats { gap: 6px; }
+                  .fr-stat { min-width: 0; padding: 10px 6px; }
+                  .fr-dash-footer { flex-wrap: wrap; gap: 6px; }
+                }
             `}</style>
 
             <div className="fr-page">

@@ -80,13 +80,13 @@ const Navbar = () => {
     };
 
     const handleMouseEnter = (name) => {
-        if (window.innerWidth > 968) {
+        if (window.innerWidth > 1080) {
             setActiveDropdown(name);
         }
     };
 
     const handleMouseLeave = () => {
-        if (window.innerWidth > 968) {
+        if (window.innerWidth > 1080) {
             setActiveDropdown(null);
         }
     };
@@ -422,6 +422,15 @@ const Navbar = () => {
                         className={isActive('/contact')}
                     >
                         Contact
+                    </Link>
+                </li>
+
+                <li className="nav-btn-mobile" onClick={closeMenu}>
+                    <Link to="/contact#enquiry-form" className="nav-enquire-btn">
+                        Get Started
+                        <span className="nav-btn-icon-circle">
+                            <ArrowRight size={15} color="#1F2937" />
+                        </span>
                     </Link>
                 </li>
             </ul>

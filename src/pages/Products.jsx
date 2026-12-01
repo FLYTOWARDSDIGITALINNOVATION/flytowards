@@ -201,19 +201,25 @@ export default function Products() {
         <>
             <style>{`
                 /* ── Reset / Base ──────────────────────────────── */
-                .pp-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; overflow-x: hidden; }
+                .pp-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; width: 100%; overflow-x: clip; }
                 .pp-page *, .pp-page *::before, .pp-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
-                .pp-wrap  { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-                .pp-section { padding: 80px 0; }
-                .pp-section-dark { background: #0f0f0f; color: #fff; }
+                .pp-page > section { max-width: none !important; width: 100% !important; margin: 0 !important; overflow-x: clip; }
+                .pp-wrap  { width: min(92%, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 clamp(8px, 1.5vw, 24px); }
+                .pp-page .pp-section { padding: clamp(56px, 7vw, 80px) 0 !important; }
+                .pp-page .pp-hero { padding: clamp(112px, 12dvh, 140px) 0 clamp(56px, 7dvh, 80px) !important; background: #fff; }
+                .pp-page .pp-cta-banner { background: #111827; padding: clamp(56px, 7vw, 80px) 0 !important; text-align: center; }
+                .pp-section-dark { background: #111827; color: #fff; }
                 .pp-section-soft { background: #f9f8f5; }
                 @media(max-width:600px) {
-                  .pp-section-dark .pp-wrap { width: 100%; min-width: 0; padding-inline: 18px; }
+                  .pp-section-dark .pp-wrap { width: 92%; min-width: 0; padding-inline: 8px; }
                   .pp-diff-grid, .pp-diff-grid > .pp-reveal:last-child { min-width: 0; width: 100%; }
                   .pp-ind-links { grid-template-columns: minmax(0, 1fr); width: 100%; gap: 10px; }
                   .pp-ind-link { box-sizing: border-box; width: 100%; min-width: 0; min-height: 60px; padding: 12px 14px; font-size: .9rem; }
                   .pp-diff-grid > .pp-reveal:last-child > div:last-child { width: 100%; }
                   .pp-diff-grid .pp-btn-primary { display: flex; box-sizing: border-box; width: 100%; max-width: 100%; justify-content: center; white-space: normal; text-align: center; padding-inline: 14px; }
+                  .pp-btn-row, .pp-cta-row { flex-direction: column; align-items: stretch; }
+                  .pp-btn-row a, .pp-cta-row a { width: 100%; justify-content: center; text-align: center; }
+                  .pp-links-grid { grid-template-columns: minmax(0, 1fr) !important; }
                 }
 
                 /* ── Reveal animation ──────────────────────────── */
@@ -254,44 +260,43 @@ export default function Products() {
                 .pp-bullets-light li svg { color: #facc15; }
 
                 /* ── SECTION 01 — HERO ─────────────────────────── */
-                .pp-hero { padding: 100px 0 80px; background: #fff; }
-                .pp-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-                @media(max-width:900px){ .pp-hero-grid { grid-template-columns: 1fr; } }
+                .pp-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 60px); align-items: center; }
+                @media(max-width:900px){ .pp-hero-grid { grid-template-columns: minmax(0, 1fr); } }
 
                 /* ── Dashboard ─────────────────────────────────── */
                 .pp-dashboard {
-                    background: #0f0f0f; border-radius: 20px; padding: 24px;
-                    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+                    background: #111827; border-radius: 20px; padding: 24px;
+                    box-shadow: 0 24px 60px rgba(15,23,42,0.24);
                     animation: pp-float 5s ease-in-out infinite;
                 }
                 @keyframes pp-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
                 .pp-dash-badge { display: inline-block; background: rgba(250,204,21,0.12); color: #facc15; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 14px; }
                 .pp-dash-title { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 16px; }
                 .pp-dash-modules { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-                .pp-module { background: #1a1a1a; border-radius: 10px; padding: 12px 14px; border: 1.5px solid #2a2a2a; transition: border-color 0.4s; }
+                .pp-module { background: #1f2937; border-radius: 10px; padding: 12px 14px; border: 1.5px solid #334155; transition: border-color 0.4s; }
                 .pp-module-active { border-color: #facc15; }
                 .pp-module-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
                 .pp-module-icon { font-size: 1rem; }
                 .pp-module-label { font-size: 0.8rem; color: #ccc; flex: 1; font-weight: 600; }
                 .pp-module-val { font-size: 0.75rem; color: #facc15; font-weight: 700; }
-                .pp-module-track { height: 4px; background: #2a2a2a; border-radius: 2px; overflow: hidden; }
+                .pp-module-track { height: 4px; background: #334155; border-radius: 2px; overflow: hidden; }
                 .pp-module-bar { height: 100%; background: linear-gradient(90deg,#facc15,#f59e0b); border-radius: 2px; transition: width 0.6s ease; }
-                .pp-dash-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 0.8rem; }
+                .pp-dash-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #273449; font-size: 0.8rem; }
                 .pp-dash-row:last-of-type { border-bottom: none; }
                 .pp-dash-row-label { color: #888; }
                 .pp-dash-row-val { color: #ccc; font-weight: 600; }
-                .pp-dash-footer { margin-top: 14px; font-size: 0.72rem; color: #555; text-align: center; }
+                .pp-dash-footer { margin-top: 14px; font-size: 0.72rem; color: #94a3b8; text-align: center; }
 
                 /* ── SECTION 02 — PRODUCTS OVERVIEW ───────────── */
                 .pp-products-intro { max-width: 760px; }
                 .pp-prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
                 @media(max-width:800px){ .pp-prod-grid { grid-template-columns: 1fr; } }
-                .pp-prod-card { background: #0f0f0f; border-radius: 18px; padding: 32px 28px; border: 2px solid #1a1a1a; transition: border-color 0.3s, transform 0.3s; }
+                .pp-prod-card { background: #111827; border-radius: 18px; padding: 32px 28px; border: 2px solid #253247; transition: border-color 0.3s, transform 0.3s; }
                 .pp-prod-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .pp-prod-icon { width: 54px; height: 54px; background: rgba(250,204,21,0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: #facc15; }
                 .pp-prod-card h3 { color: #fff; font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
-                .pp-prod-card p  { color: #888; font-size: 0.85rem; line-height: 1.65; margin-bottom: 14px; }
-                .pp-prod-note { font-size: 0.75rem; color: #555; padding: 10px 12px; background: rgba(255,255,255,0.03); border-radius: 8px; margin: 14px 0; border-left: 2px solid #facc15; line-height: 1.6; }
+                .pp-prod-card p  { color: #aab6c8; font-size: 0.85rem; line-height: 1.65; margin-bottom: 14px; }
+                .pp-prod-note { font-size: 0.75rem; color: #aab6c8; padding: 10px 12px; background: #1f2937; border-radius: 8px; margin: 14px 0; border-left: 2px solid #facc15; line-height: 1.6; }
                 .pp-prod-cta { display: inline-flex; align-items: center; gap: 6px; color: #facc15; font-size: 0.85rem; font-weight: 700; text-decoration: none; margin-top: 6px; transition: gap 0.2s; }
                 .pp-prod-cta:hover { gap: 10px; }
 
@@ -312,7 +317,7 @@ export default function Products() {
                 .pp-checklist-item:hover { background: #fffde7; }
                 .pp-checklist-num { font-weight: 900; color: #facc15; font-size: 0.8rem; min-width: 20px; }
                 .pp-choosing-grid > .pp-reveal:last-child { display: flex; }
-                .pp-advice { display: flex; flex: 1; flex-direction: column; background: #0f0f0f; border-radius: 14px; padding: 28px; }
+                .pp-advice { display: flex; flex: 1; flex-direction: column; background: #111827; border-radius: 14px; padding: 28px; }
                 .pp-advice h4 { color: #facc15; font-size: 1.75rem; font-weight: 700; line-height: 1.3; margin-bottom: 16px; }
                 .pp-advice p  { color: #aaa; font-size: 1.12rem; line-height: 1.75; }
                 .pp-advice p + p { margin-top: 14px !important; }
@@ -324,10 +329,10 @@ export default function Products() {
                 .pp-diff-grid > .pp-reveal:last-child { display: flex; flex-direction: column; }
                 .pp-diff-grid > .pp-reveal:last-child > div:last-child { margin-top: auto !important; padding-top: 24px; }
                 .pp-criteria-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-                .pp-criteria-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: #fff; padding: 8px 12px; background: #1a1a1a; border-radius: 8px; }
+                .pp-criteria-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: #fff; padding: 8px 12px; background: #1f2937; border-radius: 8px; }
                 .pp-criteria-item svg { color: #facc15; flex-shrink: 0; margin-top: 1px; }
                 .pp-ind-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-                .pp-ind-link { display: flex; min-height: 76px; align-items: center; gap: 10px; padding: 16px 18px; background: #1a1a1a; border-radius: 10px; color: #ccc; text-decoration: none; font-size: 0.95rem; font-weight: 600; border: 1px solid #2a2a2a; transition: border-color 0.2s, color 0.2s; }
+                .pp-ind-link { display: flex; min-height: 76px; align-items: center; gap: 10px; padding: 16px 18px; background: #1f2937; border-radius: 10px; color: #ccc; text-decoration: none; font-size: 0.95rem; font-weight: 600; border: 1px solid #334155; transition: border-color 0.2s, color 0.2s; }
                 .pp-ind-link:hover { border-color: #facc15; color: #facc15; }
                 .pp-ind-link svg { color: #facc15; flex-shrink: 0; }
 
@@ -342,7 +347,7 @@ export default function Products() {
                 .pp-custom-need:hover { border-color: #facc15; }
                 .pp-custom-need svg { color: #facc15; flex-shrink: 0; margin-top: 1px; }
                 .pp-dev-services { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-                .pp-dev-link { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #0f0f0f; border-radius: 10px; color: #ccc; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid #2a2a2a; transition: border-color 0.2s, color 0.2s; }
+                .pp-dev-link { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #1f2937; border-radius: 10px; color: #ccc; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid #334155; transition: border-color 0.2s, color 0.2s; }
                 .pp-dev-link:hover { border-color: #facc15; color: #facc15; }
                 .pp-dev-link svg { color: #facc15; flex-shrink: 0; }
                 .pp-dev-link span { flex: 1; }
@@ -353,7 +358,7 @@ export default function Products() {
                 .pp-links-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 32px; }
                 @media(max-width:900px){ .pp-links-grid { grid-template-columns: repeat(2,1fr); } }
                 @media(max-width:580px){ .pp-links-grid { grid-template-columns: 1fr 1fr; } }
-                .pp-int-link { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #1a1a1a; border-radius: 10px; color: #ccc; text-decoration: none; font-size: 0.78rem; font-weight: 600; border: 1px solid #2a2a2a; transition: border-color 0.2s, color 0.2s; }
+                .pp-int-link { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #1f2937; border-radius: 10px; color: #ccc; text-decoration: none; font-size: 0.78rem; font-weight: 600; border: 1px solid #334155; transition: border-color 0.2s, color 0.2s; }
                 .pp-int-link:hover { border-color: #facc15; color: #facc15; }
                 .pp-int-link svg { color: #facc15; flex-shrink: 0; }
 

@@ -284,10 +284,13 @@ export default function SmartCRM() {
         <>
             <style>{`
                 /* ── Reset / Base ──────────────────────────────── */
-                .sc-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; overflow-x: hidden; }
+                .sc-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; width: 100%; overflow-x: clip; }
                 .sc-page *, .sc-page *::before, .sc-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
-                .sc-wrap  { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-                .sc-section { padding: 80px 0; }
+                .sc-page > section { max-width: none !important; width: 100% !important; margin: 0 !important; overflow-x: clip; }
+                .sc-wrap  { width: min(92%, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 clamp(8px, 1.5vw, 24px); }
+                .sc-page .sc-section { padding: clamp(56px, 7vw, 80px) 0 !important; }
+                .sc-page .sc-hero { padding: clamp(112px, 12dvh, 140px) 0 clamp(56px, 7dvh, 80px) !important; background: #fff; }
+                .sc-page .sc-cta-banner { background: #111827; padding: clamp(56px, 7vw, 80px) 0 !important; text-align: center; }
                 .sc-section-dark { background: #1e1b4b; color: #fff; }
                 .sc-section-soft { background: #f9f8f5; }
                 .sc-section-yellow { background: #facc15; }
@@ -314,7 +317,7 @@ export default function SmartCRM() {
                 .sc-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #facc15; color: #0f0f0f; font-weight: 700; font-size: 0.95rem; padding: 14px 26px; border-radius: 50px; border: none; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
                 .sc-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(250,204,21,0.45); }
                 .sc-btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #0f0f0f; font-weight: 600; font-size: 0.95rem; padding: 14px 26px; border-radius: 50px; border: 2px solid #0f0f0f; cursor: pointer; text-decoration: none; transition: all 0.2s; }
-                .sc-btn-outline:hover { background: #0f0f0f; color: #facc15; }
+                .sc-btn-outline:hover { background: #111827; color: #facc15; }
                 .sc-btn-outline-light { color: #facc15; border-color: #facc15; }
                 .sc-btn-outline-light:hover { background: #facc15; color: #0f0f0f; }
 
@@ -330,7 +333,7 @@ export default function SmartCRM() {
 
                 /* ── Dashboard widget ──────────────────────────── */
                 .sc-dashboard {
-                    background: #0f0f0f; border-radius: 20px; padding: 24px;
+                    background: #111827; border-radius: 20px; padding: 24px;
                     box-shadow: 0 24px 60px rgba(0,0,0,0.25);
                     animation: sc-float 5s ease-in-out infinite;
                 }
@@ -340,21 +343,21 @@ export default function SmartCRM() {
                 .sc-dash-title { color: #fff; font-weight: 700; font-size: 0.9rem; }
                 .sc-dash-ai { font-size: 0.75rem; font-weight: 700; color: #facc15; }
                 .sc-dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
-                .sc-stat { background: #1a1a1a; border-radius: 10px; padding: 12px 10px; text-align: center; }
+                .sc-stat { background: #1f2937; border-radius: 10px; padding: 12px 10px; text-align: center; }
                 .sc-stat-label { display: block; font-size: 0.65rem; color: #888; margin-bottom: 4px; }
                 .sc-stat-value { display: block; font-size: 1.1rem; font-weight: 800; color: #facc15; }
                 .sc-stat-sub { display: block; font-size: 0.65rem; color: #555; margin-top: 2px; }
                 .sc-lead-list { display: flex; flex-direction: column; gap: 0; }
                 .sc-lead-head { display: grid; grid-template-columns: 60px 1fr 90px 80px; font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 1px; padding: 6px 8px 8px; border-bottom: 1px solid #222; }
                 .sc-lead-row { display: grid; grid-template-columns: 60px 1fr 90px 80px; padding: 10px 8px; border-radius: 8px; transition: background 0.3s; align-items: center; }
-                .sc-lead-active { background: #1a1a1a; }
+                .sc-lead-active { background: #1f2937; }
                 .sc-lead-id { font-size: 0.7rem; color: #facc15; font-weight: 700; }
                 .sc-lead-name { font-size: 0.78rem; color: #ddd; }
                 .sc-lead-score { display: flex; align-items: center; gap: 6px; }
                 .sc-score-bar { display: block; height: 4px; background: #facc15; border-radius: 2px; transition: width 0.6s ease; }
                 .sc-score-val { font-size: 0.75rem; font-weight: 700; min-width: 24px; }
                 .sc-lead-stage { font-size: 0.72rem; font-weight: 700; }
-                .sc-dash-footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1a1a1a; font-size: 0.75rem; color: #555; }
+                .sc-dash-footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #334155; font-size: 0.75rem; color: #94a3b8; }
                 @media(max-width:580px){
                     .sc-dashboard { width: 100%; min-width: 0; padding: 14px; }
                     .sc-dash-header { gap: 8px; flex-wrap: wrap; }
@@ -378,7 +381,7 @@ export default function SmartCRM() {
                 .sc-overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
                 @media(max-width:900px){ .sc-overview-grid { grid-template-columns: 1fr; } }
                 .sc-ov-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-                .sc-ov-card { background: #0f0f0f; border-radius: 14px; padding: 22px 18px; border: 1.5px solid #1a1a1a; transition: border-color 0.3s; }
+                .sc-ov-card { background: #111827; border-radius: 14px; padding: 22px 18px; border: 1.5px solid #253247; transition: border-color 0.3s; }
                 .sc-ov-card:hover { border-color: #facc15; }
                 .sc-ov-icon { width: 44px; height: 44px; background: rgba(250,204,21,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #facc15; }
                 .sc-ov-card h4 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
@@ -398,7 +401,7 @@ export default function SmartCRM() {
                 .sc-feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
                 @media(max-width:900px){ .sc-feat-grid { grid-template-columns: 1fr 1fr; } }
                 @media(max-width:580px){ .sc-feat-grid { grid-template-columns: 1fr; } }
-                .sc-feat-card { background: #1a1a1a; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #2a2a2a; transition: border-color 0.3s, transform 0.3s; }
+                .sc-feat-card { background: #1f2937; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #334155; transition: border-color 0.3s, transform 0.3s; }
                 .sc-feat-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .sc-feat-num { font-size: 1.8rem; font-weight: 900; color: rgba(250,204,21,0.1); line-height: 1; margin-bottom: 10px; }
                 .sc-feat-card h4 { color: #facc15; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
@@ -417,7 +420,7 @@ export default function SmartCRM() {
                 .sc-step-num { width: 56px; height: 56px; border-radius: 50%; background: #facc15; color: #0f0f0f; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(250,204,21,0.4); position: relative; z-index: 1; }
                 .sc-step h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
                 .sc-step p  { font-size: 0.75rem; color: #888; line-height: 1.6; }
-                .sc-workflow-bar { margin-top: 36px; background: #1a1a1a; border-radius: 12px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+                .sc-workflow-bar { margin-top: 36px; background: #111827; border-radius: 12px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
                 .sc-wf-label { font-size: 0.78rem; font-weight: 600; color: #facc15; }
                 .sc-wf-arrow { color: #444; }
 
@@ -430,12 +433,12 @@ export default function SmartCRM() {
                 .sc-benefit-item h4 { font-weight: 700; font-size: 0.95rem; color: #0f0f0f; margin-bottom: 6px; }
                 .sc-benefit-item p  { font-size: 0.82rem; color: #555; line-height: 1.6; }
 
-                .sc-benefits-dash { background: #0f0f0f; border-radius: 20px; padding: 24px; animation: sc-float 6s ease-in-out infinite; }
+                .sc-benefits-dash { background: #111827; border-radius: 20px; padding: 24px; animation: sc-float 6s ease-in-out infinite; }
                 .sc-bd-title { color: #facc15; font-weight: 700; font-size: 0.85rem; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1.5px; }
                 .sc-bd-row { margin-bottom: 16px; }
                 .sc-bd-meta { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.8rem; color: #aaa; }
                 .sc-bd-meta strong { color: #fff; }
-                .sc-bd-track { height: 6px; background: #2a2a2a; border-radius: 3px; overflow: hidden; }
+                .sc-bd-track { height: 6px; background: #334155; border-radius: 3px; overflow: hidden; }
                 .sc-bd-bar { height: 100%; width: var(--w); background: linear-gradient(90deg,#facc15,#f59e0b); border-radius: 3px; animation: sc-grow 1.4s ease forwards; }
                 @keyframes sc-grow { from{width:0} to{width:var(--w)} }
 
@@ -443,7 +446,7 @@ export default function SmartCRM() {
                 .sc-ind-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
                 @media(max-width:900px){ .sc-ind-grid { grid-template-columns: 1fr 1fr; } }
                 @media(max-width:580px){ .sc-ind-grid { grid-template-columns: 1fr; } }
-                .sc-ind-card { background: #1a1a1a; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #2a2a2a; transition: border-color 0.3s, transform 0.3s; }
+                .sc-ind-card { background: #1f2937; border-radius: 14px; padding: 24px 20px; border: 1.5px solid #334155; transition: border-color 0.3s, transform 0.3s; }
                 .sc-ind-card:hover { border-color: #facc15; transform: translateY(-4px); }
                 .sc-ind-icon { width: 48px; height: 48px; background: rgba(250,204,21,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: #facc15; }
                 .sc-ind-card h4 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
@@ -456,11 +459,11 @@ export default function SmartCRM() {
                 .sc-comp-table { width: 100%; min-width: 680px; table-layout: fixed; border-collapse: collapse; border-radius: 14px; overflow: hidden; }
                 .sc-comp-scroll::-webkit-scrollbar { height: 7px; }
                 .sc-comp-scroll::-webkit-scrollbar-track { background: #e5e5e5; border-radius: 99px; }
-                .sc-comp-scroll::-webkit-scrollbar-thumb { background: #0f0f0f; border-radius: 99px; }
+                .sc-comp-scroll::-webkit-scrollbar-thumb { background: #111827; border-radius: 99px; }
                 .sc-comp-hint { display: none; }
                 @media(max-width:640px) { .sc-comp-scroll { overflow-x: scroll; touch-action: pan-x pan-y; } .sc-comp-hint { display: block; margin-top: 8px; text-align: right; color: #6b7280; font-size: .72rem; } }
-                .sc-comp-table thead th { background: #0f0f0f; color: #fff; padding: 14px 18px; font-size: 0.85rem; text-align: left; }
-                .sc-comp-table thead th:nth-child(2) { background: #1a1a1a; }
+                .sc-comp-table thead th { background: #111827; color: #fff; padding: 14px 18px; font-size: 0.85rem; text-align: left; }
+                .sc-comp-table thead th:nth-child(2) { background: #1f2937; }
                 .sc-comp-table thead th:nth-child(3) { background: #facc15; color: #0f0f0f; }
                 .sc-comp-table tbody tr:nth-child(even) { background: #f9f8f5; }
                 .sc-comp-table tbody tr:nth-child(odd) { background: #fff; }
@@ -491,8 +494,8 @@ export default function SmartCRM() {
                 .sc-int-item p  { font-size: 0.82rem; color: #475569; line-height: 1.65; }
                 .sc-int-warn { margin-top: 24px; background: rgba(250,204,21,0.07); border: 1px solid rgba(250,204,21,0.2); border-radius: 10px; padding: 14px 18px; font-size: 0.82rem; color: #475569; line-height: 1.65; }
 
-                .sc-int-dash { background: #0f0f0f; border-radius: 20px; padding: 24px; animation: sc-float 5.5s ease-in-out infinite 0.5s; border: 1px solid #1a1a1a; }
-                .sc-int-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #1a1a1a; }
+                .sc-int-dash { background: #111827; border-radius: 20px; padding: 24px; animation: sc-float 5.5s ease-in-out infinite 0.5s; border: 1px solid #253247; }
+                .sc-int-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #334155; }
                 .sc-int-row:last-child { border-bottom: none; }
                 .sc-int-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
                 .sc-int-sys { font-size: 0.85rem; color: #ccc; flex: 1; }
@@ -519,10 +522,14 @@ export default function SmartCRM() {
                 .sc-faq-open .sc-faq-body { max-height: 300px; padding: 0 22px 18px; }
 
                 /* ── SECTION 13 — FINAL CTA ────────────────────── */
-                .sc-cta-banner { background: #0f0f0f; padding: 80px 0; text-align: center; }
                 .sc-cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: #facc15; margin-bottom: 16px; }
                 .sc-cta-banner p  { color: #aaa; font-size: 1rem; max-width: 640px; margin: 0 auto 32px; line-height: 1.75; }
                 .sc-cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+                @media(max-width:600px) {
+                  .sc-ov-cards { grid-template-columns: minmax(0, 1fr); }
+                  .sc-btn-row, .sc-cta-row { flex-direction: column; align-items: stretch; }
+                  .sc-btn-row a, .sc-cta-row a { width: 100%; justify-content: center; text-align: center; }
+                }
             `}</style>
 
             <div className="sc-page">

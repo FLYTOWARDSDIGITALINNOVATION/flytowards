@@ -1008,7 +1008,7 @@ const WebApplicationDev = () => {
 
                 /* ===== SECTION 11: CTA BANNER ===== */
                 .cta-banner {
-                    background: linear-gradient(135deg, #0f0f0f 0%, #171717 52%, #1e1b4b 100%);
+                    background: #1e1b4b;
                     border-radius: 36px;
                     padding: 5rem 3rem;
                     color: #ffffff;
@@ -1150,7 +1150,7 @@ const WebApplicationDev = () => {
                                         onError={e => {
                                             e.target.style.display = 'none';
                                             e.target.parentNode.style.minHeight = '460px';
-                                            e.target.parentNode.style.background = 'linear-gradient(135deg, #0f0f0f 0%, #171717 52%, #1e1b4b 100%)';
+                                            e.target.parentNode.style.background = '#1e1b4b';
                                             e.target.parentNode.style.display = 'flex';
                                             e.target.parentNode.style.alignItems = 'center';
                                             e.target.parentNode.style.justifyContent = 'center';
@@ -1279,7 +1279,7 @@ const WebApplicationDev = () => {
                                 <div style={{
                                     borderRadius: '28px',
                                     overflow: 'hidden',
-                                    background: 'linear-gradient(135deg, #0f0f0f 0%, #171717 52%, #1e1b4b 100%)',
+                                    background: '#1e1b4b',
                                     padding: '3rem 2rem',
                                     display: 'flex',
                                     flexDirection: 'column',
