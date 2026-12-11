@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import { 
     ArrowRight, 
     CheckCircle2, 
@@ -219,6 +220,14 @@ const About = () => {
     ];
 
     return (
+
+ <>
+        <SEOHead
+            title="About Us | Custom Software Development Company | Fly Towards"
+            description="Learn about Fly Towards Digital Innovation, a software development company delivering custom software, enterprise solutions, SaaS, web and mobile app development."
+            canonical="https://flytowardsdigitalinnovation.com/about"
+        />
+
         <main className="about-page" style={{ 
             position: 'relative', 
             overflowX: 'clip',
@@ -1497,6 +1506,7 @@ const About = () => {
             </section>
         </div>
     </main>
+    </>
     );
 };
 

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import React, { Suspense, useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -6,6 +6,7 @@ import 'aos/dist/aos.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Loader from './components/Loader';
+import RouteSEO from './components/RouteSEO';
 
 // Main Pages
 const Home = React.lazy(() => import('./pages/Home'));
@@ -18,6 +19,7 @@ const CaseStudies = React.lazy(() => import('./pages/CaseStudies'));
 const Products = React.lazy(() => import('./pages/Products'));
 const Industries = React.lazy(() => import('./pages/Industries'));
 const SEO = React.lazy(() => import('./pages/SEO'));
+const DigitalMarketing = React.lazy(() => import('./pages/DigitalMarketing'));
 
 const FlyBill = React.lazy(() => import('./pages/FlyBill'));
 const BillingSoftware = React.lazy(() => import('./pages/BillingSoftware'));
@@ -93,31 +95,6 @@ const Chennai = React.lazy(() => import('./pages/Chennai'));
 const Sankarankovil = React.lazy(() => import('./pages/Sankarankovil'));
 const Tirunelveli = React.lazy(() => import('./pages/Tirunelveli'));
 
-// Dynamic Canonical URL
-const DynamicCanonical = () => {
-    const location = useLocation();
-
-    useEffect(() => {
-        let canonicalLink = document.querySelector(
-            "link[rel='canonical']"
-        );
-
-        if (!canonicalLink) {
-            canonicalLink = document.createElement('link');
-            canonicalLink.rel = 'canonical';
-            document.head.appendChild(canonicalLink);
-        }
-
-        const cleanPath =
-            location.pathname.endsWith('/') && location.pathname !== '/'
-                ? location.pathname.slice(0, -1)
-                : location.pathname;
-
-        canonicalLink.href = `https://www.flytowards.in${cleanPath}`;
-    }, [location]);
-
-    return null;
-};
 
 function App() {
     useEffect(() => {
@@ -130,10 +107,10 @@ function App() {
 
     return (
         <Router>
-            <DynamicCanonical />
 
             <div className="app">
                 <Navbar />
+                <RouteSEO />
 
                 <Suspense fallback={<Loader />}>
                     <Routes>
@@ -182,6 +159,11 @@ function App() {
                         <Route
                             path="/seo"
                             element={<SEO />}
+                        />
+
+                        <Route
+                            path="/social-media-marketing"
+                            element={<DigitalMarketing />}
                         />
 
                         {/* Software Development Services */}
@@ -341,6 +323,8 @@ function App() {
                             element={<Blog />}
                         />
 
+                        <Route path="/blog/:slug" element={<Blog />} />
+                        
                         {/* Case Studies */}
                         <Route
                             path="/case-studies"
@@ -614,6 +598,11 @@ function App() {
                         <Route
                             path="/contact/"
                             element={<Contact />}
+                        />
+
+                        <Route
+                            path="/contact-us"
+                            element={<Navigate to="/contact" replace />}
                         />
 
                         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

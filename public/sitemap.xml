@@ -1,81 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/about</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/products</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/fly-bill</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
- <url>
-    <loc>https://flytowardsdigitalinnovation.com/payroll</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/smart-crm</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/service</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/web-development</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/whatsapp-api</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/digital-marketing</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/careers</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/blog</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://flytowardsdigitalinnovation.com/contact</loc>
-    <lastmod>2026-05-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+
+    <!-- Main Pages -->
+    <url><loc>https://flytowardsdigitalinnovation.com/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/about</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/service</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/seo</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/social-media-marketing</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/web-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/whatsapp-api</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/blog/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/case-studies</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/contact</loc></url>
+
+    <!-- Products -->
+    <url><loc>https://flytowardsdigitalinnovation.com/products</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/fly-bill</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/products/billing-software</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/payroll</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/flyroll</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/smart-crm</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/products/crm-software</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/products/food-delivery-solution</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/products/fix</loc></url>
+
+    <!-- Software Development Services -->
+    <url><loc>https://flytowardsdigitalinnovation.com/services/custom-software-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/enterprise-software-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/web-application-development/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/mobile-app-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/saas-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/crm-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/erp-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/api-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/cloud-application-development/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/ai-software-development</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/business-process-automation</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/software-consulting</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/software-modernization</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/software-maintenance-support</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/services/ui-ux-design</loc></url>
+
+    <!-- Industries -->
+    <url><loc>https://flytowardsdigitalinnovation.com/industries</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/manufacturing</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/healthcare</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/education</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/construction</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/retail</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/finance</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/travel</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/hospitality/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/insurance/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/government/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/industries/logistics</loc></url>
+
+    <!-- Location Pages -->
+    <url><loc>https://flytowardsdigitalinnovation.com/locations/tamilnadu/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/locations/chennai/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/locations/sankarankovil/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/locations/tirunelveli/</loc></url>
+
+    <!-- Other Public Pages -->
+    <url><loc>https://flytowardsdigitalinnovation.com/careers</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/internship</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/gallery</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/privacy-policy</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/terms-and-conditions</loc></url>
+
+    <url><loc>https://flytowardsdigitalinnovation.com/blog/how-to-grow-your-business-online/</loc></url>
+
+    <!-- DYNAMIC_BLOG_URLS_START -->
+    <url><loc>https://flytowardsdigitalinnovation.com/blog/hi/</loc></url>
+    <url><loc>https://flytowardsdigitalinnovation.com/blog/bubble/</loc></url>
+    <!-- DYNAMIC_BLOG_URLS_END -->
 </urlset>

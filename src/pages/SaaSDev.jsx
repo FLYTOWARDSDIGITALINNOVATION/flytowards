@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     Check,
@@ -95,39 +96,13 @@ const faqs = [
 
 const SaaSDev = () => {
     const [openFaq, setOpenFaq] = useState(0);
+    const title = 'SaaS Development Services in Tamil Nadu | FlyTowards';
+    const description = 'SaaS development services for businesses planning and building software products, cloud applications and subscription platforms.';
+    const canonical = 'https://flytowardsdigitalinnovation.com/services/saas-development';
 
     useEffect(() => {
         window.scrollTo(0, 0);
-        document.title = 'SaaS Development Services in Tamil Nadu | FlyTowards';
-
-        const description = 'SaaS development services in Tamil Nadu. FlyTowards builds custom SaaS applications, subscription platforms and cloud-based software products.';
-        let metaDescription = document.querySelector('meta[name="description"]');
-        if (!metaDescription) {
-            metaDescription = document.createElement('meta');
-            metaDescription.name = 'description';
-            document.head.appendChild(metaDescription);
-        }
-        metaDescription.setAttribute('content', description);
-
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = 'keywords';
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            'content',
-            'saas development, saas developers, saas development company, saas product development, saas application development'
-        );
-
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = 'canonical';
-            document.head.appendChild(canonical);
-        }
-        canonical.href = 'https://flytowardsdigitalinnovation.com/services/saas-development/';
-
+        
         const schemaId = 'saas-development-schema';
         let schemaScript = document.getElementById(schemaId);
         if (!schemaScript) {
@@ -192,6 +167,7 @@ const SaaSDev = () => {
 
     return (
         <main className="saas-page">
+            <SEOHead title={title} description={description} canonical={canonical} />
             <section className="saas-section saas-hero">
                 <div className="saas-container saas-hero-grid">
                     <div className="saas-hero-copy" data-aos="fade-right">

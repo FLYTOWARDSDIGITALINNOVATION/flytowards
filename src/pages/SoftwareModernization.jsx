@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     Check,
@@ -43,54 +44,6 @@ const SoftwareModernization = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        // SEO Title
-        document.title = "Software Modernization Services in Tamil Nadu | FlyTowards";
-
-        // Meta Description
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute(
-            "content",
-            "Software modernization services in Tamil Nadu. FlyTowards helps businesses upgrade legacy applications, improve functionality and modernize existing software."
-        );
-
-        // Meta Keywords
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            "content",
-            "software modernization, software modernization company, application modernization software, software product modernization, software modernization process"
-        );
-
-        // Robots
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        // Canonical URL
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute(
-            "href",
-            "https://flytowardsdigitalinnovation.com/services/software-modernization/"
-        );
-
         // Inject Structured Data (Schema.org: Service, Organization, BreadcrumbList, FAQPage)
         const schemaId = 'software-modernization-schema-script';
         let schemaScript = document.getElementById(schemaId);
@@ -106,7 +59,7 @@ const SoftwareModernization = () => {
             "@graph": [
                 {
                     "@type": "Service",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/software-modernization/#service",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/software-modernization#service",
                     "name": "Software Modernization Services",
                     "serviceType": "Legacy Application Upgrades & Architecture Modernization",
                     "provider": {
@@ -124,14 +77,14 @@ const SoftwareModernization = () => {
                         { "@type": "City", "name": "Chennai" }
                     ],
                     "description": "Software modernization services in Tamil Nadu. FlyTowards helps businesses upgrade legacy applications, improve functionality and modernize existing software.",
-                    "url": "https://flytowardsdigitalinnovation.com/services/software-modernization/"
+                    "url": "https://flytowardsdigitalinnovation.com/services/software-modernization"
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flytowardsdigitalinnovation.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services/" },
-                        { "@type": "ListItem", "position": 3, "name": "Software Modernization", "item": "https://flytowardsdigitalinnovation.com/services/software-modernization/" }
+                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services" },
+                        { "@type": "ListItem", "position": 3, "name": "Software Modernization", "item": "https://flytowardsdigitalinnovation.com/services/software-modernization" }
                     ]
                 },
                 {
@@ -214,37 +167,37 @@ const SoftwareModernization = () => {
             icon: <RefreshCw size={28} color="#EAB308" />,
             title: "Legacy Software Modernization",
             desc: "Evaluate and upgrade aging business applications to address outdated functionality, dependencies and technical limitations.",
-            link: "/services/custom-software-development/"
+            link: "/services/custom-software-development"
         },
         {
             icon: <Boxes size={28} color="#EAB308" />,
             title: "Application Architecture Modernization",
             desc: "Review application structure and plan suitable changes to improve maintainability, integration and future development.",
-            link: "/services/enterprise-software-development/"
+            link: "/services/enterprise-software-development"
         },
         {
             icon: <Layout size={28} color="#EAB308" />,
             title: "UI/UX Modernization",
             desc: "Improve outdated interfaces, navigation and user workflows while considering existing business functionality.",
-            link: "/services/web-application-development/"
+            link: "/services/web-application-development"
         },
         {
             icon: <Sparkles size={28} color="#EAB308" />,
             title: "Software Product Modernization",
             desc: "Update established software products with improved features, interfaces and technical components based on evolving user needs.",
-            link: "/services/cloud-application-development/"
+            link: "/services/cloud-application-development"
         },
         {
             icon: <Server size={28} color="#EAB308" />,
             title: "Cloud & API Modernization",
             desc: "Assess opportunities to connect existing software with cloud services, APIs and compatible business applications.",
-            link: "/services/api-development/"
+            link: "/services/api-development"
         },
         {
             icon: <Code size={28} color="#EAB308" />,
             title: "Software Refactoring & Enhancement",
             desc: "Improve selected application components, simplify maintainability challenges and introduce agreed functionality without necessarily replacing the entire system.",
-            link: "/services/erp-development/"
+            link: "/services/erp-development"
         }
     ];
 
@@ -401,6 +354,12 @@ const SoftwareModernization = () => {
     ];
 
     return (
+        <>
+        <SEOHead
+            title="Software Modernization Services in Tamil Nadu | FlyTowards"
+            description="Software modernization services in Tamil Nadu. FlyTowards helps businesses upgrade legacy applications, improve functionality and modernize existing software."
+            canonical="https://flytowardsdigitalinnovation.com/services/software-modernization"
+        />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient glow background */}
             <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
@@ -1782,6 +1741,7 @@ const SoftwareModernization = () => {
 
             </div>
         </main>
+        </>
     );
 };
 

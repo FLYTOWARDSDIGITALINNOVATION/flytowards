@@ -5,6 +5,7 @@ import {
   Settings2, ShoppingBag, Target, Truck, Workflow,
 } from 'lucide-react';
 import './SoftwareConsulting.css';
+import SEOHead from '../components/SEOHead';
 
 const heroTagline = 'Make Better Software Decisions for Your Business';
 
@@ -76,16 +77,6 @@ const faqs = [
   { question: 'Can software consulting help us choose between custom software and ready-made software?', answer: 'Yes. A consulting assessment can compare custom development and existing software based on business requirements, flexibility, implementation effort, maintenance and total costs.' },
   { question: 'What is the difference between software consulting and consultation software?', answer: "Software consulting is a professional advisory service. Consultation software generally refers to applications used to manage consultations, appointments or client interactions. Similarly, consulting company software refers to tools used by consulting businesses. FlyTowards' software consulting service focuses on technology assessment and planning, while software for consulting firms would be a separate application development requirement." },
 ];
-function updateMetaTag(selector, attribute, value, tagName, metaName) {
-  let element = document.querySelector(selector);
-  if (!element) {
-    element = document.createElement(tagName);
-    if (metaName) element.name = metaName;
-    if (tagName === 'link') element.rel = 'canonical';
-    document.head.appendChild(element);
-  }
-  element.setAttribute(attribute, value);
-}
 
 function PlanningBoard() {
   const planStages = [
@@ -148,10 +139,6 @@ export default function SoftwareConsulting() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Software Consulting Services in Tamil Nadu | FlyTowards';
-    updateMetaTag('meta[name="description"]', 'content', 'Software consulting services in Tamil Nadu. FlyTowards helps businesses evaluate software, plan digital solutions and make informed technology decisions.', 'meta', 'description');
-    updateMetaTag('meta[name="keywords"]', 'content', 'software consulting, software consulting companies, software consulting services, consultation software, consulting company software', 'meta', 'keywords');
-    updateMetaTag('link[rel="canonical"]', 'href', 'https://flytowardsdigitalinnovation.com/services/software-consulting/', 'link');
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json'; schema.id = 'software-consulting-schema';
@@ -159,11 +146,11 @@ export default function SoftwareConsulting() {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'Organization', '@id': 'https://flytowardsdigitalinnovation.com/#organization', name: 'FlyTowards Digital Innovation', url: 'https://flytowardsdigitalinnovation.com/' },
-        { '@type': 'Service', name: 'Software Consulting Services', serviceType: 'Software Consulting', url: 'https://flytowardsdigitalinnovation.com/services/software-consulting/', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'Software consulting services in Tamil Nadu. FlyTowards helps businesses evaluate software, plan digital solutions and make informed technology decisions.' },
+        { '@type': 'Service', name: 'Software Consulting Services', serviceType: 'Software Consulting', url: 'https://flytowardsdigitalinnovation.com/services/software-consulting', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'Software consulting services in Tamil Nadu. FlyTowards helps businesses evaluate software, plan digital solutions and make informed technology decisions.' },
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flytowardsdigitalinnovation.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services/' },
-          { '@type': 'ListItem', position: 3, name: 'Software Consulting', item: 'https://flytowardsdigitalinnovation.com/services/software-consulting/' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'Software Consulting', item: 'https://flytowardsdigitalinnovation.com/services/software-consulting' },
         ] },
         { '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
       ],
@@ -201,6 +188,12 @@ export default function SoftwareConsulting() {
   const SelectedIndustryIcon = selectedIndustry.icon;
 
   return (
+     <>
+      <SEOHead
+        title="Software Consulting Services in Tamil Nadu | FlyTowards"
+        description="Software consulting services in Tamil Nadu. FlyTowards helps businesses evaluate software, plan digital solutions and make informed technology decisions."
+        canonical="https://flytowardsdigitalinnovation.com/services/software-consulting"
+      />
     <main className="consult-page">
       {/* Section 01: Hero */}
       <section className="consult-section consult-hero">
@@ -292,6 +285,7 @@ export default function SoftwareConsulting() {
         </div><i className="consult-final-ring consult-final-ring-one" /><i className="consult-final-ring consult-final-ring-two" />
       </div></div></section>
     </main>
+    </>
   );
 }
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     CheckCircle2,
@@ -40,54 +41,7 @@ const CustomSoftwareDev = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        // SEO Title
-        document.title = "Custom Software Development Services in Tamil Nadu | FlyTowards";
-
-        // Meta Description
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute(
-            "content",
-            "Custom software development services in Tamil Nadu. FlyTowards builds tailored business applications to automate workflows and support growth."
-        );
-
-        // Meta Keywords
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            "content",
-            "custom software development services, custom software development companies, custom software development agency, custom software development firms, bespoke software development"
-        );
-
-        // Robots
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        // Canonical URL
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute(
-            "href",
-            "https://flytowardsdigitalinnovation.com/services/custom-software-development/"
-        );
-
+    
         // Inject Structured Data (Schema.org: Service, Organization, BreadcrumbList, FAQPage)
         const schemaId = 'custom-software-schema-script';
         let schemaScript = document.getElementById(schemaId);
@@ -103,7 +57,7 @@ const CustomSoftwareDev = () => {
             "@graph": [
                 {
                     "@type": "Service",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/custom-software-development/#service",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/custom-software-development",
                     "name": "Custom Software Development Services",
                     "serviceType": "Bespoke Software Development",
                     "provider": {
@@ -121,11 +75,11 @@ const CustomSoftwareDev = () => {
                         { "@type": "City", "name": "Chennai" }
                     ],
                     "description": "Tailored business software development services in Tamil Nadu. FlyTowards develops bespoke web platforms, enterprise management systems, and workflow automation.",
-                    "url": "https://flytowardsdigitalinnovation.com/services/custom-software-development/"
+                    "url": "https://flytowardsdigitalinnovation.com/services/custom-software-development"
                 },
                 {
                     "@type": "BreadcrumbList",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/custom-software-development/#breadcrumb",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/custom-software-development#breadcrumb",
                     "itemListElement": [
                         {
                             "@type": "ListItem",
@@ -143,13 +97,13 @@ const CustomSoftwareDev = () => {
                             "@type": "ListItem",
                             "position": 3,
                             "name": "Custom Software Development",
-                            "item": "https://flytowardsdigitalinnovation.com/services/custom-software-development/"
+                            "item": "https://flytowardsdigitalinnovation.com/services/custom-software-development"
                         }
                     ]
                 },
                 {
                     "@type": "FAQPage",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/custom-software-development/#faq",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/custom-software-development#faq",
                     "mainEntity": [
                         {
                             "@type": "Question",
@@ -452,6 +406,13 @@ const CustomSoftwareDev = () => {
     const isEvenIndex = activeIndustry % 2 === 0;
 
     return (
+         <>
+        <SEOHead
+            title="Custom Software Development Services in Tamil Nadu | FlyTowards"
+            description="Custom software development services in Tamil Nadu. FlyTowards builds tailored business applications to automate workflows and support business growth."
+            canonical="https://flytowardsdigitalinnovation.com/services/custom-software-development"
+        />
+
         <main style={{ background: '#ffffff', color: '#1e293b', fontFamily: "'Outfit', sans-serif", position: 'relative', overflowX: 'hidden' }}>
             {/* Ambient Home Theme Background Lights */}
             <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
@@ -1922,6 +1883,7 @@ const CustomSoftwareDev = () => {
                 </section>
             </div>
         </main>
+          </>
     );
 };
 

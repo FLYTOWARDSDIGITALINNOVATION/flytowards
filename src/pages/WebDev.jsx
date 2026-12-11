@@ -1,29 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Shield, Search, Layout, RefreshCcw, Gauge, Server, Phone, Lock, TrendingUp, Handshake, Code, Workflow, MonitorSmartphone, Star, Zap, Cpu, Globe, Rocket, MessageSquare, ChevronRight } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 
 const WebDev = () => {
     useEffect(() => {
-        window.scrollTo(0, 0);
-
-        document.title = "Website Development For your Business";
-
-        const metaDescription = document.querySelector('meta[name="description"]');
-        if (metaDescription) metaDescription.setAttribute("content",
-            "We Help to Build the Best & Reliable Website For You Small to Big Scale Business & Company for Affordable Price");
-
-        const metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (metaKeywords) metaKeywords.setAttribute("content",
-            "website development company, web design and development");
-
-        const robots = document.querySelector('meta[name="robots"]');
-        if (robots) robots.setAttribute("content", "index, follow");
-
-        const canonical = document.querySelector('link[rel="canonical"]');
-        if (canonical) canonical.setAttribute("href",
-            "https://flytowardsdigitalinnovation.com/web-development");
-
-    }, []);
+    window.scrollTo(0, 0);
+}, []);
 
     const coreServices = [
         {
@@ -121,6 +104,12 @@ const WebDev = () => {
     ];
 
     return (
+        <>
+        <SEOHead
+            title="Website Development Services | Fly Towards Digital Innovation"
+            description="Fly Towards Digital Innovation provides professional website development services, including custom websites, WordPress development, landing pages, corporate websites, redesign and website performance optimization."
+            canonical="https://flytowardsdigitalinnovation.com/web-development"
+        />
         <main className="webdev-page" style={{ background: '#ffffff', minHeight: '100vh', fontFamily: "'Outfit', sans-serif", color: '#0f172a', overflowX: 'hidden' }}>
             <style>{`
                 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap');
@@ -418,6 +407,7 @@ const WebDev = () => {
                 </div>
             </section>
         </main>
+        </>
     );
 };
 

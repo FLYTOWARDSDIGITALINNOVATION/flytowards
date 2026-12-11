@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     CheckCircle2,
@@ -42,46 +43,6 @@ const WebApplicationDev = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        document.title = "Web Application Development Services in Tamil Nadu | FlyTowards";
-
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute(
-            "content",
-            "Web application development services in Tamil Nadu. FlyTowards builds custom web apps, business portals and scalable digital platforms for your business."
-        );
-
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            "content",
-            "web application development, web app development, website and app development, web programming, web and app development"
-        );
-
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute("href", "https://flytowardsdigitalinnovation.com/services/web-application-development/");
-
         const schemaId = 'web-app-schema-script';
         let schemaScript = document.getElementById(schemaId);
         if (!schemaScript) {
@@ -113,14 +74,14 @@ const WebApplicationDev = () => {
                         { "@type": "City", "name": "Chennai" }
                     ],
                     "description": "Web application development services in Tamil Nadu. FlyTowards builds custom web apps, business portals and scalable digital platforms for your business.",
-                    "url": "https://flytowardsdigitalinnovation.com/services/web-application-development/"
+                    "url": "https://flytowardsdigitalinnovation.com/services/web-application-development"
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flytowardsdigitalinnovation.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services/" },
-                        { "@type": "ListItem", "position": 3, "name": "Web Application Development", "item": "https://flytowardsdigitalinnovation.com/services/web-application-development/" }
+                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services" },
+                        { "@type": "ListItem", "position": 3, "name": "Web Application Development", "item": "https://flytowardsdigitalinnovation.com/services/web-application-development" }
                     ]
                 },
                 {
@@ -370,6 +331,12 @@ const WebApplicationDev = () => {
     ];
 
     return (
+         <>
+        <SEOHead
+            title="Web Application Development Services in Tamil Nadu | FlyTowards"
+            description="Web application development services in Tamil Nadu. FlyTowards builds custom web apps, business portals and scalable digital platforms for your business."
+            canonical="https://flytowardsdigitalinnovation.com/services/web-application-development/"
+        />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient background glow */}
             <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
@@ -1669,6 +1636,7 @@ const WebApplicationDev = () => {
 
             </div>
         </main>
+        </>
     );
 };
 

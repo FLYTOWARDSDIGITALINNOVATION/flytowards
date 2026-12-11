@@ -3,7 +3,20 @@ Options -MultiViews
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
+
+  # Redirect HTTP and www requests to the preferred HTTPS non-www domain.
+  RewriteCond %{HTTP_HOST} ^www\.flytowardsdigitalinnovation\.com$ [NC,OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://flytowardsdigitalinnovation.com%{REQUEST_URI} [R=301,L,NE]
+
+  # Redirect the legacy contact URL to the current contact page.
+  RewriteRule ^contact-us/?$ /contact [R=301,L]
+
+  # Serve initial HTML metadata snapshots for published dynamic blog articles.
+  RewriteCond %{REQUEST_URI} ^/blog/([a-z0-9-]+)/?$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}/seo-heads/blog-post-%1.html -f
+  RewriteRule ^blog/[a-z0-9-]+/?$ /seo-heads/blog-post-%1.html [L,NC]
+
   # If the requested filename exists as a file or directory, serve it directly
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

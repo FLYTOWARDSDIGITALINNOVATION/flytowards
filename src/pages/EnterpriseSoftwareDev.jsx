@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     CheckCircle2,
@@ -43,54 +44,6 @@ const EnterpriseSoftwareDev = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        // SEO Title
-        document.title = "Enterprise Software Development in Tamil Nadu | FlyTowards";
-
-        // Meta Description
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute(
-            "content",
-            "Enterprise software development services in Tamil Nadu. FlyTowards builds tailored business systems to connect departments, automate workflows and manage operations."
-        );
-
-        // Meta Keywords
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            "content",
-            "enterprise software development, enterprise application development, custom enterprise software, enterprise software solutions, enterprise application integration, business process automation"
-        );
-
-        // Robots
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        // Canonical URL
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute(
-            "href",
-            "https://flytowardsdigitalinnovation.com/services/enterprise-software-development/"
-        );
-
         // Inject Structured Data (Schema.org: Service, Organization, BreadcrumbList, FAQPage)
         const schemaId = 'enterprise-software-schema-script';
         let schemaScript = document.getElementById(schemaId);
@@ -106,7 +59,7 @@ const EnterpriseSoftwareDev = () => {
             "@graph": [
                 {
                     "@type": "Service",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development/#service",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development#service",
                     "name": "Enterprise Software Development Services",
                     "serviceType": "Enterprise Application Development",
                     "provider": {
@@ -124,11 +77,11 @@ const EnterpriseSoftwareDev = () => {
                         { "@type": "City", "name": "Chennai" }
                     ],
                     "description": "Enterprise software development services in Tamil Nadu. FlyTowards builds tailored business systems to connect departments, automate workflows and manage operations.",
-                    "url": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development/"
+                    "url": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development"
                 },
                 {
                     "@type": "BreadcrumbList",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development/#breadcrumb",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development#breadcrumb",
                     "itemListElement": [
                         {
                             "@type": "ListItem",
@@ -146,13 +99,13 @@ const EnterpriseSoftwareDev = () => {
                             "@type": "ListItem",
                             "position": 3,
                             "name": "Enterprise Software Development",
-                            "item": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development/"
+                            "item": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development"
                         }
                     ]
                 },
                 {
                     "@type": "FAQPage",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development/#faq",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/enterprise-software-development#faq",
                     "mainEntity": [
                         {
                             "@type": "Question",
@@ -466,6 +419,12 @@ const EnterpriseSoftwareDev = () => {
     ];
 
     return (
+        <>
+    <SEOHead
+        title="Enterprise Software Development in Tamil Nadu | FlyTowards"
+        description="Enterprise software development services in Tamil Nadu. FlyTowards builds tailored business systems to connect departments, automate workflows and manage operations."
+        canonical="https://flytowardsdigitalinnovation.com/services/enterprise-software-development"
+    />
         <main style={{ background: '#ffffff', color: '#1e293b', fontFamily: "'Outfit', sans-serif", position: 'relative', overflowX: 'hidden' }}>
             {/* Ambient Home Theme Background Lights */}
             <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
@@ -1778,6 +1737,7 @@ const EnterpriseSoftwareDev = () => {
                 </section>
             </div>
         </main>
+        </>
     );
 };
 

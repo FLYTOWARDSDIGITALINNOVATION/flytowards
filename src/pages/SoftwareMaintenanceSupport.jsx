@@ -5,6 +5,7 @@ import {
   RefreshCw, ShieldCheck, ShoppingBag, SlidersHorizontal, Truck, Wrench,
 } from 'lucide-react';
 import './SoftwareMaintenanceSupport.css';
+import SEOHead from '../components/SEOHead';
 
 const heroTagline = 'Keep Your Business Software Reliable, Updated and Ready for Change';
 
@@ -76,16 +77,6 @@ const faqs = [
   { question: 'What is a computerized maintenance management system (CMMS)?', answer: 'A computerized maintenance management system (CMMS) is software used to manage physical asset maintenance, equipment records, preventive maintenance schedules and maintenance work orders. It is different from software application maintenance, which focuses on maintaining the software itself.' },
   { question: 'Is a CMMS maintenance management system the same as software maintenance support?', answer: 'No. A maintenance management system or CMMS helps organizations manage equipment and facility maintenance activities. Software maintenance support involves fixing, updating and supporting applications, including a CMMS application if that software is within the agreed support scope.' },
 ];
-function updateMetaTag(selector, attribute, value, tagName, metaName) {
-  let element = document.querySelector(selector);
-  if (!element) {
-    element = document.createElement(tagName);
-    if (metaName) element.name = metaName;
-    if (tagName === 'link') element.rel = 'canonical';
-    document.head.appendChild(element);
-  }
-  element.setAttribute(attribute, value);
-}
 
 function MaintenanceDashboard() {
   return (
@@ -138,10 +129,6 @@ export default function SoftwareMaintenanceSupport() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Software Maintenance & Support in Tamil Nadu | FlyTowards';
-    updateMetaTag('meta[name="description"]', 'content', 'Software maintenance and support services in Tamil Nadu. FlyTowards helps businesses fix application issues, update software and maintain existing systems.', 'meta', 'description');
-    updateMetaTag('meta[name="keywords"]', 'content', 'software maintenance, computerized maintenance management system, maintenance management system, cmms maintenance management system, software maintenance services, software support services, application maintenance and support, software bug fixing, application updates, software performance optimization, ongoing software support', 'meta', 'keywords');
-    updateMetaTag('link[rel="canonical"]', 'href', 'https://flytowardsdigitalinnovation.com/services/software-maintenance-support/', 'link');
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json'; schema.id = 'software-maintenance-support-schema';
@@ -149,11 +136,11 @@ export default function SoftwareMaintenanceSupport() {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'Organization', '@id': 'https://flytowardsdigitalinnovation.com/#organization', name: 'FlyTowards Digital Innovation', url: 'https://flytowardsdigitalinnovation.com/' },
-        { '@type': 'Service', name: 'Software Maintenance & Support Services', serviceType: 'Software Maintenance & Support', url: 'https://flytowardsdigitalinnovation.com/services/software-maintenance-support/', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'Software maintenance and support services in Tamil Nadu. FlyTowards helps businesses fix application issues, update software and maintain existing systems.' },
+        { '@type': 'Service', name: 'Software Maintenance & Support Services', serviceType: 'Software Maintenance & Support', url: 'https://flytowardsdigitalinnovation.com/services/software-maintenance-support', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'Software maintenance and support services in Tamil Nadu. FlyTowards helps businesses fix application issues, update software and maintain existing systems.' },
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flytowardsdigitalinnovation.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services/' },
-          { '@type': 'ListItem', position: 3, name: 'Software Maintenance & Support', item: 'https://flytowardsdigitalinnovation.com/services/software-maintenance-support/' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'Software Maintenance & Support', item: 'https://flytowardsdigitalinnovation.com/services/software-maintenance-support' },
         ] },
         { '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
       ],
@@ -191,6 +178,12 @@ export default function SoftwareMaintenanceSupport() {
   const SelectedIndustryIcon = selectedIndustry.icon;
 
   return (
+    <>
+      <SEOHead
+        title="Software Maintenance & Support Services in Tamil Nadu | FlyTowards"
+        description="Software maintenance and support services in Tamil Nadu. FlyTowards helps businesses fix application issues, update software and maintain existing systems."
+        canonical="https://flytowardsdigitalinnovation.com/services/software-maintenance-support"
+      />
     <main className="maint-page">
       {/* Section 01: Hero */}
       <section className="maint-section maint-hero">
@@ -282,6 +275,7 @@ export default function SoftwareMaintenanceSupport() {
         </div><i className="maint-final-ring maint-final-ring-one" /><i className="maint-final-ring maint-final-ring-two" />
       </div></div></section>
     </main>
+    </>
   );
 }
 

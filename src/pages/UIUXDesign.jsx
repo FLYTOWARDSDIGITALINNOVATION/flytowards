@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     Check,
@@ -43,54 +44,6 @@ const UIUXDesign = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        // SEO Title
-        document.title = "UI/UX Design Services in Tamil Nadu | FlyTowards";
-
-        // Meta Description
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute(
-            "content",
-            "UI/UX design services in Tamil Nadu. FlyTowards designs intuitive websites, mobile apps and business software with user-focused interfaces and workflows."
-        );
-
-        // Meta Keywords
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            "content",
-            "ui ux design, user interface design, ui and ux design, ux design ui design, user interface and user experience design"
-        );
-
-        // Robots
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        // Canonical URL
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute(
-            "href",
-            "https://flytowardsdigitalinnovation.com/services/ui-ux-design/"
-        );
-
         // Inject Structured Data (Schema.org: Service, Organization, BreadcrumbList, FAQPage)
         const schemaId = 'uiux-design-schema-script';
         let schemaScript = document.getElementById(schemaId);
@@ -106,7 +59,7 @@ const UIUXDesign = () => {
             "@graph": [
                 {
                     "@type": "Service",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/ui-ux-design/#service",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/ui-ux-design#service",
                     "name": "UI/UX Design Services",
                     "serviceType": "User Interface & User Experience Design",
                     "provider": {
@@ -124,14 +77,14 @@ const UIUXDesign = () => {
                         { "@type": "City", "name": "Chennai" }
                     ],
                     "description": "UI/UX design services in Tamil Nadu. FlyTowards designs intuitive websites, mobile apps and business software with user-focused interfaces and workflows.",
-                    "url": "https://flytowardsdigitalinnovation.com/services/ui-ux-design/"
+                    "url": "https://flytowardsdigitalinnovation.com/services/ui-ux-design"
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flytowardsdigitalinnovation.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services/" },
-                        { "@type": "ListItem", "position": 3, "name": "UI/UX Design", "item": "https://flytowardsdigitalinnovation.com/services/ui-ux-design/" }
+                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services" },
+                        { "@type": "ListItem", "position": 3, "name": "UI/UX Design", "item": "https://flytowardsdigitalinnovation.com/services/ui-ux-design" }
                     ]
                 },
                 {
@@ -401,6 +354,13 @@ const UIUXDesign = () => {
     ];
 
     return (
+        <>
+        <SEOHead
+            title="UI/UX Design Services in Tamil Nadu | FlyTowards"
+            description="UI/UX design services in Tamil Nadu. FlyTowards designs intuitive websites, mobile apps and business software with user-focused interfaces and workflows."
+            canonical="https://flytowardsdigitalinnovation.com/services/ui-ux-design"
+        />
+
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient background glow */}
             <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
@@ -1766,6 +1726,7 @@ const UIUXDesign = () => {
 
             </div>
         </main>
+        </>
     );
 };
 

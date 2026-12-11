@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 
 function useReveal() {
   const ref = useRef(null);
@@ -127,6 +128,14 @@ export default function Home() {
 
   return (
     <>
+
+<SEO
+      title="Custom Software Development Company | Fly Towards"
+      description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
+      canonical="https://flytowardsdigitalinnovation.com/"
+      image="https://flytowardsdigitalinnovation.com/home_page_header_1772538651078.png"
+    />
+
       <style>{`
         /* ===== HOME PAGE - hm-* namespace ===== */
         .hm-page { font-family: 'Inter', 'Segoe UI', sans-serif; color: #0f0f0f; background: #fff !important; width: 100%; overflow-x: clip; }

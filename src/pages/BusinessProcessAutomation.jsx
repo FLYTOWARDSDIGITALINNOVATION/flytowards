@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     Check,
@@ -40,54 +41,6 @@ const BusinessProcessAutomation = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        // SEO Title
-        document.title = "Business Process Automation in Tamil Nadu | FlyTowards";
-
-        // Meta Description
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute(
-            "content",
-            "Business process automation services in Tamil Nadu. FlyTowards helps automate workflows, approvals, data processing and repetitive business tasks."
-        );
-
-        // Meta Keywords
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute(
-            "content",
-            "business process automation, business process and workflow management, business process workflow management, automated data processing, workflow automation"
-        );
-
-        // Robots
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        // Canonical URL
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute(
-            "href",
-            "https://flytowardsdigitalinnovation.com/services/business-process-automation/"
-        );
-
         // Inject Structured Data (Schema.org: Service, Organization, BreadcrumbList, FAQPage)
         const schemaId = 'bpa-schema-script';
         let schemaScript = document.getElementById(schemaId);
@@ -103,13 +56,13 @@ const BusinessProcessAutomation = () => {
             "@graph": [
                 {
                     "@type": "Service",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/business-process-automation/#service",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/business-process-automation#service",
                     "name": "Business Process Automation Services",
                     "serviceType": "Workflow Automation & Automated Data Processing",
                     "provider": {
                         "@type": "Organization",
                         "name": "FlyTowards Digital Innovation",
-                        "url": "https://flytowardsdigitalinnovation.com/",
+                        "url": "https://flytowardsdigitalinnovation.com/services/business-process-automation",
                         "logo": "https://flytowardsdigitalinnovation.com/WD.png"
                     },
                     "areaServed": [
@@ -127,8 +80,8 @@ const BusinessProcessAutomation = () => {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flytowardsdigitalinnovation.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services/" },
-                        { "@type": "ListItem", "position": 3, "name": "Business Process Automation", "item": "https://flytowardsdigitalinnovation.com/services/business-process-automation/" }
+                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services" },
+                        { "@type": "ListItem", "position": 3, "name": "Business Process Automation", "item": "https://flytowardsdigitalinnovation.com/services/business-process-automation" }
                     ]
                 },
                 {
@@ -407,6 +360,12 @@ const BusinessProcessAutomation = () => {
     ];
 
     return (
+          <>
+        <SEOHead
+            title="Business Process Automation Services in Tamil Nadu | FlyTowards"
+            description="Business process automation services in Tamil Nadu. FlyTowards helps automate workflows, approvals, data processing and repetitive business tasks."
+            canonical="https://flytowardsdigitalinnovation.com/services/business-process-automation"
+        />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient glow background */}
             <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
@@ -1647,6 +1606,7 @@ const BusinessProcessAutomation = () => {
 
             </div>
         </main>
+        </>
     );
 };
 

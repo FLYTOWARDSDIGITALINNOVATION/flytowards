@@ -5,6 +5,7 @@ import {
   Server, ShoppingBag, Truck, Users, Workflow,
 } from 'lucide-react';
 import './CloudAppDev.css';
+import SEOHead from '../components/SEOHead';
 
 const heroTagline = 'Build Flexible Cloud Applications for Your Business';
 
@@ -77,17 +78,6 @@ const faqs = [
   { question: 'Can existing business software be moved to the cloud?', answer: 'Some applications can be migrated, rehosted or modernized for cloud environments. Feasibility depends on their architecture, dependencies, data requirements and technical compatibility.' },
 ];
 
-function updateMetaTag(selector, attribute, value, tagName, metaName) {
-  let element = document.querySelector(selector);
-  if (!element) {
-    element = document.createElement(tagName);
-    if (metaName) element.name = metaName;
-    if (tagName === 'link') element.rel = 'canonical';
-    document.head.appendChild(element);
-  }
-  element.setAttribute(attribute, value);
-}
-
 function CloudDashboard({ interactive = false }) {
   function handleMouseMove(event) {
     if (!interactive || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover)').matches) return;
@@ -148,10 +138,6 @@ export default function CloudAppDev() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Cloud Application Development in Tamil Nadu | FlyTowards';
-    updateMetaTag('meta[name="description"]', 'content', 'Cloud application development services in Tamil Nadu. FlyTowards builds custom cloud apps, modernizes business software and supports scalable digital platforms.', 'meta', 'description');
-    updateMetaTag('meta[name="keywords"]', 'content', 'cloud application development, cloud native development, cloud app developers, cloud app development platform, cloud application development services', 'meta', 'keywords');
-    updateMetaTag('link[rel="canonical"]', 'href', 'https://flytowardsdigitalinnovation.com/services/cloud-application-development/', 'link');
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json'; schema.id = 'cloud-application-development-schema';
@@ -159,11 +145,11 @@ export default function CloudAppDev() {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'Organization', '@id': 'https://flytowardsdigitalinnovation.com/#organization', name: 'FlyTowards Digital Innovation', url: 'https://flytowardsdigitalinnovation.com/' },
-        { '@type': 'Service', name: 'Cloud Application Development Services', serviceType: 'Cloud Application Development', url: 'https://flytowardsdigitalinnovation.com/services/cloud-application-development/', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'Cloud application development services in Tamil Nadu. FlyTowards builds custom cloud apps, modernizes business software and supports scalable digital platforms.' },
+        { '@type': 'Service', name: 'Cloud Application Development Services', serviceType: 'Cloud Application Development', url: 'https://flytowardsdigitalinnovation.com/services/cloud-application-development', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'Cloud application development services in Tamil Nadu. FlyTowards builds custom cloud apps, modernizes business software and supports scalable digital platforms.' },
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flytowardsdigitalinnovation.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services/' },
-          { '@type': 'ListItem', position: 3, name: 'Cloud Application Development', item: 'https://flytowardsdigitalinnovation.com/services/cloud-application-development/' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'Cloud Application Development', item: 'https://flytowardsdigitalinnovation.com/services/cloud-application-development' },
         ] },
         { '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
       ],
@@ -201,6 +187,13 @@ export default function CloudAppDev() {
   const SelectedIndustryIcon = selectedIndustry.icon;
 
   return (
+      <>
+      <SEOHead
+        title="Cloud Application Development Services in Tamil Nadu | FlyTowards"
+        description="Cloud application development services in Tamil Nadu. FlyTowards builds custom cloud apps, modernizes business software and supports scalable digital platforms."
+        canonical="https://flytowardsdigitalinnovation.com/services/cloud-application-development/"
+      />
+
     <main className="cloud-page">
       {/* Section 01: Hero */}
       <section className="cloud-section cloud-hero">
@@ -292,5 +285,6 @@ export default function CloudAppDev() {
         </div><i className="cloud-final-ring cloud-final-ring-one" /><i className="cloud-final-ring cloud-final-ring-two" />
       </div></div></section>
     </main>
+    </>
   );
 }

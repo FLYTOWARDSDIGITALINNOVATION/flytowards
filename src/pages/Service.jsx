@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import { 
     Monitor, 
     Smartphone, 
@@ -37,26 +38,8 @@ import {
 
 const Service = () => {
     useEffect(() => {
-        window.scrollTo(0, 0);
-
-        document.title = "Software Development Services | Fly Towards Digital Innovation";
-
-        const metaDescription = document.querySelector('meta[name="description"]');
-        if (metaDescription) metaDescription.setAttribute("content",
-            "Fly Towards provides software development services designed around your business needs. Custom software, enterprise applications, SaaS, mobile/web apps, and maintenance.");
-
-        const metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (metaKeywords) metaKeywords.setAttribute("content",
-            "Software Development Services, Custom Software Development, Enterprise Software, Web App Development, SaaS Development");
-
-        const robots = document.querySelector('meta[name="robots"]');
-        if (robots) robots.setAttribute("content", "index, follow");
-
-        const canonical = document.querySelector('link[rel="canonical"]');
-        if (canonical) canonical.setAttribute("href",
-            "https://flytowardsdigitalinnovation.com/service");
-
-    }, []);
+    window.scrollTo(0, 0);
+}, []);
 
     const [openFaq, setOpenFaq] = useState(null);
 
@@ -299,6 +282,14 @@ const Service = () => {
     ];
 
     return (
+
+         <>
+        <SEOHead
+            title="Software Development Services | Fly Towards Digital Innovation"
+            description="Fly Towards provides software development services designed around your business needs, including custom software, enterprise applications, SaaS, web and mobile app development, and maintenance."
+            canonical="https://flytowardsdigitalinnovation.com/service"
+        />
+
         <main className="services-page" style={{
             position: 'relative', 
             overflowX: 'clip', 
@@ -1236,6 +1227,7 @@ const Service = () => {
             </section>
             </div>
         </main>
+        </>
     );
 };
 

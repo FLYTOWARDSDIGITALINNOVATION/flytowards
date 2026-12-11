@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
     ArrowRight,
     Check,
@@ -41,44 +42,6 @@ const MobileAppDev = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        document.title = "Mobile App Development Services in Tamil Nadu | FlyTowards";
-
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = "description";
-            document.head.appendChild(metaDesc);
-        }
-        metaDesc.setAttribute("content",
-            "Mobile app development services in Tamil Nadu. FlyTowards builds custom Android and business mobile applications tailored to your users and business needs."
-        );
-
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-            metaKeywords = document.createElement('meta');
-            metaKeywords.name = "keywords";
-            document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute("content",
-            "mobile application platform, mobile app development, mobile application development, mobile app developers, android app development agency"
-        );
-
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = "robots";
-            document.head.appendChild(robots);
-        }
-        robots.setAttribute("content", "index, follow");
-
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement('link');
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute("href", "https://flytowardsdigitalinnovation.com/services/mobile-app-development/");
-
         const schemaId = 'mobile-app-schema-script';
         let schemaScript = document.getElementById(schemaId);
         if (!schemaScript) {
@@ -92,13 +55,13 @@ const MobileAppDev = () => {
             "@graph": [
                 {
                     "@type": "Service",
-                    "@id": "https://flytowardsdigitalinnovation.com/services/mobile-app-development/#service",
+                    "@id": "https://flytowardsdigitalinnovation.com/services/mobile-app-development#service",
                     "name": "Mobile App Development Services",
                     "serviceType": "Custom Mobile Application Development",
                     "provider": {
                         "@type": "Organization",
                         "name": "FlyTowards Digital Innovation",
-                        "url": "https://flytowardsdigitalinnovation.com/",
+                        "url": "https://flytowardsdigitalinnovation.com/services/mobile-app-development",
                         "logo": "https://flytowardsdigitalinnovation.com/WD.png"
                     },
                     "areaServed": [
@@ -116,8 +79,8 @@ const MobileAppDev = () => {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flytowardsdigitalinnovation.com/" },
-                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services/" },
-                        { "@type": "ListItem", "position": 3, "name": "Mobile App Development", "item": "https://flytowardsdigitalinnovation.com/services/mobile-app-development/" }
+                        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://flytowardsdigitalinnovation.com/services" },
+                        { "@type": "ListItem", "position": 3, "name": "Mobile App Development", "item": "https://flytowardsdigitalinnovation.com/services/mobile-app-development" }
                     ]
                 },
                 {
@@ -366,6 +329,12 @@ const MobileAppDev = () => {
     ];
 
     return (
+        <>
+        <SEOHead
+            title="Mobile App Development Services in Tamil Nadu | FlyTowards"
+            description="Mobile app development services in Tamil Nadu. FlyTowards builds custom Android and business mobile applications tailored to your users and business needs."
+            canonical="https://flytowardsdigitalinnovation.com/services/mobile-app-development"
+        />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient glow background */}
             <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
@@ -1769,6 +1738,7 @@ const MobileAppDev = () => {
 
             </div>
         </main>
+        </>
     );
 };
 

@@ -6,6 +6,7 @@ import {
   TrendingUp, Truck, Users, Workflow, Zap
 } from 'lucide-react';
 import './CRMDev.css';
+import SEOHead from '../components/SEOHead';
 
 const services = [
   ['Custom CRM Software Development', 'Build CRM applications tailored to your sales processes, customer records and business requirements.', Layers3],
@@ -64,20 +65,12 @@ export default function CRMDev() {
   const [openFaq, setOpenFaq] = useState(0);
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'CRM Development Services in Tamil Nadu | FlyTowards';
-    const setMeta = (selector, attr, value, create) => {
-      let el = document.querySelector(selector);
-      if (!el) { el = document.createElement(create); if(create==='meta') el.name = selector.includes('description') ? 'description' : 'keywords'; if(create==='link') el.rel='canonical'; document.head.appendChild(el); }
-      el.setAttribute(attr,value); return el;
-    };
-    setMeta('meta[name="description"]','content','CRM development services in Tamil Nadu. FlyTowards builds custom CRM systems to manage leads, automate sales workflows and improve customer relationships.','meta');
-    setMeta('meta[name="keywords"]','content','crm development, custom crm development, crm developers, custom crm system, crm development company','meta');
-    setMeta('link[rel="canonical"]','href','https://flytowardsdigitalinnovation.com/services/crm-development/','link');
+  
     const schemaId='crm-development-schema';
     const schema=document.createElement('script'); schema.id=schemaId; schema.type='application/ld+json';
     schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
-      {'@type':'Service','name':'CRM Development Services','serviceType':'Custom CRM Development','url':'https://flytowardsdigitalinnovation.com/services/crm-development/','areaServed':{'@type':'AdministrativeArea','name':'Tamil Nadu'},'provider':{'@type':'Organization','name':'FlyTowards Digital Innovation','url':'https://flytowardsdigitalinnovation.com/'},'description':'CRM development services in Tamil Nadu. FlyTowards builds custom CRM systems to manage leads, automate sales workflows and improve customer relationships.'},
-      {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://flytowardsdigitalinnovation.com/'},{'@type':'ListItem','position':2,'name':'Services','item':'https://flytowardsdigitalinnovation.com/services'},{'@type':'ListItem','position':3,'name':'CRM Development','item':'https://flytowardsdigitalinnovation.com/services/crm-development/'}]},
+      {'@type':'Service','name':'CRM Development Services','serviceType':'Custom CRM Development','url':'https://flytowardsdigitalinnovation.com/services/crm-development','areaServed':{'@type':'AdministrativeArea','name':'Tamil Nadu'},'provider':{'@type':'Organization','name':'FlyTowards Digital Innovation','url':'https://flytowardsdigitalinnovation.com/'},'description':'CRM development services in Tamil Nadu. FlyTowards builds custom CRM systems to manage leads, automate sales workflows and improve customer relationships.'},
+      {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://flytowardsdigitalinnovation.com/'},{'@type':'ListItem','position':2,'name':'Services','item':'https://flytowardsdigitalinnovation.com/services'},{'@type':'ListItem','position':3,'name':'CRM Development','item':'https://flytowardsdigitalinnovation.com/services/crm-development'}]},
       {'@type':'FAQPage','mainEntity':faqs.map(([name,answer])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text:answer}}))}
     ]}); document.head.appendChild(schema);
     const revealObserver = new IntersectionObserver((entries) => {
@@ -91,7 +84,15 @@ export default function CRMDev() {
     document.querySelectorAll('.crm-reveal').forEach((element) => revealObserver.observe(element));
     return ()=>{ schema.remove(); revealObserver.disconnect(); };
   },[]);
-  return <main className="crm-page">
+  return(
+      <>
+        <SEOHead
+            title="CRM Development Services in Tamil Nadu | FlyTowards"
+            description="CRM development services in Tamil Nadu. FlyTowards builds custom CRM systems to manage leads, automate sales workflows and improve customer relationships."
+            canonical="https://flytowardsdigitalinnovation.com/services/crm-development"
+        />
+
+   <main className="crm-page">
     <section className="crm-section crm-hero"><div className="crm-container crm-hero-grid"><div className="crm-hero-copy crm-reveal"><span className="crm-eyebrow"><span/> CRM DEVELOPMENT · TAMIL NADU</span><h1>CRM Development Services <span>in Tamil Nadu</span></h1><h2>Manage Leads, Sales and Customer Relationships in One Place</h2><p>Scattered customer records, missed follow-ups and disconnected sales activities can make customer management difficult.</p><p>FlyTowards provides CRM development services for businesses across Tamil Nadu, with a focus on South Tamil Nadu. We develop custom CRM systems to help teams organize leads, track sales opportunities, manage customer information and simplify daily workflows.</p><div className="crm-actions"><a className="crm-btn crm-btn-primary" href="/contact">Discuss Your CRM Project <ArrowRight size={17}/></a><a className="crm-btn crm-btn-secondary" href="#services">Explore Our Services <ArrowRight size={17}/></a></div><div className="crm-trust"><span><Check size={15}/> Built around your workflow</span><span><Check size={15}/> Designed to grow with you</span></div></div><div className="crm-reveal crm-delay"><Dashboard/></div></div><div className="crm-hero-bottom"/></section>
 
     <section className="crm-section crm-overview"><div className="crm-container crm-overview-grid"><div className="crm-reveal"><span className="crm-kicker">A CLEARER VIEW OF EVERY CUSTOMER</span><h2>What Is CRM <span>Development?</span></h2><p>CRM (Customer Relationship Management) development involves designing and building software to manage customer information, sales activities, business interactions and follow-up processes.</p><p>A custom CRM system is developed around an organization's specific workflows rather than requiring every team to follow the structure of ready-made software.</p><p>Custom CRM development helps businesses organize customer records, improve sales coordination and manage customer-related activities through a centralized application.</p></div><div className="crm-highlights">{[['Lead Management','Organize enquiries, prospects and lead information.',Users],['Sales Pipeline Tracking','Monitor opportunities through different sales stages.',TrendingUp],['Follow-Up Automation','Manage reminders, tasks and recurring activities.',Bell],['Customer Data Management','Maintain organized customer records and interaction history.',Database]].map(([t,d,I],i)=><div className="crm-highlight crm-reveal" style={{'--i':i}} key={t}><span className="crm-icon"><I size={21}/></span><div><h3>{t}</h3><p>{d}</p></div><ArrowRight size={17}/></div>)}</div></div></section>
@@ -113,5 +114,7 @@ export default function CRMDev() {
     <section className="crm-section crm-faq"><div className="crm-container crm-faq-grid"><div className="crm-faq-intro crm-reveal"><span className="crm-kicker">GOOD QUESTIONS, CLEAR ANSWERS</span><h2>Frequently Asked Questions About <span>CRM Development</span></h2><p>Learn more about custom CRM systems, development timelines, integrations and choosing the right development partner.</p><div className="crm-faq-help"><span><MessageCircle size={19}/></span><p>Still have questions?<br/><a href="/contact">Talk with our team <ArrowRight size={14}/></a></p></div></div><div className="crm-faq-list">{faqs.map(([q,a],i)=><article className={`crm-faq-item ${openFaq===i?'is-open':''}`} key={q}><button aria-expanded={openFaq===i} onClick={()=>setOpenFaq(openFaq===i?-1:i)}><span>{q}</span><ChevronDown size={19}/></button><div className="crm-faq-answer"><p>{a}</p></div></article>)}</div></div></section>
 
     <section className="crm-section crm-final"><div className="crm-container"><div className="crm-final-panel crm-reveal"><div className="crm-final-orb crm-final-orb-one"/><div className="crm-final-orb crm-final-orb-two"/><div className="crm-final-content"><span className="crm-final-kicker"><Sparkles size={15}/> LET'S BUILD A BETTER WAY TO WORK</span><h2>Build a CRM That Works Around Your Sales Process</h2><p>Need a better way to manage leads, track sales opportunities and organize customer relationships?</p><p>FlyTowards helps businesses explore custom CRM development solutions designed around their teams, workflows and operational requirements.</p><p>Share your CRM requirements and take the next step toward a more organized customer management system.</p><div className="crm-actions"><a className="crm-btn crm-btn-primary" href="/contact">Discuss Your CRM Project <ArrowRight size={17}/></a><a className="crm-btn crm-btn-light" href="/contact">Request a Consultation <ArrowRight size={17}/></a></div></div><div className="crm-final-art"><Dashboard/></div></div></div></section>
-  </main>;
+  </main>
+  </>
+  );
 }

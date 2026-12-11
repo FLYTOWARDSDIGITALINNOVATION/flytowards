@@ -2,6 +2,7 @@ import { ArrowRight, ChevronDown, Phone, Mail, Clock, MapPin, Send, Zap, Shield,
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 
 const Contact = () => {
     const location = useLocation();
@@ -39,6 +40,13 @@ const Contact = () => {
     const subjectOptions = ['Digital Marketing', 'Web Development'];
 
     return (
+<>
+        <SEOHead
+            title="Contact Us | Software Development Company | Fly Towards"
+            description="Contact Fly Towards Digital Innovation to discuss custom software, enterprise applications, SaaS, web and mobile app development, and software project requirements."
+            canonical="https://flytowardsdigitalinnovation.com/contact"
+        />
+
         <main className="contact-page" style={{ width: '100%', overflowX: 'clip' }}>
             <style>{`
                 .contact-page > section {
@@ -841,6 +849,7 @@ const Contact = () => {
                 </div>
             </motion.section>
         </main>
+        </>
     );
 };
 

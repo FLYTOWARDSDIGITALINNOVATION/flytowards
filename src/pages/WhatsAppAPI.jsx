@@ -1,5 +1,6 @@
 import { ArrowRight, MessageCircle, Users, Zap, Bot, LayoutTemplate, Briefcase, BellRing, Key, Link, Code, Rocket, CheckCircle2 } from 'lucide-react';
 import { useEffect } from 'react';
+import SEOHead from '../components/SEOHead';
 
 const WhatsAppAPI = () => {
     useEffect(() => {
@@ -86,6 +87,12 @@ const WhatsAppAPI = () => {
     ];
 
     return (
+        <>
+        <SEOHead
+            title="WhatsApp Business API Solutions | Fly Towards Digital Innovation"
+            description="Automate WhatsApp conversations, send bulk messages, manage marketing campaigns, and improve customer engagement with secure WhatsApp Business API solutions from Fly Towards."
+            canonical="https://flytowardsdigitalinnovation.com/whatsapp-api"
+        />
         <main className="whatsapp-api-page" style={{ position: 'relative', overflow: 'hidden' }}>
             <style>{`
                 .whatsapp-api-page {
@@ -226,6 +233,72 @@ const WhatsAppAPI = () => {
                 @media (max-width: 420px) {
                     .whatsapp-api-page .home-badge-tag { max-width: 100%; font-size: .76rem !important; padding: .55rem .9rem !important; }
                     .whatsapp-api-page .hero-image-v2 > div > div p:last-child { font-size: .7rem !important; }
+                }
+
+                .whatsapp-api-page,
+                .whatsapp-api-page * { box-sizing: border-box; }
+                .whatsapp-api-page img { max-width: 100%; }
+
+                @media (max-width: 968px) {
+                    .whatsapp-api-page .hero { min-height: 0 !important; }
+                    .whatsapp-api-page .hero > .grid-2 {
+                        display: grid !important;
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        max-width: 720px;
+                    }
+                    .whatsapp-api-page .hero > .grid-2 > div { min-width: 0; }
+                    .whatsapp-api-page .hero-image-v2 { order: 0 !important; }
+                    .whatsapp-api-page #features,
+                    .whatsapp-api-page #use-cases,
+                    .whatsapp-api-page #process { scroll-margin-top: 88px; }
+                    .whatsapp-api-page #process > div:last-child > div {
+                        min-width: 0;
+                        gap: 2rem !important;
+                    }
+                }
+
+                @media (max-width: 560px) {
+                    .whatsapp-api-page .hero { padding: 100px 0 2.5rem !important; }
+                    .whatsapp-api-page .hero > .grid-2 { padding-inline: 1rem !important; gap: 1.5rem !important; }
+                    .whatsapp-api-page .hero-title {
+                        font-size: clamp(2.15rem, 11vw, 3rem) !important;
+                        line-height: 1.04 !important;
+                        margin-bottom: 1rem !important;
+                    }
+                    .whatsapp-api-page .hero h2 { font-size: 1rem !important; line-height: 1.55 !important; }
+                    .whatsapp-api-page .hero-image-v2 { max-width: 100% !important; }
+                    .whatsapp-api-page .hero-image-v2 > div { padding: .5rem !important; }
+                    .whatsapp-api-page .hero-image-v2 > div > img:first-child {
+                        height: min(105vw, 390px) !important;
+                        object-position: center;
+                    }
+                    .whatsapp-api-page .hero-image-v2 > div > img:last-child {
+                        width: 72px !important;
+                        height: 72px !important;
+                        left: -4px !important;
+                        top: -10px !important;
+                        border-width: 3px !important;
+                    }
+                    .whatsapp-api-page .hero-image-v2 > div > div {
+                        right: 4px !important;
+                        bottom: 4px !important;
+                        padding: .55rem !important;
+                    }
+                    .whatsapp-api-page #features > div:last-child > div > div {
+                        height: auto !important;
+                        min-height: 300px;
+                    }
+                    .whatsapp-api-page #use-cases > .grid { padding-inline: 1rem !important; }
+                    .whatsapp-api-page #process > div:last-child { padding-inline: 1rem !important; }
+                    .whatsapp-api-page #process > div:last-child > div { gap: .75rem !important; }
+                    .whatsapp-api-page #process > div:last-child > div > div:first-child {
+                        height: 190px !important;
+                        min-height: 0;
+                    }
+                    .whatsapp-api-page #process > div:last-child > div > div:last-child { padding: .25rem !important; }
+                    .whatsapp-api-page #process h3 { font-size: clamp(1.4rem, 7vw, 1.8rem) !important; }
+                    .whatsapp-api-page #contact .cta-content { padding: 2.5rem 1rem !important; }
+                    .whatsapp-api-page #contact .btn { padding: 1rem !important; }
                 }
             `}</style>
             {/* Aesthetic Background Orbs to fill empty spaces */}
@@ -490,6 +563,7 @@ const WhatsAppAPI = () => {
                 </div>
             </section>
         </main>
+        </>
     );
 };
 

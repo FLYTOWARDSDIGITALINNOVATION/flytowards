@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -340,28 +341,6 @@ export default function APIDev() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'API Development Services in Tamil Nadu | FlyTowards';
-
-    updateMetaTag(
-      'meta[name="description"]',
-      'content',
-      'API development services in Tamil Nadu. FlyTowards builds custom APIs and system integrations to connect business applications and automate data exchange.',
-      'meta',
-      'description',
-    );
-    updateMetaTag(
-      'meta[name="keywords"]',
-      'content',
-      'api development, api development companies, api development services',
-      'meta',
-      'keywords',
-    );
-    updateMetaTag(
-      'link[rel="canonical"]',
-      'href',
-      'https://flytowardsdigitalinnovation.com/services/api-development/',
-      'link',
-    );
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json';
@@ -379,7 +358,7 @@ export default function APIDev() {
           '@type': 'Service',
           name: 'API Development Services',
           serviceType: 'API Development and Integration',
-          url: 'https://flytowardsdigitalinnovation.com/services/api-development/',
+          url: 'https://flytowardsdigitalinnovation.com/services/api-development',
           areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
           provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' },
           description: 'API development services in Tamil Nadu. FlyTowards builds custom APIs and system integrations to connect business applications and automate data exchange.',
@@ -388,8 +367,8 @@ export default function APIDev() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flytowardsdigitalinnovation.com/' },
-            { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services/' },
-            { '@type': 'ListItem', position: 3, name: 'API Development', item: 'https://flytowardsdigitalinnovation.com/services/api-development/' },
+            { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services' },
+            { '@type': 'ListItem', position: 3, name: 'API Development', item: 'https://flytowardsdigitalinnovation.com/services/api-development' },
           ],
         },
         {
@@ -463,6 +442,12 @@ export default function APIDev() {
   const headlineWords = ['API', 'Development', 'Services', 'in', 'Tamil', 'Nadu'];
 
   return (
+    <>
+      <SEOHead
+        title="API Development Services in Tamil Nadu | FlyTowards"
+        description="API development services in Tamil Nadu. FlyTowards builds custom APIs and system integrations to connect business applications and automate data exchange."
+        canonical="https://flytowardsdigitalinnovation.com/services/api-development"
+      />
     <main className="api-page">
       {/* Section 01: Hero */}
       <section className="api-section api-hero">
@@ -714,5 +699,6 @@ export default function APIDev() {
         </div>
       </section>
     </main>
+    </>
   );
 }

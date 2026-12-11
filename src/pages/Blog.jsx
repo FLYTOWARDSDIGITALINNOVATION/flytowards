@@ -1,15 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import './Blog.css';
+import SEO from '../components/SEO';
+
+const resolveBlogImage = (image) => {
+    if (!image) return undefined;
+    if (/^https?:\/\//i.test(image)) return image;
+    return image.startsWith('/') ? image : `/${image}`;
+};
 
 const Blog = () => {
-    const [selectedBlog, setSelectedBlog] = useState(null);
-
-    // Static Strategic Guide Blog Post (to ensure the page is already pre-populated beautifully)
+    const { slug } = useParams();
+    const navigate = useNavigate();
+    // Static Strategic Guide Blog Post
     const staticArticle = {
         _id: "strategic-guide-grow-online",
+        slug: "how-to-grow-your-business-online",
         title: "How to Grow Your Business Online: A Strategic Guide",
+        metaTitle: "How to Grow Your Business Online: A Strategic Guide | Fly Towards",
+        metaDescription: "In today’s digital economy, growth is no longer defined by physical presence — it’s driven by online visibility, digital systems, and customer engagement.",
         isStatic: true,
         coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
         createdAt: "2026-05-18T00:00:00.000Z",
@@ -18,7 +29,7 @@ const Blog = () => {
         desc: "In today’s digital economy, growth is no longer defined by physical presence — it’s driven by online visibility, digital systems, and customer engagement.",
         content: `
             <p>In today’s digital economy, growth is no longer defined by physical presence — it’s driven by online visibility, digital systems, and customer engagement. Whether you’re a small business, startup, or established corporate firm, your ability to scale depends on how effectively you leverage the digital ecosystem.</p>
-            
+
             <h2>1. Establish a Strong Digital Foundation</h2>
             <p>Every successful digital journey begins with a solid online foundation — your website. Think of it as your company's digital headquarters.</p>
             <h3>a. Professional Website Development</h3>
@@ -60,82 +71,239 @@ const Blog = () => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
+    }, [slug]);
 
-    const formatDate = (dateString) => new Date(dateString).toLocaleDateString(undefined, {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-    });
+    const selectedBlog = slug === staticArticle.slug ? staticArticle : null;
 
-    if (selectedBlog) {
+    const getBlogDescription = (post) => {
+        const providedDescription = post.metaDescription?.trim() || post.desc?.trim();
+        if (providedDescription) return providedDescription;
+
+        const text = (post.content || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (text) return text.length > 157 ? `${text.slice(0, 154).trimEnd()}...` : text;
+        return `Read ${post.title} from Fly Towards Digital Innovation.`;
+    };
+
+    // Only the bundled article is available without a blog API.
+    const isInvalidBlogUrl = Boolean(slug) && !selectedBlog;
+
+    const formatDate = (dateString) =>
+        new Date(dateString).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+        });
+
+    // Invalid Blog URL Page
+    if (isInvalidBlogUrl) {
         return (
-            <main className="blog-page-container" style={{ paddingTop: '100px' }}>
-                <div className="mesh-bg"></div>
-                <div className="reader-container">
-                    <button className="back-btn" onClick={() => { setSelectedBlog(null); window.scrollTo(0, 0); }}>
-                        <ArrowLeft size={16} /> Back to Blogs
-                    </button>
-                    <div className="reader-cover-box">
-                        <img src={selectedBlog.coverImage} alt={selectedBlog.title} />
-                    </div>
-                    <div className="reader-content-card">
-                        <div className="reader-header">
-                            <span className="blog-tag">{selectedBlog.category}</span>
-                            <h1 className="reader-title">{selectedBlog.title}</h1>
-                            <div className="blog-meta">
-                                <Calendar size={14} /> <span>{formatDate(selectedBlog.createdAt)}</span>
-                                <span className="tool-divider-modern" style={{ height: '12px' }}></span>
-                                <Clock size={14} /> <span>5 min read</span>
-                            </div>
-                        </div>
-                        <div className="reader-body" dangerouslySetInnerHTML={{ __html: selectedBlog.content }} />
-                    </div>
-                </div>
-            </main>
+            <>
+                <SEO
+                    title="Blog Not Found | Fly Towards"
+                    description="The blog article you are looking for could not be found."
+                    canonical="https://flytowardsdigitalinnovation.com/blog/"
+                    noindex={true}
+                />
+
+                <main
+                    className="blog-page-container"
+                    style={{
+                        paddingTop: '120px',
+                        textAlign: 'center',
+                        minHeight: '60vh'
+                    }}
+                >
+                    <h1>Blog Not Found</h1>
+
+                    <p>
+                        Sorry, the article you are looking for does not exist.
+                    </p>
+
+                    <button
+                      className="back-btn"
+                       onClick={() => navigate('/blog/')}
+                            >
+                          ← Back to Blogs
+                        </button>
+                </main>
+            </>
         );
     }
 
-    return (
-        <main className="blog-page-container" style={{ paddingTop: '100px' }}>
-            <div className="mesh-bg"></div>
-            <section id="blog-articles" className="container" style={{ maxWidth: '1450px', margin: '0 auto', padding: '1.5rem 1rem 0' }}>
-                <h1 id="latest-articles-heading" style={{ textAlign: 'center', fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', lineHeight: 1.2, color: '#1e1b4b', margin: '0 auto 2rem', fontWeight: 800 }}>
-                    Latest Articles
-                </h1>
-                <motion.article
-                    className="featured-blog-card"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => { setSelectedBlog(staticArticle); window.scrollTo(0, 0); }}
-                    onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                            event.preventDefault();
-                            setSelectedBlog(staticArticle);
-                            window.scrollTo(0, 0);
-                        }
-                    }}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ maxWidth: '1250px', margin: '0 auto 4rem' }}
+    // Individual Blog Article Page
+    if (selectedBlog) {
+        return (
+            <>
+                <SEO
+                    title={selectedBlog.metaTitle?.trim() || selectedBlog.title}
+                    description={getBlogDescription(selectedBlog)}
+                    canonical={`https://flytowardsdigitalinnovation.com/blog/${selectedBlog.slug}/`}
+                    image={resolveBlogImage(selectedBlog.featuredImage || selectedBlog.coverImage)}
+                />
+
+                <main
+                    className="blog-page-container"
+                    style={{ paddingTop: '100px' }}
                 >
-                    <div className="featured-img-box">
-                        <img src={staticArticle.coverImage} alt="Business analytics dashboard on a laptop" />
-                    </div>
-                    <div className="featured-content">
-                        <div className="blog-meta">
-                            <span className="blog-tag">{staticArticle.category}</span>
-                            <Calendar size={14} />
-                            <span>{formatDate(staticArticle.createdAt)}</span>
+                    <div className="mesh-bg"></div>
+
+                    <div className="reader-container">
+                        <button
+                            className="back-btn"
+                            onClick={() => navigate('/blog/')}
+                        >
+                            <ArrowLeft size={16} /> Back to Blogs
+                        </button>
+
+                        <div className="reader-cover-box">
+                            <img
+                                src={resolveBlogImage(selectedBlog.featuredImage || selectedBlog.coverImage) || '/logo.webp'}
+                                alt={selectedBlog.title}
+                            />
                         </div>
-                        <h2 className="blog-card-title">{staticArticle.title}</h2>
-                        <p className="blog-card-excerpt">{staticArticle.desc}</p>
-                        <span className="read-more-link">Read full article <ArrowRight size={18} /></span>
+
+                        <div className="reader-content-card">
+                            <div className="reader-header">
+                                <span className="blog-tag">
+                                    {selectedBlog.category}
+                                </span>
+
+                                <h1 className="reader-title">
+                                    {selectedBlog.title}
+                                </h1>
+
+                                <div className="blog-meta">
+                                    <Calendar size={14} />
+                                    <span>
+                                        {formatDate(selectedBlog.createdAt)}
+                                    </span>
+
+                                    <span
+                                        className="tool-divider-modern"
+                                        style={{ height: '12px' }}
+                                    ></span>
+
+                                    <Clock size={14} />
+                                    <span>5 min read</span>
+                                </div>
+                            </div>
+
+                            <div
+                                className="reader-body"
+                                dangerouslySetInnerHTML={{
+                                    __html: selectedBlog.content
+                                }}
+                            />
+                        </div>
                     </div>
-                </motion.article>
-            </section>
-        </main>
+                </main>
+            </>
+        );
+    }
+
+    // Blog Listing Page
+    return (
+        <>
+            <SEO
+                title="Digital Insights & Business Growth Blogs | Fly Towards"
+                description="Explore expert insights on business growth, digital marketing, SEO, software development and technology from Fly Towards Digital Innovation."
+                canonical="https://flytowardsdigitalinnovation.com/blog/"
+                image={staticArticle.coverImage}
+            />
+
+            <main
+                className="blog-page-container"
+                style={{ paddingTop: '100px' }}
+            >
+                <div className="mesh-bg"></div>
+
+                <section
+                    id="blog-articles"
+                    className="container"
+                    style={{
+                        maxWidth: '1450px',
+                        margin: '0 auto',
+                        padding: '1.5rem 1rem 0'
+                    }}
+                >
+                    <h1
+                        id="latest-articles-heading"
+                        style={{
+                            textAlign: 'center',
+                            fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
+                            lineHeight: 1.2,
+                            color: '#1e1b4b',
+                            margin: '0 auto 2rem',
+                            fontWeight: 800
+                        }}
+                    >
+                        Latest Articles
+                    </h1>
+
+                    <motion.article
+                        className="featured-blog-card"
+                        role="button"
+                        tabIndex={0}
+                        onClick={() =>
+                            navigate(`/blog/${staticArticle.slug}/`)
+                        }
+                        onKeyDown={(event) => {
+                            if (
+                                event.key === 'Enter' ||
+                                event.key === ' '
+                            ) {
+                                event.preventDefault();
+                                navigate(`/blog/${staticArticle.slug}/`);
+                            }
+                        }}
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                            duration: 0.65,
+                            ease: [0.16, 1, 0.3, 1]
+                        }}
+                        style={{
+                            maxWidth: '1250px',
+                            margin: '0 auto 4rem'
+                        }}
+                    >
+                        <div className="featured-img-box">
+                            <img
+                                src={staticArticle.coverImage}
+                                alt="Business analytics dashboard on a laptop"
+                            />
+                        </div>
+
+                        <div className="featured-content">
+                            <div className="blog-meta">
+                                <span className="blog-tag">
+                                    {staticArticle.category}
+                                </span>
+
+                                <Calendar size={14} />
+
+                                <span>
+                                    {formatDate(staticArticle.createdAt)}
+                                </span>
+                            </div>
+
+                            <h2 className="blog-card-title">
+                                {staticArticle.title}
+                            </h2>
+
+                            <p className="blog-card-excerpt">
+                                {staticArticle.desc}
+                            </p>
+
+                            <span className="read-more-link">
+                                Read full article <ArrowRight size={18} />
+                            </span>
+                        </div>
+                    </motion.article>
+
+                </section>
+            </main>
+        </>
     );
 };
 

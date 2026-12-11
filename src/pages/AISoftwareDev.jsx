@@ -5,6 +5,7 @@ import {
   PackageCheck, RefreshCw, Search, ShoppingBag, Sparkles, Truck, Users, Workflow, Zap,
 } from 'lucide-react';
 import './AISoftwareDev.css';
+import SEOHead from '../components/SEOHead';
 
 const heroTagline = 'Build Smarter Software for Real Business Challenges';
 
@@ -77,17 +78,6 @@ const faqs = [
   { question: 'Can AI be integrated into existing ERP, CRM or web applications?', answer: 'Yes. Suitable AI capabilities can often be integrated into compatible ERP, CRM and web applications through APIs or supported integration methods. Feasibility depends on system access, data requirements and technical compatibility.' },
 ];
 
-function updateMetaTag(selector, attribute, value, tagName, metaName) {
-  let element = document.querySelector(selector);
-  if (!element) {
-    element = document.createElement(tagName);
-    if (metaName) element.name = metaName;
-    if (tagName === 'link') element.rel = 'canonical';
-    document.head.appendChild(element);
-  }
-  element.setAttribute(attribute, value);
-}
-
 function AiDashboard() {
   return (
     <div className="ai-dashboard-wrap" role="img" aria-label="AI-powered business application dashboard with intelligent document processing, workflow automation, AI assistant and data insights">
@@ -131,10 +121,6 @@ export default function AISoftwareDev() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'AI Software Development Services in Tamil Nadu | FlyTowards';
-    updateMetaTag('meta[name="description"]', 'content', 'AI software development services in Tamil Nadu. FlyTowards builds custom AI applications, intelligent automation and generative AI solutions for businesses.', 'meta', 'description');
-    updateMetaTag('meta[name="keywords"]', 'content', 'ai software development, develop ai software, artificial intelligence software development, ai and software development, generative ai development', 'meta', 'keywords');
-    updateMetaTag('link[rel="canonical"]', 'href', 'https://flytowardsdigitalinnovation.com/services/ai-software-development/', 'link');
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json'; schema.id = 'ai-software-development-schema';
@@ -142,11 +128,11 @@ export default function AISoftwareDev() {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'Organization', '@id': 'https://flytowardsdigitalinnovation.com/#organization', name: 'FlyTowards Digital Innovation', url: 'https://flytowardsdigitalinnovation.com/' },
-        { '@type': 'Service', name: 'AI Software Development Services', serviceType: 'AI Software Development', url: 'https://flytowardsdigitalinnovation.com/services/ai-software-development/', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'AI software development services in Tamil Nadu. FlyTowards builds custom AI applications, intelligent automation and generative AI solutions for businesses.' },
+        { '@type': 'Service', name: 'AI Software Development Services', serviceType: 'AI Software Development', url: 'https://flytowardsdigitalinnovation.com/services/ai-software-development', areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }, provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' }, description: 'AI software development services in Tamil Nadu. FlyTowards builds custom AI applications, intelligent automation and generative AI solutions for businesses.' },
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flytowardsdigitalinnovation.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services/' },
-          { '@type': 'ListItem', position: 3, name: 'AI Software Development', item: 'https://flytowardsdigitalinnovation.com/services/ai-software-development/' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'AI Software Development', item: 'https://flytowardsdigitalinnovation.com/services/ai-software-development' },
         ] },
         { '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
       ],
@@ -184,6 +170,12 @@ export default function AISoftwareDev() {
   const SelectedIndustryIcon = selectedIndustry.icon;
 
   return (
+     <>
+      <SEOHead
+        title="AI Software Development Services in Tamil Nadu | FlyTowards"
+        description="AI software development services in Tamil Nadu. FlyTowards builds custom AI applications, intelligent automation and generative AI solutions for businesses."
+        canonical="https://flytowardsdigitalinnovation.com/services/ai-software-development"
+      />
     <main className="ai-page">
       {/* Section 01: Hero */}
       <section className="ai-section ai-hero">
@@ -275,6 +267,7 @@ export default function AISoftwareDev() {
         </div><i className="ai-final-ring ai-final-ring-one" /><i className="ai-final-ring ai-final-ring-two" />
       </div></div></section>
     </main>
+     </>
   );
 }
 

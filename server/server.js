@@ -246,6 +246,135 @@ const blogSchema = new mongoose.Schema({
 
 const Blog = mongoose.models.Blog || mongoose.model('Blog', blogSchema);
 
+const SITE_ORIGIN = 'https://flytowardsdigitalinnovation.com';
+const seoSnapshotTemplatePath = process.env.SEO_SNAPSHOT_TEMPLATE_PATH
+    ? path.resolve(process.env.SEO_SNAPSHOT_TEMPLATE_PATH)
+    : path.join(__dirname, '..', 'dist', 'index.html');
+const seoSnapshotOutputDir = process.env.SEO_SNAPSHOT_OUTPUT_DIR
+    ? path.resolve(process.env.SEO_SNAPSHOT_OUTPUT_DIR)
+    : path.join(__dirname, '..', 'dist', 'seo-heads');
+const sitemapTemplatePath = process.env.SITEMAP_TEMPLATE_PATH
+    ? path.resolve(process.env.SITEMAP_TEMPLATE_PATH)
+    : path.join(__dirname, '..', 'public', 'sitemap.xml');
+const defaultSitemapOutputPaths = [
+    sitemapTemplatePath,
+    path.join(__dirname, '..', 'dist', 'sitemap.xml')
+];
+
+const slugifySitemapTitle = (value = '') => String(value)
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const escapeHtmlAttribute = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[character]));
+
+const replaceMetaTag = (html, attribute, name, replacement) => {
+    const matcher = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${name}["'])[^>]*>`, 'i');
+    return matcher.test(html) ? html.replace(matcher, replacement) : html.replace('</head>', `    ${replacement}\n</head>`);
+};
+
+const syncBlogSeoSnapshots = (blogs) => {
+    if (!fs.existsSync(seoSnapshotTemplatePath)) return;
+
+    const baseHtml = fs.readFileSync(seoSnapshotTemplatePath, 'utf8');
+    fs.mkdirSync(seoSnapshotOutputDir, { recursive: true });
+    const activeSnapshotNames = new Set();
+
+    for (const blog of Array.isArray(blogs) ? blogs : []) {
+        const slug = slugifySitemapTitle(blog.slug || blog.title);
+        if (!slug || slug === 'how-to-grow-your-business-online') continue;
+
+        const title = String(blog.metaTitle || blog.title || 'Fly Towards Blog').trim();
+        const text = String(blog.content || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const description = String(blog.metaDescription || blog.desc || (text.length > 157 ? `${text.slice(0, 154).trimEnd()}...` : text) || `Read ${title} from Fly Towards Digital Innovation.`).trim();
+        const imageValue = blog.featuredImage || blog.coverImage || '/logo.webp';
+        const image = /^https?:\/\//i.test(imageValue)
+            ? imageValue
+            : `${SITE_ORIGIN}/ft-api${imageValue.startsWith('/') ? '' : '/'}${imageValue}`;
+        const canonical = `${SITE_ORIGIN}/blog/${slug}/`;
+        let html = baseHtml.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title data-rh="true">${escapeHtmlAttribute(title)}</title>`);
+        html = replaceMetaTag(html, 'name', 'description', `<meta name="description" content="${escapeHtmlAttribute(description)}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'name', 'robots', '<meta name="robots" content="index, follow" data-rh="true" />');
+        html = replaceMetaTag(html, 'property', 'og:title', `<meta property="og:title" content="${escapeHtmlAttribute(title)}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'property', 'og:description', `<meta property="og:description" content="${escapeHtmlAttribute(description)}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'property', 'og:url', `<meta property="og:url" content="${canonical}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'property', 'og:image', `<meta property="og:image" content="${escapeHtmlAttribute(image)}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'name', 'twitter:card', '<meta name="twitter:card" content="summary_large_image" data-rh="true" />');
+        html = replaceMetaTag(html, 'name', 'twitter:title', `<meta name="twitter:title" content="${escapeHtmlAttribute(title)}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'name', 'twitter:description', `<meta name="twitter:description" content="${escapeHtmlAttribute(description)}" data-rh="true" />`);
+        html = replaceMetaTag(html, 'name', 'twitter:image', `<meta name="twitter:image" content="${escapeHtmlAttribute(image)}" data-rh="true" />`);
+        const canonicalTag = `<link rel="canonical" href="${canonical}" data-rh="true" />`;
+        const canonicalMatcher = /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i;
+        html = canonicalMatcher.test(html) ? html.replace(canonicalMatcher, canonicalTag) : html.replace('</head>', `    ${canonicalTag}\n</head>`);
+
+        const outputPath = path.join(seoSnapshotOutputDir, `blog-post-${slug}.html`);
+        fs.writeFileSync(outputPath, html, 'utf8');
+        activeSnapshotNames.add(path.basename(outputPath));
+    }
+
+    for (const fileName of fs.readdirSync(seoSnapshotOutputDir)) {
+        if (fileName.startsWith('blog-post-') && fileName.endsWith('.html') && !activeSnapshotNames.has(fileName)) {
+            fs.rmSync(path.join(seoSnapshotOutputDir, fileName), { force: true });
+        }
+    }
+};
+
+// Keep static public URLs in the checked-in sitemap and refresh only the
+// marked dynamic section from the published blog store.
+const syncSitemapWithBlogs = async () => {
+    try {
+        if (!fs.existsSync(sitemapTemplatePath)) {
+            console.warn(`Sitemap template not found: ${sitemapTemplatePath}`);
+            return;
+        }
+
+        const template = fs.readFileSync(sitemapTemplatePath, 'utf8');
+        const markerPattern = /<!-- DYNAMIC_BLOG_URLS_START -->[\s\S]*?<!-- DYNAMIC_BLOG_URLS_END -->/;
+        if (!markerPattern.test(template)) {
+            console.warn('Sitemap dynamic blog markers are missing; sitemap was not changed.');
+            return;
+        }
+
+        const { blogs } = await getBlogsFromStorage();
+        syncBlogSeoSnapshots(blogs);
+        const staticUrls = new Set(
+            [...template.replace(markerPattern, '').matchAll(/<loc>(.*?)<\/loc>/g)]
+                .map((match) => match[1].trim())
+        );
+        const blogUrls = [...new Set((Array.isArray(blogs) ? blogs : [])
+            .map((blog) => String(blog.slug || slugifySitemapTitle(blog.title)).trim())
+            .filter(Boolean)
+            .map((slug) => new URL(`/blog/${encodeURIComponent(slug)}/`, SITE_ORIGIN).href)
+            .filter((url) => !staticUrls.has(url)))];
+
+        const dynamicRows = blogUrls.map((url) => `    <url><loc>${url}</loc></url>`).join('\n');
+        const updatedSitemap = template.replace(
+            markerPattern,
+            `<!-- DYNAMIC_BLOG_URLS_START -->${dynamicRows ? `\n${dynamicRows}\n` : '\n'}    <!-- DYNAMIC_BLOG_URLS_END -->`
+        );
+
+        const outputPaths = new Set(defaultSitemapOutputPaths);
+        if (process.env.SITEMAP_OUTPUT_PATH) {
+            outputPaths.add(path.resolve(process.env.SITEMAP_OUTPUT_PATH));
+        }
+
+        for (const outputPath of outputPaths) {
+            const outputDirectory = path.dirname(outputPath);
+            const isExplicitOutput = outputPath === path.resolve(process.env.SITEMAP_OUTPUT_PATH || '');
+            if (!fs.existsSync(outputDirectory) && !isExplicitOutput) continue;
+            if (isExplicitOutput) fs.mkdirSync(outputDirectory, { recursive: true });
+            fs.writeFileSync(outputPath, updatedSitemap, 'utf8');
+        }
+    } catch (error) {
+        // A sitemap write failure must not turn a successful blog publish into an API failure.
+        console.error('Failed to synchronize sitemap with blog posts:', error.message);
+    }
+};
+
 // Configure Multer for Image Uploads
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
@@ -333,6 +462,7 @@ app.post('/api/blogs', upload.single('coverImage'), async (req, res) => {
             content,
             coverImage: coverImagePath
         });
+        await syncSitemapWithBlogs();
 
         return res.status(201).json({
             message: 'Blog created successfully',
@@ -365,6 +495,7 @@ app.delete('/api/blogs/:id', async (req, res) => {
         if (!deleted) {
             return res.status(404).json({ error: 'Blog not found' });
         }
+        await syncSitemapWithBlogs();
 
         return res.status(200).json({
             message: 'Blog deleted successfully',
@@ -396,6 +527,7 @@ app.patch('/api/blogs/:id', upload.single('coverImage'), async (req, res) => {
         if (!updated) {
             return res.status(404).json({ error: 'Blog not found' });
         }
+        await syncSitemapWithBlogs();
 
         return res.status(200).json({
             message: 'Blog updated successfully',
@@ -460,6 +592,7 @@ app.post('/api/contact', async (req, res) => {
 
 const startServer = async () => {
     await connectMongo();
+    await syncSitemapWithBlogs();
 
     app.listen(PORT, () => {
         console.log(`Server is running on http://localhost:${PORT}`);

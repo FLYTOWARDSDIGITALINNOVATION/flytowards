@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 import {
   ArrowRight,
   BarChart3,
@@ -351,28 +352,6 @@ export default function ERPDev() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'ERP Software Development Services in Tamil Nadu | FlyTowards';
-
-    updateMetaTag(
-      'meta[name="description"]',
-      'content',
-      'ERP software development services in Tamil Nadu. FlyTowards builds custom ERP systems to connect inventory, finance, purchasing and business operations.',
-      'meta',
-      'description',
-    );
-    updateMetaTag(
-      'meta[name="keywords"]',
-      'content',
-      'erp software development services, enterprise resource planning erp system, erp software development, erp development services, erp system development',
-      'meta',
-      'keywords',
-    );
-    updateMetaTag(
-      'link[rel="canonical"]',
-      'href',
-      'https://flytowardsdigitalinnovation.com/services/erp-development/',
-      'link',
-    );
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json';
@@ -390,7 +369,7 @@ export default function ERPDev() {
           '@type': 'Service',
           name: 'ERP Software Development Services',
           serviceType: 'ERP Software Development',
-          url: 'https://flytowardsdigitalinnovation.com/services/erp-development/',
+          url: 'https://flytowardsdigitalinnovation.com/services/erp-development',
           areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
           provider: { '@id': 'https://flytowardsdigitalinnovation.com/#organization' },
           description: 'ERP software development services in Tamil Nadu. FlyTowards builds custom ERP systems to connect inventory, finance, purchasing and business operations.',
@@ -399,8 +378,8 @@ export default function ERPDev() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flytowardsdigitalinnovation.com/' },
-            { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services/' },
-            { '@type': 'ListItem', position: 3, name: 'ERP Development', item: 'https://flytowardsdigitalinnovation.com/services/erp-development/' },
+            { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://flytowardsdigitalinnovation.com/services' },
+            { '@type': 'ListItem', position: 3, name: 'ERP Development', item: 'https://flytowardsdigitalinnovation.com/services/erp-development' },
           ],
         },
         {
@@ -476,6 +455,12 @@ export default function ERPDev() {
   const SelectedIndustryIcon = selectedIndustry.icon;
 
   return (
+    <>
+      <SEOHead
+        title="ERP Software Development Services in Tamil Nadu | FlyTowards"
+        description="ERP software development services in Tamil Nadu. FlyTowards builds custom ERP systems to connect inventory, finance, purchasing and business operations."
+        canonical="https://flytowardsdigitalinnovation.com/services/erp-development"
+      />
     <main className="erp-page">
       {/* Section 01: Hero */}
       <section className="erp-section erp-hero">
@@ -736,5 +721,6 @@ export default function ERPDev() {
         </div>
       </section>
     </main>
+    </>
   );
 }
