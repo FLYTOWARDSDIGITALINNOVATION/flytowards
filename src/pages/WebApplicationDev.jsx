@@ -334,8 +334,9 @@ const WebApplicationDev = () => {
          <>
         <SEOHead
             title="Web Application Development Services in Tamil Nadu | FlyTowards"
-            description="Web application development services in Tamil Nadu. FlyTowards builds custom web apps, business portals and scalable digital platforms for your business."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/web-application-development/"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient background glow */}

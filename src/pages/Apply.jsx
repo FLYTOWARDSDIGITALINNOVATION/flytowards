@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState, useEffect } from 'react';
 import { Send, User, MapPin, GraduationCap, Briefcase, Mail, Phone, Github, BookOpen, Upload } from 'lucide-react';
 
@@ -234,4 +235,4 @@ const inputStyle = {
     transition: 'all 0.3s ease'
 };
 
-export default Apply;
+export default withPageSEO(Apply, 'Apply');

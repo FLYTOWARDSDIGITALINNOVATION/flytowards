@@ -332,8 +332,9 @@ const MobileAppDev = () => {
         <>
         <SEOHead
             title="Mobile App Development Services in Tamil Nadu | FlyTowards"
-            description="Mobile app development services in Tamil Nadu. FlyTowards builds custom Android and business mobile applications tailored to your users and business needs."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/mobile-app-development"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient glow background */}

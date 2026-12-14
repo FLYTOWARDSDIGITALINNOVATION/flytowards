@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -1823,4 +1824,4 @@ const Manufacturing = () => {
     );
 };
 
-export default Manufacturing;
+export default withPageSEO(Manufacturing, 'Manufacturing');

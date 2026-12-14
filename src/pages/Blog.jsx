@@ -100,7 +100,7 @@ const Blog = () => {
             <>
                 <SEO
                     title="Blog Not Found | Fly Towards"
-                    description="The blog article you are looking for could not be found."
+                    description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
                     canonical="https://flytowardsdigitalinnovation.com/blog/"
                     noindex={true}
                 />
@@ -136,7 +136,7 @@ const Blog = () => {
             <>
                 <SEO
                     title={selectedBlog.metaTitle?.trim() || selectedBlog.title}
-                    description={getBlogDescription(selectedBlog)}
+                    description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
                     canonical={`https://flytowardsdigitalinnovation.com/blog/${selectedBlog.slug}/`}
                     image={resolveBlogImage(selectedBlog.featuredImage || selectedBlog.coverImage)}
                 />
@@ -206,7 +206,7 @@ const Blog = () => {
         <>
             <SEO
                 title="Digital Insights & Business Growth Blogs | Fly Towards"
-                description="Explore expert insights on business growth, digital marketing, SEO, software development and technology from Fly Towards Digital Innovation."
+                description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
                 canonical="https://flytowardsdigitalinnovation.com/blog/"
                 image={staticArticle.coverImage}
             />

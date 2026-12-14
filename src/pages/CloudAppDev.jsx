@@ -190,8 +190,9 @@ export default function CloudAppDev() {
       <>
       <SEOHead
         title="Cloud Application Development Services in Tamil Nadu | FlyTowards"
-        description="Cloud application development services in Tamil Nadu. FlyTowards builds custom cloud apps, modernizes business software and supports scalable digital platforms."
+        description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
         canonical="https://flytowardsdigitalinnovation.com/services/cloud-application-development/"
+        image="https://flytowardsdigitalinnovation.com/logo.webp"
       />
 
     <main className="cloud-page">

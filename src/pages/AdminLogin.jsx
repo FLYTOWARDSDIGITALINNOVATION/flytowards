@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Lock, LogIn, ShieldAlert } from 'lucide-react';
@@ -289,4 +290,4 @@ const AdminLogin = () => {
     );
 };
 
-export default AdminLogin;
+export default withPageSEO(AdminLogin, 'AdminLogin');

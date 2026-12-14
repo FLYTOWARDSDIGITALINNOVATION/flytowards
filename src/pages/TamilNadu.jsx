@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
@@ -892,4 +893,4 @@ const TamilNadu = () => {
     );
 };
 
-export default TamilNadu;
+export default withPageSEO(TamilNadu, 'TamilNadu');

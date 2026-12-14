@@ -88,8 +88,9 @@ export default function CRMDev() {
       <>
         <SEOHead
             title="CRM Development Services in Tamil Nadu | FlyTowards"
-            description="CRM development services in Tamil Nadu. FlyTowards builds custom CRM systems to manage leads, automate sales workflows and improve customer relationships."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/crm-development"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
 
    <main className="crm-page">

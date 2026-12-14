@@ -357,8 +357,9 @@ const SoftwareModernization = () => {
         <>
         <SEOHead
             title="Software Modernization Services in Tamil Nadu | FlyTowards"
-            description="Software modernization services in Tamil Nadu. FlyTowards helps businesses upgrade legacy applications, improve functionality and modernize existing software."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/software-modernization"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient glow background */}

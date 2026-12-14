@@ -357,8 +357,9 @@ const UIUXDesign = () => {
         <>
         <SEOHead
             title="UI/UX Design Services in Tamil Nadu | FlyTowards"
-            description="UI/UX design services in Tamil Nadu. FlyTowards designs intuitive websites, mobile apps and business software with user-focused interfaces and workflows."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/ui-ux-design"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
 
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>

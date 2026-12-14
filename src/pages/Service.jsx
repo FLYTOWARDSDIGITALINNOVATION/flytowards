@@ -286,8 +286,9 @@ const Service = () => {
          <>
         <SEOHead
             title="Software Development Services | Fly Towards Digital Innovation"
-            description="Fly Towards provides software development services designed around your business needs, including custom software, enterprise applications, SaaS, web and mobile app development, and maintenance."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/service"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
 
         <main className="services-page" style={{

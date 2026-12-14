@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -422,4 +423,4 @@ const TermsAndConditions = () => {
     );
 };
 
-export default TermsAndConditions;
+export default withPageSEO(TermsAndConditions, 'TermsAndConditions');

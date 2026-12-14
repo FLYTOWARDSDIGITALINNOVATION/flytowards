@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { Calendar, MapPin, Video, Users, Briefcase, Zap, ArrowRight } from 'lucide-react';
 import { useEffect } from 'react';
 
@@ -189,4 +190,4 @@ const Gallery = () => {
     );
 };
 
-export default Gallery;
+export default withPageSEO(Gallery, 'Gallery');

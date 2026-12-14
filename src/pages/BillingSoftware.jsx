@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -146,7 +147,7 @@ function RevealCard({ children, delay = 0, className = '' }) {
 }
 
 /* ─── Page ───────────────────────────────────────────────────────── */
-export default function BillingSoftware() {
+function BillingSoftware() {
     const [openFaq, setOpenFaq] = useState(null);
 
     useEffect(() => {
@@ -699,3 +700,5 @@ export default function BillingSoftware() {
         </main>
     );
 }
+
+export default withPageSEO(BillingSoftware, 'BillingSoftware');

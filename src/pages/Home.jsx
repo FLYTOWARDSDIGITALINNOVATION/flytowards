@@ -133,7 +133,7 @@ export default function Home() {
       title="Custom Software Development Company | Fly Towards"
       description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
       canonical="https://flytowardsdigitalinnovation.com/"
-      image="https://flytowardsdigitalinnovation.com/home_page_header_1772538651078.png"
+      image="https://flytowardsdigitalinnovation.com/logo.webp"
     />
 
       <style>{`

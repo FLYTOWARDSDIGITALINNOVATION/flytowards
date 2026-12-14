@@ -409,8 +409,9 @@ const CustomSoftwareDev = () => {
          <>
         <SEOHead
             title="Custom Software Development Services in Tamil Nadu | FlyTowards"
-            description="Custom software development services in Tamil Nadu. FlyTowards builds tailored business applications to automate workflows and support business growth."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/custom-software-development"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
 
         <main style={{ background: '#ffffff', color: '#1e293b', fontFamily: "'Outfit', sans-serif", position: 'relative', overflowX: 'hidden' }}>

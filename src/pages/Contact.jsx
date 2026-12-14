@@ -43,8 +43,9 @@ const Contact = () => {
 <>
         <SEOHead
             title="Contact Us | Software Development Company | Fly Towards"
-            description="Contact Fly Towards Digital Innovation to discuss custom software, enterprise applications, SaaS, web and mobile app development, and software project requirements."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/contact"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
 
         <main className="contact-page" style={{ width: '100%', overflowX: 'clip' }}>

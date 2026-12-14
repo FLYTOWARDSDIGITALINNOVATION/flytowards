@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -1314,4 +1315,4 @@ const Internship = () => {
     );
 };
 
-export default Internship;
+export default withPageSEO(Internship, 'Internship');

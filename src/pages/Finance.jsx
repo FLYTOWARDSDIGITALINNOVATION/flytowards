@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -6,7 +7,7 @@ import FinancePageSections from './FinancePageSections';
 
 const riseIn = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
 
-export default function Finance() {
+function Finance() {
     useEffect(() => {
         window.scrollTo(0, 0);
         document.title = 'Budgeting Software Solutions in Tamil Nadu | FlyTowards';
@@ -69,3 +70,5 @@ export default function Finance() {
         </main>
     );
 }
+
+export default withPageSEO(Finance, 'Finance');

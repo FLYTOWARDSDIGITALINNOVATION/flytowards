@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -194,7 +195,7 @@ const internalLinks = [
 ];
 
 /* ═══════════ Main Component ════════════════════════════════════════ */
-export default function Products() {
+function Products() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
 
     return (
@@ -679,3 +680,5 @@ export default function Products() {
         </>
     );
 }
+
+export default withPageSEO(Products, 'Products');

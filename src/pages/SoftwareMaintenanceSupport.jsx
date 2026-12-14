@@ -181,8 +181,9 @@ export default function SoftwareMaintenanceSupport() {
     <>
       <SEOHead
         title="Software Maintenance & Support Services in Tamil Nadu | FlyTowards"
-        description="Software maintenance and support services in Tamil Nadu. FlyTowards helps businesses fix application issues, update software and maintain existing systems."
+        description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
         canonical="https://flytowardsdigitalinnovation.com/services/software-maintenance-support"
+        image="https://flytowardsdigitalinnovation.com/logo.webp"
       />
     <main className="maint-page">
       {/* Section 01: Hero */}

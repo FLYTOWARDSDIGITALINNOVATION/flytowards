@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -147,7 +148,7 @@ function RevealCard({ children, delay = 0, className = '' }) {
 /* ══ Order status badge ═══════════════════════════════════════════════ */
 const statusColors = { New:'#3b82f6', Preparing:'#f59e0b', Ready:'#8b5cf6', Delivered:'#10b981', Pickup:'#06b6d4' };
 
-export default function FoodDeliverySolution() {
+function FoodDeliverySolution() {
     const [openFaq, setOpenFaq] = useState(null);
     const [activeOrder, setActiveOrder] = useState(1);
 
@@ -743,3 +744,5 @@ export default function FoodDeliverySolution() {
         </main>
     );
 }
+
+export default withPageSEO(FoodDeliverySolution, 'FoodDeliverySolution');

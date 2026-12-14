@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -6,7 +7,7 @@ import TravelPageSections from './TravelPageSections';
 
 const enter = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 
-export default function Travel() {
+function Travel() {
     useEffect(() => {
         window.scrollTo(0, 0);
         document.title = 'Travel and Expense Management Software | FlyTowards';
@@ -40,3 +41,5 @@ export default function Travel() {
         <TravelPageSections />
     </main>;
 }
+
+export default withPageSEO(Travel, 'Travel');

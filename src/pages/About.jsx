@@ -224,8 +224,9 @@ const About = () => {
  <>
         <SEOHead
             title="About Us | Custom Software Development Company | Fly Towards"
-            description="Learn about Fly Towards Digital Innovation, a software development company delivering custom software, enterprise solutions, SaaS, web and mobile app development."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/about"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
 
         <main className="about-page" style={{ 

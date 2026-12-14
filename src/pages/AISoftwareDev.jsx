@@ -173,8 +173,9 @@ export default function AISoftwareDev() {
      <>
       <SEOHead
         title="AI Software Development Services in Tamil Nadu | FlyTowards"
-        description="AI software development services in Tamil Nadu. FlyTowards builds custom AI applications, intelligent automation and generative AI solutions for businesses."
+        description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
         canonical="https://flytowardsdigitalinnovation.com/services/ai-software-development"
+        image="https://flytowardsdigitalinnovation.com/logo.webp"
       />
     <main className="ai-page">
       {/* Section 01: Hero */}

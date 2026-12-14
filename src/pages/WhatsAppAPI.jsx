@@ -90,8 +90,9 @@ const WhatsAppAPI = () => {
         <>
         <SEOHead
             title="WhatsApp Business API Solutions | Fly Towards Digital Innovation"
-            description="Automate WhatsApp conversations, send bulk messages, manage marketing campaigns, and improve customer engagement with secure WhatsApp Business API solutions from Fly Towards."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/whatsapp-api"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
         <main className="whatsapp-api-page" style={{ position: 'relative', overflow: 'hidden' }}>
             <style>{`

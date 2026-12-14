@@ -363,8 +363,9 @@ const BusinessProcessAutomation = () => {
           <>
         <SEOHead
             title="Business Process Automation Services in Tamil Nadu | FlyTowards"
-            description="Business process automation services in Tamil Nadu. FlyTowards helps automate workflows, approvals, data processing and repetitive business tasks."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/business-process-automation"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
         <main style={{ fontFamily: "'Outfit', sans-serif" }}>
             {/* Ambient glow background */}

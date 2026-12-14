@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -72,4 +73,4 @@ const Construction = () => {
     );
 };
 
-export default Construction;
+export default withPageSEO(Construction, 'Construction');

@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Users, FileText, TrendingUp, Calculator, ClipboardCheck, ShieldCheck, Database, Settings2, Clock3, Building2, Store, GraduationCap, HeartPulse, Hotel, Briefcase, Plug, ChevronDown, HelpCircle, Workflow } from 'lucide-react';
@@ -14,7 +15,7 @@ const faqs = [['What is payroll software?', 'It helps businesses organize employ
 
 const Heading = ({ eyebrow, title, text }) => <header className="pay-heading"><span className="pay-tag">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</header>;
 
-export default function FlyPayroll() {
+function FlyPayroll() {
     const [openFaq, setOpenFaq] = useState(null);
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -76,3 +77,5 @@ export default function FlyPayroll() {
         <section id="contact" className="pay-section" style={{paddingTop:0}}><div className="pay-wrap"><div className="pay-final"><span className="pay-tag">Payroll management · Tamil Nadu</span><h2>Simplify Payroll Management for Your Business</h2><p>Organized payroll can reduce administration and improve access to salary information. Discuss employee records, salary processing, payslip workflows and reporting needs with FlyTowards.</p><div className="pay-actions" style={{justifyContent:'center'}}><Link to="/contact" className="pay-btn pay-primary">Request a Payroll Software Demo <ArrowRight size={17}/></Link><Link to="/contact" className="pay-btn pay-secondary">Get a Payroll Software Consultation</Link></div><p className="pay-note" style={{color:'#c5ccd7'}}>Confirm availability, supported features and demo arrangements with our team.</p></div></div></section>
     </main>;
 }
+
+export default withPageSEO(FlyPayroll, 'FlyPayroll');

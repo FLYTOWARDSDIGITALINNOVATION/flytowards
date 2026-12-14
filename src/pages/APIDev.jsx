@@ -445,8 +445,9 @@ export default function APIDev() {
     <>
       <SEOHead
         title="API Development Services in Tamil Nadu | FlyTowards"
-        description="API development services in Tamil Nadu. FlyTowards builds custom APIs and system integrations to connect business applications and automate data exchange."
+        description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
         canonical="https://flytowardsdigitalinnovation.com/services/api-development"
+        image="https://flytowardsdigitalinnovation.com/logo.webp"
       />
     <main className="api-page">
       {/* Section 01: Hero */}

@@ -1,9 +1,10 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShoppingBag } from 'lucide-react';
 import RetailPageSections from './RetailPageSections';
 
-export default function Retail() {
+function Retail() {
     useEffect(() => {
         window.scrollTo(0, 0);
         document.title = 'Point of Sale Systems for Retail in Tamil Nadu | FlyTowards';
@@ -62,3 +63,5 @@ export default function Retail() {
         </main>
     );
 }
+
+export default withPageSEO(Retail, 'Retail');

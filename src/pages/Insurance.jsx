@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -2935,4 +2936,4 @@ const Insurance = () => {
     );
 };
 
-export default Insurance;
+export default withPageSEO(Insurance, 'Insurance');

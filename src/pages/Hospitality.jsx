@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -99,7 +100,7 @@ function FeatureGrid({ items, numbered = false }) {
     </div>;
 }
 
-export default function Hospitality() {
+function Hospitality() {
     const reduceMotion = useReducedMotion();
     const sectionMotion = {
         initial: reduceMotion ? false : 'hidden', whileInView: 'visible', viewport: { once: true, amount: 0.12 },
@@ -200,3 +201,5 @@ export default function Hospitality() {
         <motion.section {...sectionMotion} className="hotel-final-cta"><div className="hotel-shell"><span className="hotel-eyebrow">Plan your next step</span><h2>Connect Your Hotel Reservations, <span>Guest Services and Property Operations</span></h2><p>Need better reservation management, more organized front desk workflows or a connected hospitality management application?</p><p>FlyTowards helps hotels and accommodation businesses explore custom software solutions aligned with their property operations, guest services and technical requirements.</p><p>Share your hospitality software challenges and take the next step toward a practical digital solution.</p><div className="hotel-actions"><Link className="hotel-button" to="/contact">Discuss Your Hotel Software Project <ArrowRight size={17}/></Link><Link className="hotel-button hotel-button-outline" to="/contact">Request a Consultation</Link></div></div></motion.section>
     </main>;
 }
+
+export default withPageSEO(Hospitality, 'Hospitality');

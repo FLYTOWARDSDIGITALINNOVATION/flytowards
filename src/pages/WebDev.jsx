@@ -107,8 +107,9 @@ const WebDev = () => {
         <>
         <SEOHead
             title="Website Development Services | Fly Towards Digital Innovation"
-            description="Fly Towards Digital Innovation provides professional website development services, including custom websites, WordPress development, landing pages, corporate websites, redesign and website performance optimization."
+            description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/web-development"
+            image="https://flytowardsdigitalinnovation.com/logo.webp"
         />
         <main className="webdev-page" style={{ background: '#ffffff', minHeight: '100vh', fontFamily: "'Outfit', sans-serif", color: '#0f172a', overflowX: 'hidden' }}>
             <style>{`

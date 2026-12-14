@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -1978,4 +1979,4 @@ const Government = () => {
     );
 };
 
-export default Government;
+export default withPageSEO(Government, 'Government');

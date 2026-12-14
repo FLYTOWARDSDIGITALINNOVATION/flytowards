@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState } from 'react';
 import { Users, Zap, ArrowRight, ShieldCheck, Lightbulb, Smartphone, Code } from 'lucide-react';
 
@@ -781,4 +782,4 @@ const Careers = () => {
     );
 };
 
-export default Careers;
+export default withPageSEO(Careers, 'Careers');

@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
@@ -632,4 +633,4 @@ const Tirunelveli = () => {
     );
 };
 
-export default Tirunelveli;
+export default withPageSEO(Tirunelveli, 'Tirunelveli');

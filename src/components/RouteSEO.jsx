@@ -79,8 +79,14 @@ export default function RouteSEO() {
     const { pathname } = useLocation();
     const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
     const entry = routeSEO[path] || routeSEO[aliases[path]] || (path !== pathname ? routeSEO[pathname] : null);
-    if (!entry) return null;
+    // Keep SEO metadata present on every routed page, including routes added
+    // before their page-specific metadata has been listed above.
+    const fallback = [
+        'Custom Software Development Company | Fly Towards',
+        'Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development.',
+        path,
+    ];
 
-    const [title, description, canonical, noindex = false] = entry;
+    const [title, description, canonical, noindex = false] = entry || fallback;
     return <SEO title={title} description={description} canonical={`${SITE}${canonical}`} noindex={noindex} />;
 }

@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import React, { useEffect, useState } from "react";
 import "./Industries.css";
 import {
@@ -2865,4 +2866,4 @@ const Industries = () => {
     );
 };
 
-export default Industries;
+export default withPageSEO(Industries, 'Industries');

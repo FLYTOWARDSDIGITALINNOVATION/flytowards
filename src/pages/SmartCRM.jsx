@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -277,7 +278,7 @@ function IntegrationDash() {
 }
 
 /* ═══════════ Main Component ════════════════════════════════════════ */
-export default function SmartCRM() {
+function SmartCRM() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
 
     return (
@@ -927,3 +928,5 @@ export default function SmartCRM() {
         </>
     );
 }
+
+export default withPageSEO(SmartCRM, 'SmartCRM');

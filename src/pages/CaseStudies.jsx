@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -714,4 +715,4 @@ const CaseStudies = () => (
     </motion.main>
 );
 
-export default CaseStudies;
+export default withPageSEO(CaseStudies, 'CaseStudies');

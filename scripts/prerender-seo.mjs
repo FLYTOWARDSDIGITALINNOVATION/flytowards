@@ -21,25 +21,7 @@ const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
 
-const socialImageFor = (route, configuredImage) => {
-    if (configuredImage) return configuredImage;
-    const images = {
-        '/': '/home_page_header_1772538651078.png',
-        '/web-development': '/web_development_hero_cyber_1772536127131.webp',
-        '/whatsapp-api': '/whatsapp_api_hero_emerald_1772536424875.webp',
-        '/seo': '/Digital%20Marketing%20%26%20SEO.webp',
-        '/social-media-marketing': '/Digital%20Marketing%20%26%20SEO.webp',
-        '/blog': '/blog_editorial_concept_strategic_1772536568037.png',
-        '/blog/how-to-grow-your-business-online': '/blog_editorial_concept_strategic_1772536568037.png',
-        '/service': '/service%20market.webp',
-        '/services/custom-software-development': '/custom-software-dev.jpg',
-        '/services/enterprise-software-development': '/enterprise-software-dev.jpg',
-        '/services/web-application-development': '/web-app-dev.jpg',
-        '/services/mobile-app-development': '/mobile-app-dev.jpg',
-        '/services/saas-development': '/saas-dev.jpg',
-    };
-    return `${site}${images[route] || '/logo.webp'}`;
-};
+const socialImageFor = () => `${site}/logo.webp`;
 
 const replaceMeta = (html, attribute, name, replacement) => {
     const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

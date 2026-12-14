@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -154,7 +155,7 @@ const stages = [
 ];
 
 /* ══ Main page ════════════════════════════════════════════════════════ */
-export default function CRMSoftware() {
+function CRMSoftware() {
     const [openFaq, setOpenFaq] = useState(null);
 
     useEffect(() => {
@@ -759,3 +760,5 @@ export default function CRMSoftware() {
         </main>
     );
 }
+
+export default withPageSEO(CRMSoftware, 'CRMSoftware');

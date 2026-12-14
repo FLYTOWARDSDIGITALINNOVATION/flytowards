@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -395,4 +396,4 @@ const Logistics = () => {
     );
 };
 
-export default Logistics;
+export default withPageSEO(Logistics, 'Logistics');

@@ -80,6 +80,7 @@ const SEO = () => {
                 title="Elite SEO Optimization & Rank Building Services | Fly Towards"
                 description="Fly Towards delivers data-backed SEO search marketing services. Dominate search rankings, secure top positions, and capture high-intent organic traffic."
                 canonical="https://flytowardsdigitalinnovation.com/seo"
+                image="https://flytowardsdigitalinnovation.com/logo.webp"
             />
 
             <main style={{ minHeight: '100vh', fontFamily: "'Outfit', sans-serif", color: '#0f172a', overflowX: 'hidden' }}>

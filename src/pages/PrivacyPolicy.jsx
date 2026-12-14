@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
@@ -431,4 +432,4 @@ const PrivacyPolicy = () => {
     );
 };
 
-export default PrivacyPolicy;
+export default withPageSEO(PrivacyPolicy, 'PrivacyPolicy');

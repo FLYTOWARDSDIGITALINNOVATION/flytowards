@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -291,7 +292,7 @@ function ConsiderationsDash() {
 }
 
 /* ═══════════ Main Component ════════════════════════════════════════ */
-export default function FlyBill() {
+function FlyBill() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
 
     return (
@@ -920,3 +921,5 @@ export default function FlyBill() {
         </>
     );
 }
+
+export default withPageSEO(FlyBill, 'FlyBill');

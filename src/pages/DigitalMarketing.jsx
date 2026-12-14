@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { ArrowRight, Megaphone, Target, TrendingUp, Search, Mail, BarChart3, Users, Zap, Award, Globe, LineChart } from 'lucide-react';
 import { useEffect } from 'react';
 
@@ -250,4 +251,4 @@ const DigitalMarketing = () => {
     );
 };
 
-export default DigitalMarketing;
+export default withPageSEO(DigitalMarketing, 'DigitalMarketing');

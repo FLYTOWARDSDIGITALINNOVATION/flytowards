@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -1680,4 +1681,4 @@ const WebAppDev = () => {
     );
 };
 
-export default WebAppDev;
+export default withPageSEO(WebAppDev, 'WebAppDev');

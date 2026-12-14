@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
@@ -628,4 +629,4 @@ const Sankarankovil = () => {
     );
 };
 
-export default Sankarankovil;
+export default withPageSEO(Sankarankovil, 'Sankarankovil');

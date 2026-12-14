@@ -1,3 +1,4 @@
+import withPageSEO from '../components/withPageSEO';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
     ArrowRight,
@@ -1180,4 +1181,4 @@ const AdminCreateBlog = () => {
     );
 };
 
-export default AdminCreateBlog;
+export default withPageSEO(AdminCreateBlog, 'AdminCreateBlog');
