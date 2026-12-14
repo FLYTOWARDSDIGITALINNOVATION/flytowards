@@ -19,7 +19,7 @@ const routeByPage = {
 
 const SOCIAL_IMAGE = `${SITE}/logo.webp`;
 
-const titleFor = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2') + ' | Fly Towards Digital Innovation';
+const titleFor = () => 'Custom Software Development Company | Fly Towards';
 
 export default function withPageSEO(Page, name) {
     const canonicalPath = routeByPage[name] || `/${name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}`;

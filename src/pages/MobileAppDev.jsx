@@ -331,7 +331,7 @@ const MobileAppDev = () => {
     return (
         <>
         <SEOHead
-            title="Mobile App Development Services in Tamil Nadu | FlyTowards"
+            title="Custom Software Development Company | Fly Towards"
             description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/services/mobile-app-development"
             image="https://flytowardsdigitalinnovation.com/logo.webp"

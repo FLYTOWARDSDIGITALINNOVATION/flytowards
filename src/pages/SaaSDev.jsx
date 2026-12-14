@@ -167,7 +167,7 @@ const SaaSDev = () => {
 
     return (
         <main className="saas-page">
-            <SEOHead title={title} description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development." canonical={canonical}
+            <SEOHead title="Custom Software Development Company | Fly Towards" description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development." canonical={canonical}
                 image="https://flytowardsdigitalinnovation.com/logo.webp"
             />
             <section className="saas-section saas-hero">

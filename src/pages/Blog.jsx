@@ -99,7 +99,7 @@ const Blog = () => {
         return (
             <>
                 <SEO
-                    title="Blog Not Found | Fly Towards"
+                    title="Custom Software Development Company | Fly Towards"
                     description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
                     canonical="https://flytowardsdigitalinnovation.com/blog/"
                     noindex={true}
@@ -135,7 +135,7 @@ const Blog = () => {
         return (
             <>
                 <SEO
-                    title={selectedBlog.metaTitle?.trim() || selectedBlog.title}
+                    title="Custom Software Development Company | Fly Towards"
                     description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
                     canonical={`https://flytowardsdigitalinnovation.com/blog/${selectedBlog.slug}/`}
                     image={resolveBlogImage(selectedBlog.featuredImage || selectedBlog.coverImage)}
@@ -205,7 +205,7 @@ const Blog = () => {
     return (
         <>
             <SEO
-                title="Digital Insights & Business Growth Blogs | Fly Towards"
+                title="Custom Software Development Company | Fly Towards"
                 description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
                 canonical="https://flytowardsdigitalinnovation.com/blog/"
                 image={staticArticle.coverImage}

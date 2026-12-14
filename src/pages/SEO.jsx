@@ -77,7 +77,7 @@ const SEO = () => {
     return (
         <>
             <SEOHead
-                title="Elite SEO Optimization & Rank Building Services | Fly Towards"
+                title="Custom Software Development Company | Fly Towards"
                 description="Fly Towards delivers data-backed SEO search marketing services. Dominate search rankings, secure top positions, and capture high-intent organic traffic."
                 canonical="https://flytowardsdigitalinnovation.com/seo"
                 image="https://flytowardsdigitalinnovation.com/logo.webp"

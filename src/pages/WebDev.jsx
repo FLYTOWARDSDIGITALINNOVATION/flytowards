@@ -106,7 +106,7 @@ const WebDev = () => {
     return (
         <>
         <SEOHead
-            title="Website Development Services | Fly Towards Digital Innovation"
+            title="Custom Software Development Company | Fly Towards"
             description="Build business-focused software with Fly Towards Digital Innovation. Explore custom software, enterprise solutions, SaaS and application development."
             canonical="https://flytowardsdigitalinnovation.com/web-development"
             image="https://flytowardsdigitalinnovation.com/logo.webp"
