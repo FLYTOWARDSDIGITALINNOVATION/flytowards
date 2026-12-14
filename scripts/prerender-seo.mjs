@@ -70,6 +70,25 @@ const rewrites = [...routes.entries()]
         return `  RewriteRule ^${route.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$ /seo-heads/${fileName}.html [L]`;
     });
 
+// Vercel social crawlers do not run the client-side React app. Serve the
+// route-specific prerendered head so each URL exposes its own OG image.
+const vercelRewrites = [...routes.keys()]
+    .sort((left, right) => right.length - left.length)
+    .flatMap((route) => {
+        const fileName = route.slice(1).replaceAll('/', '--');
+        const destination = `/seo-heads/${fileName}.html`;
+        if (route === '/') return [];
+        return [
+            { source: route, destination },
+            { source: `${route}/`, destination },
+        ];
+    });
+fs.writeFileSync(
+    path.join(projectRoot, 'vercel.json'),
+    `${JSON.stringify({ rewrites: vercelRewrites }, null, 2)}\n`,
+    'utf8'
+);
+
 const htaccessPath = path.join(distRoot, '.htaccess');
 let htaccess = fs.readFileSync(htaccessPath, 'utf8');
 const generatedStart = '# SEO_HEAD_REWRITES_START';

@@ -1,0 +1,564 @@
+{
+  "rewrites": [
+    {
+      "source": "/services/enterprise-software-development",
+      "destination": "/seo-heads/services--enterprise-software-development.html"
+    },
+    {
+      "source": "/services/enterprise-software-development/",
+      "destination": "/seo-heads/services--enterprise-software-development.html"
+    },
+    {
+      "source": "/services/cloud-application-development",
+      "destination": "/seo-heads/services--cloud-application-development.html"
+    },
+    {
+      "source": "/services/cloud-application-development/",
+      "destination": "/seo-heads/services--cloud-application-development.html"
+    },
+    {
+      "source": "/blog/how-to-grow-your-business-online",
+      "destination": "/seo-heads/blog--how-to-grow-your-business-online.html"
+    },
+    {
+      "source": "/blog/how-to-grow-your-business-online/",
+      "destination": "/seo-heads/blog--how-to-grow-your-business-online.html"
+    },
+    {
+      "source": "/services/software-maintenance-support",
+      "destination": "/seo-heads/services--software-maintenance-support.html"
+    },
+    {
+      "source": "/services/software-maintenance-support/",
+      "destination": "/seo-heads/services--software-maintenance-support.html"
+    },
+    {
+      "source": "/services/custom-software-development",
+      "destination": "/seo-heads/services--custom-software-development.html"
+    },
+    {
+      "source": "/services/custom-software-development/",
+      "destination": "/seo-heads/services--custom-software-development.html"
+    },
+    {
+      "source": "/services/web-application-development",
+      "destination": "/seo-heads/services--web-application-development.html"
+    },
+    {
+      "source": "/services/web-application-development/",
+      "destination": "/seo-heads/services--web-application-development.html"
+    },
+    {
+      "source": "/services/business-process-automation",
+      "destination": "/seo-heads/services--business-process-automation.html"
+    },
+    {
+      "source": "/services/business-process-automation/",
+      "destination": "/seo-heads/services--business-process-automation.html"
+    },
+    {
+      "source": "/services/ai-software-development",
+      "destination": "/seo-heads/services--ai-software-development.html"
+    },
+    {
+      "source": "/services/ai-software-development/",
+      "destination": "/seo-heads/services--ai-software-development.html"
+    },
+    {
+      "source": "/services/mobile-app-development",
+      "destination": "/seo-heads/services--mobile-app-development.html"
+    },
+    {
+      "source": "/services/mobile-app-development/",
+      "destination": "/seo-heads/services--mobile-app-development.html"
+    },
+    {
+      "source": "/services/software-modernization",
+      "destination": "/seo-heads/services--software-modernization.html"
+    },
+    {
+      "source": "/services/software-modernization/",
+      "destination": "/seo-heads/services--software-modernization.html"
+    },
+    {
+      "source": "/products/food-delivery-solution",
+      "destination": "/seo-heads/products--food-delivery-solution.html"
+    },
+    {
+      "source": "/products/food-delivery-solution/",
+      "destination": "/seo-heads/products--food-delivery-solution.html"
+    },
+    {
+      "source": "/services/software-consulting",
+      "destination": "/seo-heads/services--software-consulting.html"
+    },
+    {
+      "source": "/services/software-consulting/",
+      "destination": "/seo-heads/services--software-consulting.html"
+    },
+    {
+      "source": "/services/saas-development",
+      "destination": "/seo-heads/services--saas-development.html"
+    },
+    {
+      "source": "/services/saas-development/",
+      "destination": "/seo-heads/services--saas-development.html"
+    },
+    {
+      "source": "/products/billing-software",
+      "destination": "/seo-heads/products--billing-software.html"
+    },
+    {
+      "source": "/products/billing-software/",
+      "destination": "/seo-heads/products--billing-software.html"
+    },
+    {
+      "source": "/products/payroll-software",
+      "destination": "/seo-heads/products--payroll-software.html"
+    },
+    {
+      "source": "/products/payroll-software/",
+      "destination": "/seo-heads/products--payroll-software.html"
+    },
+    {
+      "source": "/services/crm-development",
+      "destination": "/seo-heads/services--crm-development.html"
+    },
+    {
+      "source": "/services/crm-development/",
+      "destination": "/seo-heads/services--crm-development.html"
+    },
+    {
+      "source": "/services/erp-development",
+      "destination": "/seo-heads/services--erp-development.html"
+    },
+    {
+      "source": "/services/erp-development/",
+      "destination": "/seo-heads/services--erp-development.html"
+    },
+    {
+      "source": "/services/api-development",
+      "destination": "/seo-heads/services--api-development.html"
+    },
+    {
+      "source": "/services/api-development/",
+      "destination": "/seo-heads/services--api-development.html"
+    },
+    {
+      "source": "/industries/manufacturing",
+      "destination": "/seo-heads/industries--manufacturing.html"
+    },
+    {
+      "source": "/industries/manufacturing/",
+      "destination": "/seo-heads/industries--manufacturing.html"
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/seo-heads/services--web-development.html"
+    },
+    {
+      "source": "/services/web-development/",
+      "destination": "/seo-heads/services--web-development.html"
+    },
+    {
+      "source": "/industries/construction",
+      "destination": "/seo-heads/industries--construction.html"
+    },
+    {
+      "source": "/industries/construction/",
+      "destination": "/seo-heads/industries--construction.html"
+    },
+    {
+      "source": "/locations/sankarankovil",
+      "destination": "/seo-heads/locations--sankarankovil.html"
+    },
+    {
+      "source": "/locations/sankarankovil/",
+      "destination": "/seo-heads/locations--sankarankovil.html"
+    },
+    {
+      "source": "/service/web-development",
+      "destination": "/seo-heads/service--web-development.html"
+    },
+    {
+      "source": "/service/web-development/",
+      "destination": "/seo-heads/service--web-development.html"
+    },
+    {
+      "source": "/social-media-marketing",
+      "destination": "/seo-heads/social-media-marketing.html"
+    },
+    {
+      "source": "/social-media-marketing/",
+      "destination": "/seo-heads/social-media-marketing.html"
+    },
+    {
+      "source": "/industries/hospitality",
+      "destination": "/seo-heads/industries--hospitality.html"
+    },
+    {
+      "source": "/industries/hospitality/",
+      "destination": "/seo-heads/industries--hospitality.html"
+    },
+    {
+      "source": "/services/ui-ux-design",
+      "destination": "/seo-heads/services--ui-ux-design.html"
+    },
+    {
+      "source": "/services/ui-ux-design/",
+      "destination": "/seo-heads/services--ui-ux-design.html"
+    },
+    {
+      "source": "/products/crm-software",
+      "destination": "/seo-heads/products--crm-software.html"
+    },
+    {
+      "source": "/products/crm-software/",
+      "destination": "/seo-heads/products--crm-software.html"
+    },
+    {
+      "source": "/industries/healthcare",
+      "destination": "/seo-heads/industries--healthcare.html"
+    },
+    {
+      "source": "/industries/healthcare/",
+      "destination": "/seo-heads/industries--healthcare.html"
+    },
+    {
+      "source": "/industries/government",
+      "destination": "/seo-heads/industries--government.html"
+    },
+    {
+      "source": "/industries/government/",
+      "destination": "/seo-heads/industries--government.html"
+    },
+    {
+      "source": "/locations/tirunelveli",
+      "destination": "/seo-heads/locations--tirunelveli.html"
+    },
+    {
+      "source": "/locations/tirunelveli/",
+      "destination": "/seo-heads/locations--tirunelveli.html"
+    },
+    {
+      "source": "/services/whatsapp-api",
+      "destination": "/seo-heads/services--whatsapp-api.html"
+    },
+    {
+      "source": "/services/whatsapp-api/",
+      "destination": "/seo-heads/services--whatsapp-api.html"
+    },
+    {
+      "source": "/industries/education",
+      "destination": "/seo-heads/industries--education.html"
+    },
+    {
+      "source": "/industries/education/",
+      "destination": "/seo-heads/industries--education.html"
+    },
+    {
+      "source": "/industries/insurance",
+      "destination": "/seo-heads/industries--insurance.html"
+    },
+    {
+      "source": "/industries/insurance/",
+      "destination": "/seo-heads/industries--insurance.html"
+    },
+    {
+      "source": "/industries/logistics",
+      "destination": "/seo-heads/industries--logistics.html"
+    },
+    {
+      "source": "/industries/logistics/",
+      "destination": "/seo-heads/industries--logistics.html"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/seo-heads/terms-and-conditions.html"
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "destination": "/seo-heads/terms-and-conditions.html"
+    },
+    {
+      "source": "/service/whatsapp-api",
+      "destination": "/seo-heads/service--whatsapp-api.html"
+    },
+    {
+      "source": "/service/whatsapp-api/",
+      "destination": "/seo-heads/service--whatsapp-api.html"
+    },
+    {
+      "source": "/locations/tamilnadu",
+      "destination": "/seo-heads/locations--tamilnadu.html"
+    },
+    {
+      "source": "/locations/tamilnadu/",
+      "destination": "/seo-heads/locations--tamilnadu.html"
+    },
+    {
+      "source": "/industries/finance",
+      "destination": "/seo-heads/industries--finance.html"
+    },
+    {
+      "source": "/industries/finance/",
+      "destination": "/seo-heads/industries--finance.html"
+    },
+    {
+      "source": "/products/smart-crm",
+      "destination": "/seo-heads/products--smart-crm.html"
+    },
+    {
+      "source": "/products/smart-crm/",
+      "destination": "/seo-heads/products--smart-crm.html"
+    },
+    {
+      "source": "/industries/retail",
+      "destination": "/seo-heads/industries--retail.html"
+    },
+    {
+      "source": "/industries/retail/",
+      "destination": "/seo-heads/industries--retail.html"
+    },
+    {
+      "source": "/industries/travel",
+      "destination": "/seo-heads/industries--travel.html"
+    },
+    {
+      "source": "/industries/travel/",
+      "destination": "/seo-heads/industries--travel.html"
+    },
+    {
+      "source": "/locations/chennai",
+      "destination": "/seo-heads/locations--chennai.html"
+    },
+    {
+      "source": "/locations/chennai/",
+      "destination": "/seo-heads/locations--chennai.html"
+    },
+    {
+      "source": "/admin/create-blog",
+      "destination": "/seo-heads/admin--create-blog.html"
+    },
+    {
+      "source": "/admin/create-blog/",
+      "destination": "/seo-heads/admin--create-blog.html"
+    },
+    {
+      "source": "/products/fly-bill",
+      "destination": "/seo-heads/products--fly-bill.html"
+    },
+    {
+      "source": "/products/fly-bill/",
+      "destination": "/seo-heads/products--fly-bill.html"
+    },
+    {
+      "source": "/product/smart-crm",
+      "destination": "/seo-heads/product--smart-crm.html"
+    },
+    {
+      "source": "/product/smart-crm/",
+      "destination": "/seo-heads/product--smart-crm.html"
+    },
+    {
+      "source": "/product/fly-bill",
+      "destination": "/seo-heads/product--fly-bill.html"
+    },
+    {
+      "source": "/product/fly-bill/",
+      "destination": "/seo-heads/product--fly-bill.html"
+    },
+    {
+      "source": "/products/payroll",
+      "destination": "/seo-heads/products--payroll.html"
+    },
+    {
+      "source": "/products/payroll/",
+      "destination": "/seo-heads/products--payroll.html"
+    },
+    {
+      "source": "/products/flyroll",
+      "destination": "/seo-heads/products--flyroll.html"
+    },
+    {
+      "source": "/products/flyroll/",
+      "destination": "/seo-heads/products--flyroll.html"
+    },
+    {
+      "source": "/web-development",
+      "destination": "/seo-heads/web-development.html"
+    },
+    {
+      "source": "/web-development/",
+      "destination": "/seo-heads/web-development.html"
+    },
+    {
+      "source": "/product/payroll",
+      "destination": "/seo-heads/product--payroll.html"
+    },
+    {
+      "source": "/product/payroll/",
+      "destination": "/seo-heads/product--payroll.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/seo-heads/privacy-policy.html"
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/seo-heads/privacy-policy.html"
+    },
+    {
+      "source": "/whatsapp-api",
+      "destination": "/seo-heads/whatsapp-api.html"
+    },
+    {
+      "source": "/whatsapp-api/",
+      "destination": "/seo-heads/whatsapp-api.html"
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/seo-heads/case-studies.html"
+    },
+    {
+      "source": "/case-studies/",
+      "destination": "/seo-heads/case-studies.html"
+    },
+    {
+      "source": "/products/fix",
+      "destination": "/seo-heads/products--fix.html"
+    },
+    {
+      "source": "/products/fix/",
+      "destination": "/seo-heads/products--fix.html"
+    },
+    {
+      "source": "/industries",
+      "destination": "/seo-heads/industries.html"
+    },
+    {
+      "source": "/industries/",
+      "destination": "/seo-heads/industries.html"
+    },
+    {
+      "source": "/internship",
+      "destination": "/seo-heads/internship.html"
+    },
+    {
+      "source": "/internship/",
+      "destination": "/seo-heads/internship.html"
+    },
+    {
+      "source": "/smart-crm",
+      "destination": "/seo-heads/smart-crm.html"
+    },
+    {
+      "source": "/smart-crm/",
+      "destination": "/seo-heads/smart-crm.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/seo-heads/products.html"
+    },
+    {
+      "source": "/products/",
+      "destination": "/seo-heads/products.html"
+    },
+    {
+      "source": "/fly-bill",
+      "destination": "/seo-heads/fly-bill.html"
+    },
+    {
+      "source": "/fly-bill/",
+      "destination": "/seo-heads/fly-bill.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/seo-heads/services.html"
+    },
+    {
+      "source": "/services/",
+      "destination": "/seo-heads/services.html"
+    },
+    {
+      "source": "/service",
+      "destination": "/seo-heads/service.html"
+    },
+    {
+      "source": "/service/",
+      "destination": "/seo-heads/service.html"
+    },
+    {
+      "source": "/payroll",
+      "destination": "/seo-heads/payroll.html"
+    },
+    {
+      "source": "/payroll/",
+      "destination": "/seo-heads/payroll.html"
+    },
+    {
+      "source": "/flyroll",
+      "destination": "/seo-heads/flyroll.html"
+    },
+    {
+      "source": "/flyroll/",
+      "destination": "/seo-heads/flyroll.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/seo-heads/careers.html"
+    },
+    {
+      "source": "/careers/",
+      "destination": "/seo-heads/careers.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/seo-heads/gallery.html"
+    },
+    {
+      "source": "/gallery/",
+      "destination": "/seo-heads/gallery.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/seo-heads/contact.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/seo-heads/contact.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/seo-heads/about.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/seo-heads/about.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/seo-heads/admin.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/seo-heads/admin.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/seo-heads/blog.html"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/seo-heads/blog.html"
+    },
+    {
+      "source": "/seo",
+      "destination": "/seo-heads/seo.html"
+    },
+    {
+      "source": "/seo/",
+      "destination": "/seo-heads/seo.html"
+    }
+  ]
+}
